@@ -181,6 +181,15 @@
   padding-inline-end: calc(var(--_kp-suffix-size, calc(var(--kp-space-3) - var(--kp-space-1))) + var(--kp-space-1));
 }
 
+/*
+ * Number, date, time and mask inputs read left to right on every page, so on an RTL page their own inline start is the
+ * page's end, where the suffix sits: swap the two sides so each piece keeps its room.
+ */
+:where([kp-field][data-adorned]:dir(rtl) > :is(input[kp-date], input[kp-number], input[kp-mask]:not([dir]), input[kp-time]:not([dir]))) {
+  padding-inline-start: calc(var(--_kp-suffix-size, calc(var(--kp-space-3) - var(--kp-space-1))) + var(--kp-space-1));
+  padding-inline-end: calc(var(--_kp-prefix-size, calc(var(--kp-space-3) - var(--kp-space-1))) + var(--kp-space-1));
+}
+
 :where([kp-field] > :is([kp-prefix], [kp-suffix]):not(input, select, textarea)) {
   z-index: 1;
   display: inline-flex;
