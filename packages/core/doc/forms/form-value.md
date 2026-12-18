@@ -1,5 +1,5 @@
 # form-value.ts
-[Source](../../src/forms/form-value.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/forms/form-value.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 Reads the values of a form with their types. A native form gives only strings; with `kp-number` and `kp-lookup` the app wants a number, or the lookup's value (for example a numeric id). `getFormValue` is used by `kp-form` ([form](../../../ui/doc/form/form.md)) and can be called on any `<form>`; `getControlValue` reads one control.
@@ -22,7 +22,7 @@ Reads the values of a form with their types. A native form gives only strings; w
 - One control of any other kind gives `getControlValue`; several controls with the same name give an array of their values.
 
 ## Decisions and why
-- **Types come from behaviors, not from parsing the string.** The text `"1,250"` cannot be told from a code; the behavior that formatted it knows the number. The `KpFormValueProvider` interface keeps the core free of imports from `@ketpsi-net/ui`.
+- **Types come from behaviors, not from parsing the string.** The text `"1,250"` cannot be told from a code; the behavior that formatted it knows the number. The `KpFormValueProvider` interface keeps the core free of imports from `@ketpsi/ui`.
 - **A lone checkbox is a boolean, a named group is an array.** Apps bind a flag or a multi-select, and this matches both.
 - **A file input gives `File` objects, not its value.** The native value is a made-up path (`C:akepath\…`); the files are what an app sends (in a `FormData`, or read with `FileReader`).
 - **Disabled and unnamed controls are skipped.** Same rule as `FormData`, so both views of the form agree.

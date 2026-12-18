@@ -1,5 +1,5 @@
 # public-api.ts
-[Source](../src/public-api.ts) · Package: @ketpsi-net/ui-angular
+[Source](../src/public-api.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 The entry point of the library (what `ng-packagr` publishes). It only re-exports.
@@ -21,7 +21,7 @@ The entry point of the library (what `ng-packagr` publishes). It only re-exports
 | `KpModal`, `KP_DIALOG_REF`, `injectDialogRef`, `KpModalOptions` | injectable, token, function, interface | [kp-modal](lib/kp-modal.md) |
 
 ## Decisions and why
-- **The public API is the provider, the value accessors, the validation directive (with `KpForms`), the feedback services and the modal service.** The modal service is named `KpModal` because `KpDialog` is the behavior class in `@ketpsi-net/ui` ([kp-modal](lib/kp-modal.md)).
+- **The public API is the provider, the value accessors, the validation directive (with `KpForms`), the feedback services and the modal service.** The modal service is named `KpModal` because `KpDialog` is the behavior class in `@ketpsi/ui` ([kp-modal](lib/kp-modal.md)).
 
 ## Related
 [provide-ketpsi-ui](lib/provide-ketpsi-ui.md) · [kp-list-value-accessor](lib/kp-list-value-accessor.md) · [Package README](README.md)

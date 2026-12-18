@@ -1,4 +1,4 @@
-import { ensureId, getLocale, KpBehavior, onLocaleChange, renderTemplate, upgrade } from '@ketpsi-net/ui-core';
+import { ensureId, getLocale, KpBehavior, onLocaleChange, renderTemplate, upgrade } from '@ketpsi/ui-core';
 import { ensureDefined } from '../internal/ensure-defined';
 import template from './dialog.html?raw';
 

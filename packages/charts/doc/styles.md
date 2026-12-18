@@ -1,8 +1,8 @@
 # styles.css
-[Source](../src/styles.css) · Package: @ketpsi-net/ui-charts
+[Source](../src/styles.css) · Package: @ketpsi/ui-charts
 
 ## Purpose
-The chart color tokens and the styles of `kp-chart` and `kp-sparkline`, in the same cascade layers as `@ketpsi-net/ui` (`kp.tokens`, `kp.components`, `kp.theme`), so a theme can override the tokens. Import it as `@ketpsi-net/ui-charts/styles.css`, after `@ketpsi-net/ui/styles.css`.
+The chart color tokens and the styles of `kp-chart` and `kp-sparkline`, in the same cascade layers as `@ketpsi/ui` (`kp.tokens`, `kp.components`, `kp.theme`), so a theme can override the tokens. Import it as `@ketpsi/ui-charts/styles.css`, after `@ketpsi/ui/styles.css`.
 
 ## Tokens
 | Token | Light | Dark | Use |

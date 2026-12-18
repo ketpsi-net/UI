@@ -11,7 +11,7 @@ import {
   type KpLocale,
   toLocalDigits,
   upgrade,
-} from '@ketpsi-net/ui-core';
+} from '@ketpsi/ui-core';
 
 /** Display text of lookup values, by lookup name, then by `String(value)`. */
 export type LookupTexts = ReadonlyMap<string, ReadonlyMap<string, string>>;

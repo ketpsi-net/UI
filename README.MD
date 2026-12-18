@@ -22,19 +22,19 @@ A UI component library in plain TypeScript, HTML and CSS with no framework depen
 
 | Package | Status | Description |
 |---------|--------|-------------|
-| **[@ketpsi-net/ui-core](./packages/core/doc/README.md)** | Available | Behavior registry, plugin API, a language-neutral locale (only `en`; `defineLocale` makes a locale a plugin), themes as plugins (`defineTheme`, `KetPsiUI.theme`), text helpers, template helper, floating placement and popover helpers, calendar arithmetic (Gregorian day numbers and a calendar registry, no dependency on the browser's `Intl`), roving focus and type-ahead, table definitions (`defineTable`) with filter, sort and total functions, and an `.xlsx` writer |
-| **[@ketpsi-net/ui](./packages/ui/doc/README.md)** | Available | Components (`kp-button`, `kp-field`, `kp-form`, `kp-number`, `kp-lookup` (also `multiple`), `kp-autocomplete`, `kp-icon`, `kp-prefix` / `kp-suffix` in `kp-field`, `kp-checkbox`, `kp-switch`, `kp-radio`, groups), the date and navigation components (`kp-date` with a calendar popup, `kp-tabs`, `kp-toolbar`, `kp-menu` and context menu, `kp-breadcrumb`, `kp-pagination`, `kp-stepper`, CSS-only `kp-card`, `kp-fieldset`, `kp-accordion`), the data components (`kp-data-table`, `kp-list`, `kp-tree`) and the feedback components (`kp-dialog` and `openDialog`, also as a drawer, `messageBox`, `kp-toast-region` and `toast`, `kp-tooltip`, `kp-spinner`, `kp-progress`, `kp-alert`, `kp-badge`, `kp-timeline`, `kp-divider`, `kp-avatar`, `kp-tristate`, `kp-overlay`, `kp-loading` and `withLoading`, CSS-only `kp-empty`), the application frame `kp-app-shell`, `kp-filter-bar` for lists, `kp-design` (design mode for a form builder's canvas), `kp-lookup` with `server-search`, and from phase 9 `kp-busy` (a progress ring, with `markBusy` and `withBusy`), `kp-slider`, `kp-range-slider`, `kp-time`, CSS-only `kp-grid`, richer `kp-card` (variants, accent, media, clickable, collapsible) and `kp-tooltip` (rich content, colors, triggers), with `styles.css` |
-| **[@ketpsi-net/ui-charts](./packages/charts/doc/README.md)** | Available | Optional charts: `kp-chart` (line, area, grouped and stacked columns and bars, donut, with legend, keyboard tooltip and a table view) and `kp-sparkline`, with eight color-blind-safe series colors for light and dark; following the theme, the reading direction and the page's digits |
-| **[@ketpsi-net/ui-flow](./packages/flow/doc/README.md)** | Available | Optional flow diagram canvas: `kp-flow` places the app's own node elements, draws connections between their ports, pans, zooms, moves, connects and deletes with mouse and keyboard, adds a step after an open port, inserts one into a connection, fans out to several nodes and into named inputs, shows a minimap and issues, and lays flows out in layers with no dependency; following the theme and the reading direction |
-| **[@ketpsi-net/ui-forms](./packages/forms/doc/README.md)** | Available | Forms written as a folder of HTML, CSS and TS: `<form kp-form-module>` runs computed fields, conditions, rules and web API actions from `data-*` attributes with a safe expression language (never `eval`'d), and an optional `defineFormModule` module for the rest; server field errors show under their fields. The subpath `@ketpsi-net/ui-forms/authoring` has the parser, checker, writer, canvas helpers and component catalog for a visual designer or a server ([docs](./packages/forms/doc/authoring/README.md)) |
-| **[@ketpsi-net/ui-locale-fa](./packages/locale-fa/doc/README.md)** | Available | The Persian locale plugin (`fa`: fa-IR, rtl, Persian digits, Saturday first, Persian texts) and the Persian (Jalali) calendar |
-| **[@ketpsi-net/ui-locale-ar](./packages/locale-ar/doc/README.md)** | Available | The Arabic locale plugin (`ar`: rtl, Arabic-Indic digits, Saturday first, Arabic texts) and the Hijri (lunar) calendar with `configureHijri` |
-| **[@ketpsi-net/ui-theme-base](./packages/theme-base/doc/README.md)** | Available | Default `--kp-*` design tokens, light and dark, as a theme plugin (`baseTheme`) and `theme.css`; `compact.css`, a compact density (`data-kp-density="compact"`) for any theme |
-| **[@ketpsi-net/ui-theme-material](./packages/theme-material/doc/README.md)** | Available | Material Design 3 tokens, refinements and motion, light and dark; `materialTheme` plugin that runs the press ripple while it is active |
-| **[@ketpsi-net/ui-theme-bootstrap](./packages/theme-bootstrap/doc/README.md)** | Available | Bootstrap 5.3 tokens and refinements; follows `--bs-*` variables when Bootstrap is on the page |
-| **[@ketpsi-net/ui-theme-fluent](./packages/theme-fluent/doc/README.md)** | Available | Fluent 2 tokens and refinements: Segoe UI 14px, bottom-stroke fields, two-tone focus ring, borderless shadowed cards |
-| **[@ketpsi-net/ui-angular](./packages/angular/projects/ui-angular/doc/README.md)** | Available (separate workspace) | `provideKetPsiUi()`, a typed `KpValueAccessor` for `kp-number`, `kp-date` and `kp-lookup`, `KpListValueAccessor` for `kp-list`, `KpFieldValidation` for validator messages in `kp-field` (all three in `KpForms`), and `KpToast`, `KpMessageBox`, `KpModal`; [usage](./packages/angular/projects/ui-angular/README.md) |
-| `@ketpsi-net/ui-react` | On demand | Typings and hooks |
+| **[@ketpsi/ui-core](./packages/core/doc/README.md)** | Available | Behavior registry, plugin API, a language-neutral locale (only `en`; `defineLocale` makes a locale a plugin), themes as plugins (`defineTheme`, `KetPsiUI.theme`), text helpers, template helper, floating placement and popover helpers, calendar arithmetic (Gregorian day numbers and a calendar registry, no dependency on the browser's `Intl`), roving focus and type-ahead, table definitions (`defineTable`) with filter, sort and total functions, and an `.xlsx` writer |
+| **[@ketpsi/ui](./packages/ui/doc/README.md)** | Available | Components (`kp-button`, `kp-field`, `kp-form`, `kp-number`, `kp-lookup` (also `multiple`), `kp-autocomplete`, `kp-icon`, `kp-prefix` / `kp-suffix` in `kp-field`, `kp-checkbox`, `kp-switch`, `kp-radio`, groups), the date and navigation components (`kp-date` with a calendar popup, `kp-tabs`, `kp-toolbar`, `kp-menu` and context menu, `kp-breadcrumb`, `kp-pagination`, `kp-stepper`, CSS-only `kp-card`, `kp-fieldset`, `kp-accordion`), the data components (`kp-data-table`, `kp-list`, `kp-tree`) and the feedback components (`kp-dialog` and `openDialog`, also as a drawer, `messageBox`, `kp-toast-region` and `toast`, `kp-tooltip`, `kp-spinner`, `kp-progress`, `kp-alert`, `kp-badge`, `kp-timeline`, `kp-divider`, `kp-avatar`, `kp-tristate`, `kp-overlay`, `kp-loading` and `withLoading`, CSS-only `kp-empty`), the application frame `kp-app-shell`, `kp-filter-bar` for lists, `kp-design` (design mode for a form builder's canvas), `kp-lookup` with `server-search`, and from phase 9 `kp-busy` (a progress ring, with `markBusy` and `withBusy`), `kp-slider`, `kp-range-slider`, `kp-time`, CSS-only `kp-grid`, richer `kp-card` (variants, accent, media, clickable, collapsible) and `kp-tooltip` (rich content, colors, triggers), with `styles.css` |
+| **[@ketpsi/ui-charts](./packages/charts/doc/README.md)** | Available | Optional charts: `kp-chart` (line, area, grouped and stacked columns and bars, donut, with legend, keyboard tooltip and a table view) and `kp-sparkline`, with eight color-blind-safe series colors for light and dark; following the theme, the reading direction and the page's digits |
+| **[@ketpsi/ui-flow](./packages/flow/doc/README.md)** | Available | Optional flow diagram canvas: `kp-flow` places the app's own node elements, draws connections between their ports, pans, zooms, moves, connects and deletes with mouse and keyboard, adds a step after an open port, inserts one into a connection, fans out to several nodes and into named inputs, shows a minimap and issues, and lays flows out in layers with no dependency; following the theme and the reading direction |
+| **[@ketpsi/ui-forms](./packages/forms/doc/README.md)** | Available | Forms written as a folder of HTML, CSS and TS: `<form kp-form-module>` runs computed fields, conditions, rules and web API actions from `data-*` attributes with a safe expression language (never `eval`'d), and an optional `defineFormModule` module for the rest; server field errors show under their fields. The subpath `@ketpsi/ui-forms/authoring` has the parser, checker, writer, canvas helpers and component catalog for a visual designer or a server ([docs](./packages/forms/doc/authoring/README.md)) |
+| **[@ketpsi/ui-locale-fa](./packages/locale-fa/doc/README.md)** | Available | The Persian locale plugin (`fa`: fa-IR, rtl, Persian digits, Saturday first, Persian texts) and the Persian (Jalali) calendar |
+| **[@ketpsi/ui-locale-ar](./packages/locale-ar/doc/README.md)** | Available | The Arabic locale plugin (`ar`: rtl, Arabic-Indic digits, Saturday first, Arabic texts) and the Hijri (lunar) calendar with `configureHijri` |
+| **[@ketpsi/ui-theme-base](./packages/theme-base/doc/README.md)** | Available | Default `--kp-*` design tokens, light and dark, as a theme plugin (`baseTheme`) and `theme.css`; `compact.css`, a compact density (`data-kp-density="compact"`) for any theme |
+| **[@ketpsi/ui-theme-material](./packages/theme-material/doc/README.md)** | Available | Material Design 3 tokens, refinements and motion, light and dark; `materialTheme` plugin that runs the press ripple while it is active |
+| **[@ketpsi/ui-theme-bootstrap](./packages/theme-bootstrap/doc/README.md)** | Available | Bootstrap 5.3 tokens and refinements; follows `--bs-*` variables when Bootstrap is on the page |
+| **[@ketpsi/ui-theme-fluent](./packages/theme-fluent/doc/README.md)** | Available | Fluent 2 tokens and refinements: Segoe UI 14px, bottom-stroke fields, two-tone focus ring, borderless shadowed cards |
+| **[@ketpsi/ui-angular](./packages/angular/projects/ui-angular/doc/README.md)** | Available (separate workspace) | `provideKetPsiUi()`, a typed `KpValueAccessor` for `kp-number`, `kp-date` and `kp-lookup`, `KpListValueAccessor` for `kp-list`, `KpFieldValidation` for validator messages in `kp-field` (all three in `KpForms`), and `KpToast`, `KpMessageBox`, `KpModal`; [usage](./packages/angular/projects/ui-angular/README.md) |
+| `@ketpsi/ui-react` | On demand | Typings and hooks |
 
 ---
 
@@ -43,9 +43,9 @@ A UI component library in plain TypeScript, HTML and CSS with no framework depen
 Register the components and load the styles. The components carry default `--kp-*` token values, so they look right with no theme:
 
 ```ts
-import { KetPsiUI } from '@ketpsi-net/ui-core';
-import { kpComponents } from '@ketpsi-net/ui';
-import '@ketpsi-net/ui/styles.css';
+import { KetPsiUI } from '@ketpsi/ui-core';
+import { kpComponents } from '@ketpsi/ui';
+import '@ketpsi/ui/styles.css';
 
 KetPsiUI.use(kpComponents);
 ```
@@ -53,15 +53,15 @@ KetPsiUI.use(kpComponents);
 Themes and locales are plugins. Register the ones you offer and make one active:
 
 ```ts
-import { materialTheme } from '@ketpsi-net/ui-theme-material';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { materialTheme } from '@ketpsi/ui-theme-material';
+import { fa } from '@ketpsi/ui-locale-fa';
 
 KetPsiUI.use(materialTheme).use(fa); // registered, for pickers
 KetPsiUI.theme = materialTheme; // or a theme id, or null for no theme
 KetPsiUI.locale = fa; // or a registered code such as 'fa-IR'
 ```
 
-The other themes are `bootstrapTheme`, `fluentTheme` and `baseTheme`. Each theme package still ships a plain `theme.css` (`@ketpsi-net/ui-theme-material/theme.css`, …) for apps that load CSS only; use one theme at a time, by one way. For smaller controls, spacing and text on any theme, also import `@ketpsi-net/ui-theme-base/compact.css` and set `data-kp-density="compact"` on `<html>` or on any element ([compact density](./packages/theme-base/doc/README.md#compact-density)).
+The other themes are `bootstrapTheme`, `fluentTheme` and `baseTheme`. Each theme package still ships a plain `theme.css` (`@ketpsi/ui-theme-material/theme.css`, …) for apps that load CSS only; use one theme at a time, by one way. For smaller controls, spacing and text on any theme, also import `@ketpsi/ui-theme-base/compact.css` and set `data-kp-density="compact"` on `<html>` or on any element ([compact density](./packages/theme-base/doc/README.md#compact-density)).
 
 Then use plain HTML:
 
@@ -98,7 +98,7 @@ KetPsiUI.use(kpComponents).lookup('currency', defineLookup({ load, value: c => c
 Feedback: services return promises, and the components are attributes too:
 
 ```ts
-import { messageBox, openDialog, toast, withLoading } from '@ketpsi-net/ui';
+import { messageBox, openDialog, toast, withLoading } from '@ketpsi/ui';
 
 toast.success('Saved');
 if (await messageBox.confirm('Delete this cash box?', { type: 'danger' })) await withLoading(remove(), form);
@@ -112,7 +112,7 @@ await ref.closed; // the button value, or undefined when dismissed
 <progress kp-progress value="35" max="100"></progress>
 ```
 
-Switch the language with `KetPsiUI.locale = fa` (import `fa` from `@ketpsi-net/ui-locale-fa`, or `ar` from `@ketpsi-net/ui-locale-ar`; the core ships only `en`). Calendars come with the locale packages (Persian with `fa`, Hijri with `ar`). Force a color scheme with `data-kp-color-scheme="light|dark"` on any element. See the [theme docs](./packages/theme-base/doc/README.md).
+Switch the language with `KetPsiUI.locale = fa` (import `fa` from `@ketpsi/ui-locale-fa`, or `ar` from `@ketpsi/ui-locale-ar`; the core ships only `en`). Calendars come with the locale packages (Persian with `fa`, Hijri with `ar`). Force a color scheme with `data-kp-color-scheme="light|dark"` on any element. See the [theme docs](./packages/theme-base/doc/README.md).
 
 ---
 
@@ -136,15 +136,15 @@ npm run build:angular  # Angular adapter (build the root first)
 npm run test:angular   # Angular adapter tests
 ```
 
-Requirements: Node with npm, TypeScript 7 at the root (target and lib `ES2024`, for `Map.groupBy`). The Angular adapter is a separate workspace (`packages/angular`) because Angular's compiler needs TypeScript 6.0; it links `@ketpsi-net/ui` and `@ketpsi-net/ui-core` with `file:` dependencies, so run `npm run build` at the root first. See the [adapter docs](./packages/angular/projects/ui-angular/doc/README.md).
+Requirements: Node with npm, TypeScript 7 at the root (target and lib `ES2024`, for `Map.groupBy`). The Angular adapter is a separate workspace (`packages/angular`) because Angular's compiler needs TypeScript 6.0; it links `@ketpsi/ui` and `@ketpsi/ui-core` with `file:` dependencies, so run `npm run build` at the root first. See the [adapter docs](./packages/angular/projects/ui-angular/doc/README.md).
 
 ## Publishing to npm
 
-Every package is published on its own under the `@ketpsi-net` scope: `@ketpsi-net/ui-core`, `@ketpsi-net/ui-locale-fa`, `@ketpsi-net/ui-locale-ar`, `@ketpsi-net/ui`, `@ketpsi-net/ui-charts`, `@ketpsi-net/ui-flow`, `@ketpsi-net/ui-forms`, `@ketpsi-net/ui-theme-base`, `-bootstrap`, `-fluent`, `-material` and `@ketpsi-net/ui-angular`. They share one version.
+Every package is published on its own under the `@ketpsi` scope: `@ketpsi/ui-core`, `@ketpsi/ui-locale-fa`, `@ketpsi/ui-locale-ar`, `@ketpsi/ui`, `@ketpsi/ui-charts`, `@ketpsi/ui-flow`, `@ketpsi/ui-forms`, `@ketpsi/ui-theme-base`, `-bootstrap`, `-fluent`, `-material` and `@ketpsi/ui-angular`. They share one version.
 
 ```bash
-npm login                          # once; needs publish rights on the @ketpsi-net scope
-npm run version:set -- 0.2.0       # every package to 0.2.0, @ketpsi-net dependencies to ^0.2.0, lockfile updated
+npm login                          # once; needs publish rights on the @ketpsi scope
+npm run version:set -- 0.2.0       # every package to 0.2.0, @ketpsi dependencies to ^0.2.0, lockfile updated
 npm run release:dry                # build, test, and show every tarball; publishes nothing
 npm run release                    # publish, in dependency order
 npm run release -- --tag next      # a prerelease (0.2.0-beta.1) must use a tag, so "latest" stays on a release
@@ -170,18 +170,18 @@ Version 0.1.0: every package above is built, tested and documented, and not yet 
 |-------|------|
 | [docs/roadmap.md](./docs/roadmap.md) | Design rules, packages, phases |
 | [docs/architecture.md](./docs/architecture.md) | Behavior registry, plugins, locale and theme plugins, lookups, form values, value observing, top layer and floating popups, feedback services, Angular workspace, CSS layering, adding a component |
-| [packages/core/doc](./packages/core/doc/README.md) | `@ketpsi-net/ui-core`, one doc per source file |
-| [packages/ui/doc](./packages/ui/doc/README.md) | `@ketpsi-net/ui` components and styles |
-| [packages/charts/doc](./packages/charts/doc/README.md) | `@ketpsi-net/ui-charts`: charts and sparklines |
-| [packages/flow/doc](./packages/flow/doc/README.md) | `@ketpsi-net/ui-flow`: the flow diagram canvas |
-| [packages/forms/doc](./packages/forms/doc/README.md) | `@ketpsi-net/ui-forms`: forms from HTML, CSS and TS |
-| [packages/locale-fa/doc](./packages/locale-fa/doc/README.md) | `@ketpsi-net/ui-locale-fa`: the Persian locale and calendar |
-| [packages/locale-ar/doc](./packages/locale-ar/doc/README.md) | `@ketpsi-net/ui-locale-ar`: the Arabic locale and the Hijri calendar |
+| [packages/core/doc](./packages/core/doc/README.md) | `@ketpsi/ui-core`, one doc per source file |
+| [packages/ui/doc](./packages/ui/doc/README.md) | `@ketpsi/ui` components and styles |
+| [packages/charts/doc](./packages/charts/doc/README.md) | `@ketpsi/ui-charts`: charts and sparklines |
+| [packages/flow/doc](./packages/flow/doc/README.md) | `@ketpsi/ui-flow`: the flow diagram canvas |
+| [packages/forms/doc](./packages/forms/doc/README.md) | `@ketpsi/ui-forms`: forms from HTML, CSS and TS |
+| [packages/locale-fa/doc](./packages/locale-fa/doc/README.md) | `@ketpsi/ui-locale-fa`: the Persian locale and calendar |
+| [packages/locale-ar/doc](./packages/locale-ar/doc/README.md) | `@ketpsi/ui-locale-ar`: the Arabic locale and the Hijri calendar |
 | [packages/theme-base/doc](./packages/theme-base/doc/README.md) | Tokens, color scheme and compact density |
 | [packages/theme-material/doc](./packages/theme-material/doc/README.md) | Material theme: token values, refinements, motion and the ripple plugin |
 | [packages/theme-bootstrap/doc](./packages/theme-bootstrap/doc/README.md) | Bootstrap theme: token values, refinements, `--bs-*` variables |
 | [packages/theme-fluent/doc](./packages/theme-fluent/doc/README.md) | Fluent 2 theme: token values and refinements |
-| [packages/angular/projects/ui-angular/doc](./packages/angular/projects/ui-angular/doc/README.md) | `@ketpsi-net/ui-angular`: provider, value accessors, validation messages, feedback services and modal |
+| [packages/angular/projects/ui-angular/doc](./packages/angular/projects/ui-angular/doc/README.md) | `@ketpsi/ui-angular`: provider, value accessors, validation messages, feedback services and modal |
 
 ---
 

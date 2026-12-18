@@ -1,5 +1,5 @@
 # list.ts
-[Source](../../src/list/list.ts) · Package: @ketpsi-net/ui · Styles: [tree.css](../tree/tree.md) (`kp-list` is styled there)
+[Source](../../src/list/list.ts) · Package: @ketpsi/ui · Styles: [tree.css](../tree/tree.md) (`kp-list` is styled there)
 
 ## Purpose
 `<ul kp-list>` (`KpList`): a selectable list, an ARIA listbox, with single or multiple choice. Each `li` is an option; its value is its `data-value`, else its text. For a choice among a few visible items (branches, roles), where a `<select>` would hide them.

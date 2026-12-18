@@ -1,8 +1,8 @@
 # date.ts / date.css
-[Source (ts)](../../src/date/date.ts) · [Source (css)](../../src/date/date.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/date/date.ts) · [Source (css)](../../src/date/date.css) · Package: @ketpsi/ui
 
 ## Purpose
-`<input type="text" kp-date>` (`KpDate`): a date typed and shown in the locale's calendar (Jalali for `fa`, Gregorian for `en`; an input can choose any registered calendar with `calendar`: Gregorian, Persian from `@ketpsi-net/ui-locale-fa`, Hijri from `@ketpsi-net/ui-locale-ar`) with a calendar popup ([date-picker](date-picker.md)). The **value is always a Gregorian ISO date** (`YYYY-MM-DD`), so servers and forms never see Jalali. It replaces the old app's Jalali date adapters. With `time` it is a date-time input: `1403/05/12 14:30`, value `2024-08-02T14:30`.
+`<input type="text" kp-date>` (`KpDate`): a date typed and shown in the locale's calendar (Jalali for `fa`, Gregorian for `en`; an input can choose any registered calendar with `calendar`: Gregorian, Persian from `@ketpsi/ui-locale-fa`, Hijri from `@ketpsi/ui-locale-ar`) with a calendar popup ([date-picker](date-picker.md)). The **value is always a Gregorian ISO date** (`YYYY-MM-DD`), so servers and forms never see Jalali. It replaces the old app's Jalali date adapters. With `time` it is a date-time input: `1403/05/12 14:30`, value `2024-08-02T14:30`.
 
 ```html
 <input type="text" kp-date name="issueDate" min="2024-03-20" required>

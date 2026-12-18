@@ -1,5 +1,5 @@
 # timeline.css
-[Source (css)](../../src/timeline/timeline.css) · Package: @ketpsi-net/ui
+[Source (css)](../../src/timeline/timeline.css) · Package: @ketpsi/ui
 
 ## Purpose
 CSS-only `<ol kp-timeline>`: events or steps on a vertical line, such as a refund's steps, a reservation's history or a cheque's status changes (PrimeNG's `p-timeline`). No behavior class; nothing to register.

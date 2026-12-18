@@ -1,5 +1,5 @@
 {
-  "name": "@ketpsi-net/ui-locale-ar",
+  "name": "@ketpsi/ui-locale-ar",
   "version": "0.1.0",
   "description": "Arabic locale for KetPsi.UI: Arabic texts, Arabic-Indic digits, right to left, and the Hijri (lunar) calendar.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi-net/ui-core": "^0.1.0"
+    "@ketpsi/ui-core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public",

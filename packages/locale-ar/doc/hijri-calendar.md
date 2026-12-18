@@ -1,12 +1,12 @@
 # hijri-calendar.ts
-[Source](../src/hijri-calendar.ts) · Package: @ketpsi-net/ui-locale-ar
+[Source](../src/hijri-calendar.ts) · Package: @ketpsi/ui-locale-ar
 
 ## Purpose
 The `islamic` calendar (lunar Hijri) for the day-number system of [calendar](../../core/doc/dates/calendar.md), and `configureHijri` to line it up with an official calendar. It is what `<input kp-date calendar="islamic">` uses ([date](../../ui/doc/date/date.md)).
 
 ```ts
-import { dayFromIso } from '@ketpsi-net/ui-core';
-import { configureHijri, islamic } from '@ketpsi-net/ui-locale-ar';
+import { dayFromIso } from '@ketpsi/ui-core';
+import { configureHijri, islamic } from '@ketpsi/ui-locale-ar';
 
 islamic.toParts(dayFromIso('2025-03-02')!); // a { year, month, day } object; the day depends on the configuration
 

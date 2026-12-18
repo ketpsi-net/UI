@@ -1,5 +1,5 @@
 # password.ts / password.css
-[Source](../../src/password/password.ts) · [Styles](../../src/password/password.css) · Package: @ketpsi-net/ui
+[Source](../../src/password/password.ts) · [Styles](../../src/password/password.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-password` adds a button to a password input that shows and hides what was typed. It replaces PrimeNG's `p-password` with `toggleMask`.

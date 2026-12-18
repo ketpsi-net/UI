@@ -1,4 +1,4 @@
-import { formatText, getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
+import { formatText, getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
 
 type Command = 'up' | 'down' | 'top' | 'bottom';
 const COMMANDS: readonly Command[] = ['up', 'down', 'top', 'bottom'];

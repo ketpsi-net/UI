@@ -1,5 +1,5 @@
 # edit.ts
-[Source](../../src/authoring/edit.ts) · Package: @ketpsi-net/ui-forms
+[Source](../../src/authoring/edit.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 The edits a designer makes to a form's tree: find where a node is, insert, move, remove, wrap, unwrap, set a grid cell's widths, copy and duplicate. It works on the plain tree from [tree](tree.md), so it needs no DOM.

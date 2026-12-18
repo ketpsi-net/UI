@@ -1,5 +1,5 @@
 # typeahead.ts
-[Source](../../src/dom/typeahead.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/dom/typeahead.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 `createTypeahead()`: the type-ahead of lists, menus and trees in one place. Letters typed within half a second are joined, and the next item after the current one (wrapping around) whose text starts with them is found. It is shared by [menu](../../../ui/doc/menu/menu.md), [list](../../../ui/doc/list/list.md) and [tree](../../../ui/doc/tree/tree.md).

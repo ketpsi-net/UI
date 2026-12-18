@@ -1,5 +1,5 @@
 # form-reset.ts
-[Source](../../src/forms/form-reset.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/forms/form-reset.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 Lets a behavior react to a form reset once the browser has put the default values back. A reset restores each control's default (the `value` attribute, the `selected` options) without going through the `value` setter and without firing `input` or `change`. A behavior that formats or mirrors the value (`kp-date`, `kp-number`, `kp-lookup`) would otherwise keep showing, or keep holding, the old value.

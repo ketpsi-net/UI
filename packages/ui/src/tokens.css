@@ -1,7 +1,7 @@
 /*
  * The default value of every --kp-* token, for light and dark: the base theme's values, so the components look right
  * with no theme. A theme (KetPsiUI.theme = …, or its theme.css) overrides them from the later kp.theme layer.
- * Kept equal to @ketpsi-net/ui-theme-base by themes.spec.ts.
+ * Kept equal to @ketpsi/ui-theme-base by themes.spec.ts.
  */
 @layer kp.tokens {
   :root {

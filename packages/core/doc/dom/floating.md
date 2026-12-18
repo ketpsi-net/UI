@@ -1,5 +1,5 @@
 # floating.ts
-[Source](../../src/dom/floating.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/dom/floating.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 Small helpers for popups that float next to another element: `placeFloating` positions one (next to an element, or next to a point through `pointAnchor`), and `showPopover` / `hidePopover` / `isPopoverOpen` show it in the browser's top layer. Used by the [lookup popup](../../../ui/doc/lookup/lookup.md), [kp-tooltip](../../../ui/doc/tooltip/tooltip.md), the [date picker](../../../ui/doc/date/date-picker.md) and the [menu](../../../ui/doc/menu/menu.md) (including its context menu); [toast](../../../ui/doc/toast/toast.md) uses `showPopover`.

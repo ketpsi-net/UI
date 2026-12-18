@@ -1,4 +1,4 @@
-import { KpBehavior } from '@ketpsi-net/ui-core';
+import { KpBehavior } from '@ketpsi/ui-core';
 
 const SVG = 'http://www.w3.org/2000/svg';
 /** The ring runs this far outside the element's border, so it shows on filled buttons and colored borders too. */

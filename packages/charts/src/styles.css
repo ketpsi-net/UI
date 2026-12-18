@@ -1,5 +1,5 @@
 /*
- * Styles of @ketpsi-net/ui-charts, in the same layers as @ketpsi-net/ui: the chart color tokens in kp.tokens (a theme can set
+ * Styles of @ketpsi/ui-charts, in the same layers as @ketpsi/ui: the chart color tokens in kp.tokens (a theme can set
  * them from kp.theme), the charts in kp.components. Text uses the theme's text tokens; only marks take chart colors.
  */
 @layer kp.tokens, kp.components, kp.theme;

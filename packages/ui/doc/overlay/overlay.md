@@ -1,5 +1,5 @@
 # overlay.ts / overlay.css
-[Source](../../src/overlay/overlay.ts) · [Styles](../../src/overlay/overlay.css) · Package: @ketpsi-net/ui
+[Source](../../src/overlay/overlay.ts) · [Styles](../../src/overlay/overlay.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-overlay`: a small panel that opens next to a button, for a few fields or a picker (PrimeNG's `p-overlayPanel`). For example, a "jump to month" form next to a calendar, or a parameter picker next to a template editor.

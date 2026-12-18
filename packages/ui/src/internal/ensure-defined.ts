@@ -1,4 +1,4 @@
-import { defineBehavior, isBehaviorDefined, type KpAnyBehaviorType } from '@ketpsi-net/ui-core';
+import { defineBehavior, isBehaviorDefined, type KpAnyBehaviorType } from '@ketpsi/ui-core';
 
 /**
  * Defines a behavior if nothing is defined under its attribute yet. Services such as `openDialog` and `toast` call

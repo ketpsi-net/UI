@@ -1,7 +1,7 @@
 import { DestroyRef, Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { NG_VALIDATORS, NG_VALUE_ACCESSOR, type ControlValueAccessor, type ValidationErrors, type Validator } from '@angular/forms';
-import { KpFile } from '@ketpsi-net/ui';
-import { getBehavior, getLocale, upgrade, type KpUploadedFile } from '@ketpsi-net/ui-core';
+import { KpFile } from '@ketpsi/ui';
+import { getBehavior, getLocale, upgrade, type KpUploadedFile } from '@ketpsi/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to a `kp-file` input that uploads (`upload="name"`). The

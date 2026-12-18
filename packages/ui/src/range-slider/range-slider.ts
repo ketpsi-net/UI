@@ -1,4 +1,4 @@
-import { digitsFor, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, toLocalDigits } from '@ketpsi-net/ui-core';
+import { digitsFor, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, toLocalDigits } from '@ketpsi/ui-core';
 
 /** Ticks are drawn only up to this many steps; past it they would be a solid line. */
 const MAX_TICKS = 50;

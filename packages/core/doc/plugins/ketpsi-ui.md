@@ -1,5 +1,5 @@
 # ketpsi-ui.ts
-[Source](../../src/plugins/ketpsi-ui.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/plugins/ketpsi-ui.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 The entry point of the library. `KetPsiUI` (an instance of `KetPsiUIApi`) installs plugins, defines behaviors, registers calendars and gets or sets the locale and the theme. An app calls `KetPsiUI.use(kpComponents)` once at start-up. A plugin is the unit of extension: it can define components, locales, themes, calendars, lookups, tables and icon sets. A locale from `defineLocale` and a theme from `defineTheme` are plugins, so `KetPsiUI.use(fa)` and `KetPsiUI.use(materialTheme)` register them.
@@ -34,4 +34,4 @@ The entry point of the library. `KetPsiUI` (an instance of `KetPsiUIApi`) instal
 - The state behind `define`, `locale` and `theme` is global per page, not per `KetPsiUIApi` instance. `isInstalled` is the only per-instance state.
 
 ## Related
-[registry](../behaviors/registry.md) · [lookup](../lookups/lookup.md) · [table](../tables/table.md) · [icons](../icons/icons.md) · [locale](../locale/locale.md) · [theme](../themes/theme.md) · [index](../index.md) · [Architecture](../../../../docs/architecture.md) · [@ketpsi-net/ui index](../../../ui/doc/index.md)
+[registry](../behaviors/registry.md) · [lookup](../lookups/lookup.md) · [table](../tables/table.md) · [icons](../icons/icons.md) · [locale](../locale/locale.md) · [theme](../themes/theme.md) · [index](../index.md) · [Architecture](../../../../docs/architecture.md) · [@ketpsi/ui index](../../../ui/doc/index.md)

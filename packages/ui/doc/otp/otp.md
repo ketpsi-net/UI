@@ -1,5 +1,5 @@
 # otp.ts / otp.css
-[Source (ts)](../../src/otp/otp.ts) · [Source (css)](../../src/otp/otp.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/otp/otp.ts) · [Source (css)](../../src/otp/otp.css) · Package: @ketpsi/ui
 
 ## Purpose
 `KpOtp` (`<input kp-otp length="6">`) shows a one-time (verification) code as one box per character. It is an option on a text input: the input stays the one real control, so `name`, `FormData`, `required`, form reset, the field's label and Angular's built-in accessor need no extra code.

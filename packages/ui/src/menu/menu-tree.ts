@@ -1,4 +1,4 @@
-import { createTypeahead, ensureId, hidePopover, nextRovingIndex, placeFloating, showPopover, type KpPlaceOptions } from '@ketpsi-net/ui-core';
+import { createTypeahead, ensureId, hidePopover, nextRovingIndex, placeFloating, showPopover, type KpPlaceOptions } from '@ketpsi/ui-core';
 
 export const MENU_ITEMS = 'button, a[href], [role="menuitem"]';
 const LEVELS = '[kp-menu], [kp-menubar], [data-kp-submenu]';

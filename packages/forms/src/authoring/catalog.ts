@@ -91,7 +91,7 @@ export interface KpCatalogItem {
   readonly properties: readonly KpPropertySpec[];
 }
 
-/** Settings every field or section has, from @ketpsi-net/ui-forms: conditions, formulas, actions. */
+/** Settings every field or section has, from @ketpsi/ui-forms: conditions, formulas, actions. */
 export const behaviorProperties: readonly KpPropertySpec[] = [
   { attribute: 'data-show-if', label: 'Show when', kind: 'expression', description: 'Shown only while the formula is true; hidden fields are disabled and not sent.' },
   { attribute: 'data-enable-if', label: 'Enabled when', kind: 'expression', description: 'Enabled only while the formula is true.' },

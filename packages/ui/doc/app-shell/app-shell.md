@@ -1,5 +1,5 @@
 # app-shell.ts / app-shell.css
-[Source (ts)](../../src/app-shell/app-shell.ts) · [Source (css)](../../src/app-shell/app-shell.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/app-shell/app-shell.ts) · [Source (css)](../../src/app-shell/app-shell.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-app-shell>` (`KpAppShell`): the frame of an application: a header on top, a navigation at the inline-start edge (the right in right-to-left text) and the main content, which scrolls on its own. Mobile-first: on narrow screens the navigation is an off-canvas drawer opened by a toggle button; on wide screens it is a column that can collapse to an icon rail.

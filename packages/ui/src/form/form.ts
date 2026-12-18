@@ -1,4 +1,4 @@
-import { getFormValue, KpBehavior, type KpFormValueProvider } from '@ketpsi-net/ui-core';
+import { getFormValue, KpBehavior, type KpFormValueProvider } from '@ketpsi/ui-core';
 import { guardReadOnly } from '../internal/read-only';
 
 const SKIPPED_INPUT_TYPES = new Set(['hidden', 'submit', 'reset', 'button', 'image']);

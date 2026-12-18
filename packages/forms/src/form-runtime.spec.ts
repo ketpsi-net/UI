@@ -1,5 +1,5 @@
-import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi-net/ui-core';
-import { KpField, KpForm, KpNumber } from '@ketpsi-net/ui';
+import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi/ui-core';
+import { KpField, KpForm, KpNumber } from '@ketpsi/ui';
 import { defineFormModule, registerFormModule } from './form-module';
 import { KpFormRuntime } from './form-runtime';
 import { configureFormRequests } from './request';

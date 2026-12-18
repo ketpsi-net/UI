@@ -1,5 +1,5 @@
 # locale.ts
-[Source](../../src/locale/locale.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/locale/locale.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 Holds the active locale (texts, direction, digits, calendar, month and weekday names, number and search rules) and notifies components when it changes. Components never hard-code user-facing text; they read `getLocale().text`. The core is language-neutral and ships only `en`; every other language is a locale plugin, built with `defineLocale`, such as [fa](../../../locale-fa/doc/fa.md) and [ar](../../../locale-ar/doc/ar.md). Apps switch with `KetPsiUI.locale = fa` ([ketpsi-ui](../plugins/ketpsi-ui.md)).
@@ -35,7 +35,7 @@ Holds the active locale (texts, direction, digits, calendar, month and weekday n
 ## Defining translations
 **(a) A new language.** Give the code and the texts you translate; the rest comes from `Intl` or English:
 ```ts
-import { defineLocale, KetPsiUI } from '@ketpsi-net/ui-core';
+import { defineLocale, KetPsiUI } from '@ketpsi/ui-core';
 
 export const de = defineLocale({
   code: 'de-DE',
@@ -44,12 +44,12 @@ export const de = defineLocale({
 KetPsiUI.use(de); // for a language picker
 KetPsiUI.locale = de; // or KetPsiUI.locale = 'de-DE' once registered
 ```
-Add `monthNames`, `firstDayOfWeek`, `number`, `normalizeSearch` or `calendars` when the language needs them; `@ketpsi-net/ui-locale-fa` is a full example.
+Add `monthNames`, `firstDayOfWeek`, `number`, `normalizeSearch` or `calendars` when the language needs them; `@ketpsi/ui-locale-fa` is a full example.
 
 **(b) Override some texts of an existing locale.** Spread it into a new definition:
 ```ts
-import { defineLocale, KetPsiUI } from '@ketpsi-net/ui-core';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { defineLocale, KetPsiUI } from '@ketpsi/ui-core';
+import { fa } from '@ketpsi/ui-locale-fa';
 
 const myFa = defineLocale({ ...fa, text: { ...fa.text, noRows: 'موردی وجود ندارد' } });
 KetPsiUI.locale = myFa;
@@ -65,18 +65,18 @@ The spread keeps the calendars, so they are registered again.
 ## English UI with another calendar
 The language and the calendar are separate. To show Persian dates in an English UI:
 
-- **One input:** `<input kp-date calendar="persian">`, with the Persian calendar registered (`KetPsiUI.use(fa)` or `KetPsiUI.calendar(persian)`, from `@ketpsi-net/ui-locale-fa`). The input types, parses and shows Persian dates with English month names (`Mordad`); its value stays a Gregorian ISO date.
+- **One input:** `<input kp-date calendar="persian">`, with the Persian calendar registered (`KetPsiUI.use(fa)` or `KetPsiUI.calendar(persian)`, from `@ketpsi/ui-locale-fa`). The input types, parses and shows Persian dates with English month names (`Mordad`); its value stays a Gregorian ISO date.
 - **The whole app:**
 ```ts
-import { defineLocale, en, KetPsiUI } from '@ketpsi-net/ui-core';
-import { persian } from '@ketpsi-net/ui-locale-fa';
+import { defineLocale, en, KetPsiUI } from '@ketpsi/ui-core';
+import { persian } from '@ketpsi/ui-locale-fa';
 
 KetPsiUI.locale = defineLocale({ ...en, code: 'en-IR', calendar: 'persian', firstDayOfWeek: 6, calendars: [persian] });
 ```
 Date inputs without a `calendar` attribute, the date columns of a data table and the date filters then all follow it. The same works with `calendar: 'islamic'` ([hijri-calendar](../../../locale-ar/doc/hijri-calendar.md)).
 
 ## Decisions and why
-- **The core ships only English.** It is language-neutral, so an app pays only for the languages it uses; Persian and Arabic are the packages `@ketpsi-net/ui-locale-fa` and `@ketpsi-net/ui-locale-ar`.
+- **The core ships only English.** It is language-neutral, so an app pays only for the languages it uses; Persian and Arabic are the packages `@ketpsi/ui-locale-fa` and `@ketpsi/ui-locale-ar`.
 - **A locale is a plugin.** `defineLocale` returns something `KetPsiUI.use` accepts, so a language picker can list `getLocales()` and switch by code, and a locale registers the calendars it needs itself.
 - **`defineLocale` fills the gaps from `Intl` and English.** A new language needs only a code and its texts; the layout fields (direction, digits, first day, weekday names) have sensible defaults. The code gives no further reason.
 - **Calendars are registered with the locale, immediately.** Using a locale is enough to use its calendar, even before it is registered or active.

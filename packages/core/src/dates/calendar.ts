@@ -2,7 +2,7 @@
  * Calendar arithmetic on day numbers. A day is an integer (the Julian Day Number), the same in every calendar, so
  * adding days, comparing and converting are plain integer operations. Core has the (proleptic) Gregorian calendar;
  * other calendars come with locale packages or an app (`registerCalendar`), such as the Persian calendar in
- * `@ketpsi-net/ui-locale-fa` and the Hijri calendar in `@ketpsi-net/ui-locale-ar`. Nothing here depends on the browser's
+ * `@ketpsi/ui-locale-fa` and the Hijri calendar in `@ketpsi/ui-locale-ar`. Nothing here depends on the browser's
  * `Intl`, so every browser and device gives the same dates.
  */
 

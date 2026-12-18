@@ -1,4 +1,4 @@
-import { KpBehavior } from '@ketpsi-net/ui-core';
+import { KpBehavior } from '@ketpsi/ui-core';
 
 const COLORS = ['primary', 'success', 'warning', 'danger', 'neutral'] as const;
 

@@ -1,5 +1,5 @@
 # column-chooser.ts
-[Source](../../src/data-table/column-chooser.ts) · Package: @ketpsi-net/ui
+[Source](../../src/data-table/column-chooser.ts) · Package: @ketpsi/ui
 
 ## Purpose
 `ColumnChooser<T>`: the popup of a [data table](data-table.md) where the user shows or hides columns and restores the default layout. Opened by `chooseColumns()` or the `columns` command. Internal to the package.

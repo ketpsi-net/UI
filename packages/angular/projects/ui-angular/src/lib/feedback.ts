@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { confirmPopup, messageBox, toast } from '@ketpsi-net/ui';
+import { confirmPopup, messageBox, toast } from '@ketpsi/ui';
 
 /**
- * Injectable `toast` from `@ketpsi-net/ui`, so components depend on something they can replace in tests.
+ * Injectable `toast` from `@ketpsi/ui`, so components depend on something they can replace in tests.
  *
  * ```ts
  * readonly #toast = inject(KpToast);
@@ -21,7 +21,7 @@ export class KpToast {
 }
 
 /**
- * Injectable `messageBox` from `@ketpsi-net/ui`: `alert`, `confirm` (boolean), `ask` (yes/no/cancel) and `show`.
+ * Injectable `messageBox` from `@ketpsi/ui`: `alert`, `confirm` (boolean), `ask` (yes/no/cancel) and `show`.
  *
  * ```ts
  * if (await inject(KpMessageBox).confirm('Delete this cash box?', { type: 'danger' })) …
@@ -33,6 +33,6 @@ export class KpMessageBox {
   readonly alert = messageBox.alert;
   readonly confirm = messageBox.confirm;
   readonly ask = messageBox.ask;
-  /** Yes/No in a small panel next to a button instead of a modal: `confirmPopup` from `@ketpsi-net/ui`. */
+  /** Yes/No in a small panel next to a button instead of a modal: `confirmPopup` from `@ketpsi/ui`. */
   readonly confirmPopup = confirmPopup;
 }

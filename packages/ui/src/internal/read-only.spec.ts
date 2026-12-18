@@ -1,4 +1,4 @@
-import { defineBehavior, flushBehaviors } from '@ketpsi-net/ui-core';
+import { defineBehavior, flushBehaviors } from '@ketpsi/ui-core';
 import { KpField } from '../field/field';
 import { KpForm } from '../form/form';
 

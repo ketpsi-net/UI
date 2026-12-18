@@ -18,7 +18,7 @@ function copyCss(packageDir: string): Plugin {
   };
 }
 
-/** Shared Vite library-mode config for the `@ketpsi-net/*` packages: ES modules only, `@ketpsi-net/*` kept external. */
+/** Shared Vite library-mode config for the `@ketpsi/*` packages: ES modules only, `@ketpsi/*` kept external. */
 export function libraryConfig(packageDir: string, options: { css?: boolean; entries?: Record<string, string> } = {}): UserConfig {
   // More than one entry (`index` plus a subpath such as `authoring/index`): each becomes dist/<name>.js.
   const entry = options.entries
@@ -31,7 +31,7 @@ export function libraryConfig(packageDir: string, options: { css?: boolean; entr
       emptyOutDir: true,
       sourcemap: true,
       minify: false,
-      rollupOptions: { external: [/^@ketpsi-net\//] },
+      rollupOptions: { external: [/^@ketpsi\//] },
     },
     plugins: options.css ? [copyCss(packageDir)] : [],
   };

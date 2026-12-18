@@ -1,5 +1,5 @@
 # loading.ts / loading.css
-[Source (ts)](../../src/loading/loading.ts) · [Source (css)](../../src/loading/loading.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/loading/loading.ts) · [Source (css)](../../src/loading/loading.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-loading="text"` on any element covers it with a spinner overlay and blocks it until the attribute is removed. `withLoading(work, target, text)` sets and removes it around a promise. On `<body>` it covers the whole window.

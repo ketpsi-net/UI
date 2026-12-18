@@ -1,5 +1,5 @@
 # describe.ts
-[Source](../../src/authoring/describe.ts) · Package: @ketpsi-net/ui-forms
+[Source](../../src/authoring/describe.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 Answers a designer's question "what did I click, and which settings do I show for it?". `describeElement(tree, element)` takes the element found by [treeNodeAt](dom.md) and returns the catalog item it belongs to, the element to select, and the settings for the properties panel. `catalogByCategory()` groups the catalog for a palette. It needs no DOM.

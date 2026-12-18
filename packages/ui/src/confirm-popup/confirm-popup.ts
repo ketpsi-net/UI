@@ -1,4 +1,4 @@
-import { ensureId, getBehavior, getLocale, upgrade } from '@ketpsi-net/ui-core';
+import { ensureId, getBehavior, getLocale, upgrade } from '@ketpsi/ui-core';
 import type { KpMessageType } from '../message-box/message-box';
 import { KpOverlay } from '../overlay/overlay';
 

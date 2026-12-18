@@ -1,5 +1,5 @@
 # kp-text-value-accessor.ts
-[Source](../../src/lib/kp-text-value-accessor.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-text-value-accessor.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 `KpTextValueAccessor` binds `formControlName`, `formControl` and `ngModel` on plain text inputs (no type, `text`, `search`, `tel`) and textareas. In a `kp-field` these show their digits in the digits of the page: Persian in a Persian locale ([local-digits](../../../../../ui/doc/field/local-digits.md)). The accessor gives Angular the text with **Latin** digits, so the form value is the same whatever the user typed or sees. Elsewhere it behaves like Angular's `DefaultValueAccessor`, which it replaces when `KpForms` is imported.

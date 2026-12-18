@@ -1,4 +1,4 @@
-import { defineBehavior, defineLookup, flushBehaviors, getBehavior, type KpLookupContext, registerLookup } from '@ketpsi-net/ui-core';
+import { defineBehavior, defineLookup, flushBehaviors, getBehavior, type KpLookupContext, registerLookup } from '@ketpsi/ui-core';
 import { KpField } from '../field/field';
 import { KpLookup } from './lookup';
 

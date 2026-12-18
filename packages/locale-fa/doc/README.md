@@ -1,10 +1,10 @@
-# @ketpsi-net/ui-locale-fa
+# @ketpsi/ui-locale-fa
 
-Persian (Iran) for KetPsi.UI: the `fa` locale and the Persian (Jalali) calendar. It is a plugin on top of [@ketpsi-net/ui-core](../../core/doc/README.md), which is language-neutral and ships only `en`. It has no runtime dependency except the core.
+Persian (Iran) for KetPsi.UI: the `fa` locale and the Persian (Jalali) calendar. It is a plugin on top of [@ketpsi/ui-core](../../core/doc/README.md), which is language-neutral and ships only `en`. It has no runtime dependency except the core.
 
 ```ts
-import { KetPsiUI } from '@ketpsi-net/ui-core';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { KetPsiUI } from '@ketpsi/ui-core';
+import { fa } from '@ketpsi/ui-locale-fa';
 
 KetPsiUI.use(fa); // registered, so a language picker can list it
 KetPsiUI.locale = fa; // active (also registers it and the Persian calendar)

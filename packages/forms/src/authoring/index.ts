@@ -1,5 +1,5 @@
 /**
- * `@ketpsi-net/ui-forms/authoring`: what a form designer or a server needs to work with forms written as HTML — read them
+ * `@ketpsi/ui-forms/authoring`: what a form designer or a server needs to work with forms written as HTML — read them
  * into a tree with line numbers, check them, write them back tidily, draw them on a canvas, and the catalog of
  * components to offer. Apps that only show forms never load it.
  */

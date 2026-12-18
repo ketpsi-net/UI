@@ -1,5 +1,5 @@
 /*
- * Styles of @ketpsi-net/ui-flow, in the same layers as @ketpsi-net/ui: tokens in kp.tokens (a theme can set them from
+ * Styles of @ketpsi/ui-flow, in the same layers as @ketpsi/ui: tokens in kp.tokens (a theme can set them from
  * kp.theme), the canvas in kp.components. Nodes are the app's own elements: only their placement, focus, selection
  * and error marks are set here, never their look.
  */

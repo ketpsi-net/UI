@@ -1,4 +1,4 @@
-import { getLocale, KpBehavior, onLocaleChange, upgrade } from '@ketpsi-net/ui-core';
+import { getLocale, KpBehavior, onLocaleChange, upgrade } from '@ketpsi/ui-core';
 import { ensureDefined } from '../internal/ensure-defined';
 
 /**

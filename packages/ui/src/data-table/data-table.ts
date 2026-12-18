@@ -28,7 +28,7 @@ import {
   shouldVirtualize,
   sortRows,
   toLocalDigits,
-} from '@ketpsi-net/ui-core';
+} from '@ketpsi/ui-core';
 import { ensureDefined } from '../internal/ensure-defined';
 import { KpDate } from '../date/date';
 import { KpLookup } from '../lookup/lookup';

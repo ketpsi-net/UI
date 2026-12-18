@@ -1,5 +1,5 @@
 # range-slider.ts / range-slider.css
-[Source (ts)](../../src/range-slider/range-slider.ts) · [Source (css)](../../src/range-slider/range-slider.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/range-slider/range-slider.ts) · [Source (css)](../../src/range-slider/range-slider.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-range-slider>` (or `<fieldset kp-range-slider>`) is a from–to range with two thumbs on one track, for filters such as an amount, a price or a number of days (PrimeNG's `p-slider` with `range`). It holds two native `<input type="range">`, the low end first, so forms, keyboard use, `required`, reset and framework bindings work as for any range input, and each end keeps its own `name`.

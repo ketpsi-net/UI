@@ -1,5 +1,5 @@
-import { defineBehavior, defineLookup, defineTable, en, flushBehaviors, getBehavior, registerLookup, registerTable, setLocale } from '@ketpsi-net/ui-core';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { defineBehavior, defineLookup, defineTable, en, flushBehaviors, getBehavior, registerLookup, registerTable, setLocale } from '@ketpsi/ui-core';
+import { fa } from '@ketpsi/ui-locale-fa';
 import { KpDataTable } from '../data-table/data-table';
 import { KpLookup } from '../lookup/lookup';
 import { KpNumber } from '../number/number';

@@ -1,5 +1,5 @@
 # persian-calendar.ts
-[Source](../src/persian-calendar.ts) · Package: @ketpsi-net/ui-locale-fa
+[Source](../src/persian-calendar.ts) · Package: @ketpsi/ui-locale-fa
 
 ## Purpose
 The Persian (Jalali, solar Hijri) calendar for the day-number system of the core ([calendar](../../core/doc/dates/calendar.md)). It is what `<input kp-date calendar="persian">` and the `fa` locale use. Moved here from the core.

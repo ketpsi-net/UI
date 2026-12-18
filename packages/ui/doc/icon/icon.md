@@ -1,5 +1,5 @@
 # icon.ts / icon.css / basic-icons.ts
-[Source (ts)](../../src/icon/icon.ts) · [Source (css)](../../src/icon/icon.css) · [Source (basic icons)](../../src/icon/basic-icons.ts) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/icon/icon.ts) · [Source (css)](../../src/icon/icon.css) · [Source (basic icons)](../../src/icon/basic-icons.ts) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-icon` draws an icon from the registry ([icons](../../../core/doc/icons/icons.md)) in the text color, at the size of the text. It adds nothing inside the element: the SVG is a CSS mask.

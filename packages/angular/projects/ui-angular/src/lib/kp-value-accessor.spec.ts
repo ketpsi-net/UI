@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { KpLookup } from '@ketpsi-net/ui';
-import { defineLookup, en, flushBehaviors, getBehavior, setLocale } from '@ketpsi-net/ui-core';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { KpLookup } from '@ketpsi/ui';
+import { defineLookup, en, flushBehaviors, getBehavior, setLocale } from '@ketpsi/ui-core';
+import { fa } from '@ketpsi/ui-locale-fa';
 import { KpValueAccessor } from './kp-value-accessor';
 import { provideKetPsiUi } from './provide-ketpsi-ui';
 

@@ -1,5 +1,5 @@
 # icons.ts
-[Source](../../src/icons/icons.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/icons/icons.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 The icon registry. An app (or a plugin) registers SVG icons under names, and every `<span kp-icon="name">` draws the one with its name ([icon component](../../../ui/doc/icon/icon.md)). The registry only turns SVG markup into a CSS-ready data URL and tells listeners when something was registered; it has no DOM and no CSS.

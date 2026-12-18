@@ -1,5 +1,5 @@
 # skeleton.ts
-[Source (ts)](../../src/skeleton/skeleton.ts) · [Source (css)](../../src/skeleton/skeleton.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/skeleton/skeleton.ts) · [Source (css)](../../src/skeleton/skeleton.css) · Package: @ketpsi/ui
 
 ## Purpose
 `[kp-skeleton]` (`KpSkeleton`) is a group that shows its content as shimmering placeholder blocks while it is loading. Put it around a form, a card or any section. While `loading` is set, every field, button, label, heading, paragraph and image inside keeps its size and place but shows a block instead of its value. When `loading` goes away (or becomes `"false"`), the real content shows, already in place, so the page doesn't jump.

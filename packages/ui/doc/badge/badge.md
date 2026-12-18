@@ -1,5 +1,5 @@
 # badge.css
-[Source (css)](../../src/badge/badge.css) · Package: @ketpsi-net/ui
+[Source (css)](../../src/badge/badge.css) · Package: @ketpsi/ui
 
 ## Purpose
 CSS-only `<span kp-badge>`: a small count or status label. No behavior class; nothing to register.

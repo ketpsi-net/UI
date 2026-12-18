@@ -1,5 +1,5 @@
 # split-button.ts / split-button.css
-[Source](../../src/split-button/split-button.ts) · [Styles](../../src/split-button/split-button.css) · Package: @ketpsi-net/ui
+[Source](../../src/split-button/split-button.ts) · [Styles](../../src/split-button/split-button.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-split-button` joins a main `kp-button` to a button that opens a `kp-menu` of related actions, such as "Export to Excel" with "All pages / This page". It replaces PrimeNG's `p-splitButton`.

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { dayFromIso, en, formatDay, getCalendar, gregorian, isCalendarId, isoFromDay, monthName, parseDay, setLocale, weekdayNames } from '@ketpsi-net/ui-core';
-import { fa, persian } from '@ketpsi-net/ui-locale-fa';
+import { dayFromIso, en, formatDay, getCalendar, gregorian, isCalendarId, isoFromDay, monthName, parseDay, setLocale, weekdayNames } from '@ketpsi/ui-core';
+import { fa, persian } from '@ketpsi/ui-locale-fa';
 import { ar, normalizeArabic } from './ar';
 import { configureHijri, isHijriLeapYear, islamic } from './hijri-calendar';
 

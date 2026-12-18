@@ -1,5 +1,5 @@
 # kp-value-accessor.ts
-[Source](../../src/lib/kp-value-accessor.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-value-accessor.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 A `ControlValueAccessor` directive that binds `formControlName`, `formControl` and `ngModel` to `<input kp-number>`, `<select kp-lookup>` and `<input kp-date>` with **typed values**: a `number | null` for the number input, the lookup's value type (for example a numeric id) for the select, and an ISO date string (`YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm` with `time`) or `null` for the date input. Angular's built-in accessors would give strings (for a date, the typed, possibly Jalali, text).

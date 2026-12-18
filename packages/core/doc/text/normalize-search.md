@@ -1,5 +1,5 @@
 # normalize-search.ts
-[Source](../../src/text/normalize-search.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/text/normalize-search.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 Makes text comparable for search. Lookups, autocomplete and data-table filtering use it. The core's rules are language-neutral; a language adds its own through the locale's `normalizeSearch` hook.

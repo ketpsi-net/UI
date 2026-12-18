@@ -1,11 +1,11 @@
 # data-table.ts / data-table.css
-[Source (ts)](../../src/data-table/data-table.ts) · [Source (css)](../../src/data-table/data-table.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/data-table/data-table.ts) · [Source (css)](../../src/data-table/data-table.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<table kp-data-table="name">` (`KpDataTable`): a data grid built from a **table definition** ([table](../../../core/doc/tables/table.md)) registered under that name. It shows the rows with sorting, a filter row, paging, selection, row numbers, totals, pinned columns, a column chooser, column resize and reorder, saved layout, Excel export and, when the definition says so, editable cells with new and removed rows. It replaces the old app's grid helpers (one definition per entity, [roadmap](../../../../docs/roadmap.md)).
 
 ```ts
-import { defineTable, KetPsiUI } from '@ketpsi-net/ui-core';
+import { defineTable, KetPsiUI } from '@ketpsi/ui-core';
 
 interface Cash { code: number; name: string; arzCode: number; amount: number | null; openedOn: string | null; active: boolean }
 
@@ -180,7 +180,7 @@ A cell is editable when its column has a `field` and `editable` is not `false`. 
 - **Custom editors (`editor`):** a column's `editor: KpCellEditor` replaces the built-in editor, so a cell can use any control: `{ create({ row, column, value, signal }) → { element, value(), focus?(), attached?() }`. The table puts `element` in the cell (marking it `kp-data-table-editor`), calls `attached()` once it is in the document (kp controls attach only there; write the initial value then), then `focus()` (default: the first control, a lookup's button first). `value()` is read when editing ends with Enter, Tab or leaving the cell; a custom editor always saves what `value()` says (it owns its value, so it needs no input or change event; an unchanged value does nothing). `signal` aborts when editing ends. Enter, Escape and Tab work as for built-in editors; popups of the control (lookup list, calendar, in the cell or in a `[popover]` elsewhere) count as inside the cell, also for the focus leaving the popup. Typing on the cell does not start a custom editor (Enter, F2 do), and a boolean column with an editor opens it instead of toggling. `controlEditor` builds one from markup (below).
 
 ```ts
-import { controlEditor } from '@ketpsi-net/ui';
+import { controlEditor } from '@ketpsi/ui';
 
 columns: [
   { field: 'card', title: 'Card', editor: controlEditor('<input kp-mask="9999 9999 9999 9999">') },

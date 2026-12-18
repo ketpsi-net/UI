@@ -1,5 +1,5 @@
 # kp-modal.ts
-[Source](../../src/lib/kp-modal.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-modal.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 `KpModal.open<C, R>(Component, options)` opens a standalone Angular component in a modal `<dialog kp-dialog>` and returns the dialog reference. It replaces the old app's `ModalService.open()`. The component can close the dialog with a result through `injectDialogRef<R>()`.
@@ -29,7 +29,7 @@ Exports: `KpModal` (injectable, `providedIn: 'root'`), `KP_DIALOG_REF` (injectio
 `injectDialogRef<R>()` is `inject(KP_DIALOG_REF)` typed as `KpDialogRef<R>`; it works only inside a component opened by `KpModal`.
 
 ## Decisions and why
-- **Named `KpModal`, not `KpDialog`.** `KpDialog` is already the behavior class of the dialog in `@ketpsi-net/ui`.
+- **Named `KpModal`, not `KpDialog`.** `KpDialog` is already the behavior class of the dialog in `@ketpsi/ui`.
 - **The component's parent injector is `options.injector`, or the root injector by default, plus `KP_DIALOG_REF`.** `KpModal` is a root service, so it cannot see the caller's providers by itself; a caller that has component- or route-level providers passes `inject(Injector)`.
 - **Attached to `ApplicationRef` and destroyed on close.** The component lives inside DOM the dialog service created outside Angular's tree, so Angular must be told to check it and to dispose of it.
 - **A result goes through `injectDialogRef().close(value)`.** The same `closed` promise and typed value as `openDialog`; no Angular-specific result channel.

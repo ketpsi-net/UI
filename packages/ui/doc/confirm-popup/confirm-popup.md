@@ -1,5 +1,5 @@
 # confirm-popup.ts
-[Source](../../src/confirm-popup/confirm-popup.ts) · Styles in [message-box.css](../../src/message-box/message-box.css) · Package: @ketpsi-net/ui
+[Source](../../src/confirm-popup/confirm-popup.ts) · Styles in [message-box.css](../../src/message-box/message-box.css) · Package: @ketpsi/ui
 
 ## Purpose
 `confirmPopup(anchor, message, options?)` asks a yes/no question in a small panel next to a button (PrimeNG's `p-confirmPopup`) and returns a `Promise<boolean>`, `true` for Yes. It is not a component of its own: it builds a message and two `kp-button`s inside a [kp-overlay](../overlay/overlay.md) panel, so placement, following the anchor while scrolling, and closing all come from that panel. Use it instead of [messageBox.confirm](../message-box/message-box.md) when the question belongs to one button on the page, such as delete on a table row.

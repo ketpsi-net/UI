@@ -1,4 +1,4 @@
-import { getBehaviors, getControlValue, isoFromDay, type KpCellEditor, type KpColumn, upgrade } from '@ketpsi-net/ui-core';
+import { getBehaviors, getControlValue, isoFromDay, type KpCellEditor, type KpColumn, upgrade } from '@ketpsi/ui-core';
 
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -85,7 +85,7 @@ interface ValueSetters {
 const asText = (value: unknown): string => (value === null || value === undefined ? '' : value instanceof Date ? value.toISOString().slice(0, 10) : String(value));
 const isEmpty = (value: unknown): boolean => value === null || value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
 
-/** Writes a value through the control's component when it has one (as `writeValue` of `@ketpsi-net/ui-forms` does for a form field). */
+/** Writes a value through the control's component when it has one (as `writeValue` of `@ketpsi/ui-forms` does for a form field). */
 function writeControl<T>(control: Control, column: KpColumn<T>, raw: unknown): void {
   const value = column.type === 'date' && typeof raw === 'number' ? isoFromDay(raw) : raw;
   const behaviors = getBehaviors(control) as readonly ValueSetters[];

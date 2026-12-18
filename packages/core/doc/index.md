@@ -1,8 +1,8 @@
 # index.ts
-[Source](../src/index.ts) · Package: @ketpsi-net/ui-core
+[Source](../src/index.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
-The public API of `@ketpsi-net/ui-core`. Everything not listed here (for example `disposeBehavior`) is internal. The package is ESM, has no runtime dependencies and is marked `sideEffects: false`.
+The public API of `@ketpsi/ui-core`. Everything not listed here (for example `disposeBehavior`) is internal. The package is ESM, has no runtime dependencies and is marked `sideEffects: false`.
 
 ## Public API
 | Export | Kind | Documented in |
@@ -48,7 +48,7 @@ The public API of `@ketpsi-net/ui-core`. Everything not listed here (for example
 | `createXlsx`, `downloadBlob`, `columnName`, `KpSheet`, `KpSheetCell` | functions, types | [xlsx](tables/xlsx.md) |
 
 ## Decisions and why
-- **One flat entry point (`exports["."]`).** Consumers import from `@ketpsi-net/ui-core` only; internal files can move freely.
+- **One flat entry point (`exports["."]`).** Consumers import from `@ketpsi/ui-core` only; internal files can move freely.
 - **Named exports, no default and no side effects.** Importing the package defines nothing; components are registered explicitly through a plugin.
 
 ## Related

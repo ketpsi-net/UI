@@ -1,8 +1,8 @@
 # index.ts
-[Source](../src/index.ts) · Package: @ketpsi-net/ui-locale-ar
+[Source](../src/index.ts) · Package: @ketpsi/ui-locale-ar
 
 ## Purpose
-The public API of `@ketpsi-net/ui-locale-ar`. The package is ESM, depends only on `@ketpsi-net/ui-core` and is marked `sideEffects: false`.
+The public API of `@ketpsi/ui-locale-ar`. The package is ESM, depends only on `@ketpsi/ui-core` and is marked `sideEffects: false`.
 
 ## Public API
 | Export | Kind | Documented in |

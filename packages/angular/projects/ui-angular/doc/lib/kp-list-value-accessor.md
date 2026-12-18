@@ -1,5 +1,5 @@
 # kp-list-value-accessor.ts
-[Source](../../src/lib/kp-list-value-accessor.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-list-value-accessor.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 A `ControlValueAccessor` directive that binds `formControlName`, `formControl` and `ngModel` to `<ul kp-list>` ([list](../../../../../ui/doc/list/list.md)). A single-choice list gives the selected value (`string | null`); a `multiple` list gives a `string[]`. Values are the items' `data-value`, else their text.

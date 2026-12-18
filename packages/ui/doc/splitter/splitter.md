@@ -1,5 +1,5 @@
 # splitter.ts / splitter.css
-[Source (ts)](../../src/splitter/splitter.ts) · [Source (css)](../../src/splitter/splitter.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/splitter/splitter.ts) · [Source (css)](../../src/splitter/splitter.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-splitter>` (`KpSplitter`): a container whose children are panes, side by side or stacked, with a handle between each pair that the user drags or moves with the keyboard. The behavior inserts the handles.

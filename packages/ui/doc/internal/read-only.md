@@ -1,5 +1,5 @@
 # read-only.ts
-[Source](../../src/internal/read-only.ts) · Package: @ketpsi-net/ui (not exported)
+[Source](../../src/internal/read-only.ts) · Package: @ketpsi/ui (not exported)
 
 ## Purpose
 `guardReadOnly(root, signal)` makes read-only controls look and act read-only. `kp-field` and `kp-form` both call it on their host. HTML honors `readonly` only on text boxes, and even there the box stays a tab stop with a caret and selectable text. On a select, checkbox or radio, HTML ignores `readonly`, and `disabled` drops the value from the form.

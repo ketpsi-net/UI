@@ -1,7 +1,7 @@
 import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpList } from '@ketpsi-net/ui';
-import { getBehavior, upgrade } from '@ketpsi-net/ui-core';
+import { KpList } from '@ketpsi/ui';
+import { getBehavior, upgrade } from '@ketpsi/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to `<ul kp-list>`. A single-choice list gives the selected

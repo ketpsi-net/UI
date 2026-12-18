@@ -1,5 +1,5 @@
 # design.ts / design.css
-[Source (ts)](../../src/design/design.ts) · [Source (css)](../../src/design/design.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/design/design.ts) · [Source (css)](../../src/design/design.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-design>` (`KpDesign`): design mode for the canvas of a form builder. The real components are drawn inside it, so the canvas looks like the finished form, but nothing can be used: no clicking, typing or submitting. Instead a click (or Tab) **selects** the element, so the builder can show its settings. It is the surface that the helpers of [authoring](../../../forms/doc/authoring/README.md) (`createFormDom`, `treeNodeAt`, `describeElement`) draw on.

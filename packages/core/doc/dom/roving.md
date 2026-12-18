@@ -1,5 +1,5 @@
 # roving.ts
-[Source](../../src/dom/roving.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/dom/roving.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 One pure function, `nextRovingIndex`, that decides where an arrow, Home or End key moves focus in a list of items (roving tabindex). Used by [tabs](../../../ui/doc/tabs/tabs.md), [toolbar](../../../ui/doc/toolbar/toolbar.md) and [menu](../../../ui/doc/menu/menu.md).

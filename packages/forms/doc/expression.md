@@ -1,5 +1,5 @@
 # expression.ts
-[Source](../src/expression.ts) · Package: @ketpsi-net/ui-forms
+[Source](../src/expression.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 A small, safe expression language for form attributes (`data-compute`, `data-show-if`, `data-set`, the `{…}` placeholders in `data-url` and so on). It parses text into a tree once and evaluates the tree against a scope (an object of names and values). It never runs JavaScript.

@@ -1,4 +1,4 @@
-import { ensureId, getLocale, KpBehavior, onFormReset, onLocaleChange } from '@ketpsi-net/ui-core';
+import { ensureId, getLocale, KpBehavior, onFormReset, onLocaleChange } from '@ketpsi/ui-core';
 
 /**
  * A password input with a button that shows and hides what was typed: `<input type="password" kp-password>`, best

@@ -1,5 +1,5 @@
 # tabs.ts / tabs.css
-[Source (ts)](../../src/tabs/tabs.ts) · [Source (css)](../../src/tabs/tabs.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/tabs/tabs.ts) · [Source (css)](../../src/tabs/tabs.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-tabs>` (`KpTabs`): tabs over panels with the ARIA tabs roles, roving focus and arrow keys that respect RTL.

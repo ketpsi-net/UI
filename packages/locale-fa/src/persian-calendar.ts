@@ -2,7 +2,7 @@
  * The Persian (Jalali, solar Hijri) calendar, with the well-known Borkowski algorithm (the same as jalaali-js). It
  * covers the years 1 to 3177 (Gregorian 622 to 3798).
  */
-import { gregorian, isValidDate, type KpCalendar, type KpDateParts } from '@ketpsi-net/ui-core';
+import { gregorian, isValidDate, type KpCalendar, type KpDateParts } from '@ketpsi/ui-core';
 
 const div = (a: number, b: number) => Math.trunc(a / b);
 const mod = (a: number, b: number) => a - Math.trunc(a / b) * b;

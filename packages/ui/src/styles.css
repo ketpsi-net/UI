@@ -1,4 +1,4 @@
-/* Structural styles of every @ketpsi-net/ui component, with default token values. A theme overrides the tokens. */
+/* Structural styles of every @ketpsi/ui component, with default token values. A theme overrides the tokens. */
 @layer kp.tokens, kp.components, kp.theme;
 
 @import url('./tokens.css');

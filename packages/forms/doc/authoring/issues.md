@@ -1,5 +1,5 @@
 # issues.ts
-[Source](../../src/authoring/issues.ts) · Package: @ketpsi-net/ui-forms
+[Source](../../src/authoring/issues.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 The one shape for a problem found in a form's files, shared by the parser and the checker.

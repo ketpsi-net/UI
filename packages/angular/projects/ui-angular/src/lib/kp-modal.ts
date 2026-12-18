@@ -8,7 +8,7 @@ import {
   Injector,
   type Type,
 } from '@angular/core';
-import { openDialog, type KpDialogOptions, type KpDialogRef } from '@ketpsi-net/ui';
+import { openDialog, type KpDialogOptions, type KpDialogRef } from '@ketpsi/ui';
 
 /** The dialog an Angular component was opened in. Read it with `injectDialogRef()`. */
 export const KP_DIALOG_REF = new InjectionToken<KpDialogRef<unknown>>('KP_DIALOG_REF');

@@ -1,5 +1,5 @@
 # template.ts
-[Source](../../src/dom/template.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/dom/template.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 `renderTemplate(html)` turns the HTML of a component's `x.html` file (imported as a string) into a fresh `DocumentFragment`. It is for components that add DOM; `KpButton` and `KpField` currently build their few elements in code and do not use it yet.

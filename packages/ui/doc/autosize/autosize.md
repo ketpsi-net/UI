@@ -1,5 +1,5 @@
 # autosize.ts / autosize.css
-[Source](../../src/autosize/autosize.ts) · [Styles](../../src/autosize/autosize.css) · Package: @ketpsi-net/ui
+[Source](../../src/autosize/autosize.ts) · [Styles](../../src/autosize/autosize.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-autosize` makes a textarea's height follow its text. `rows` is the minimum, `max-rows` the maximum.

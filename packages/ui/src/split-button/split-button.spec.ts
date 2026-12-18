@@ -1,5 +1,5 @@
-import { defineBehavior, en, flushBehaviors, getBehavior, setLocale } from '@ketpsi-net/ui-core';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { defineBehavior, en, flushBehaviors, getBehavior, setLocale } from '@ketpsi/ui-core';
+import { fa } from '@ketpsi/ui-locale-fa';
 import { KpButton } from '../button/button';
 import { KpMenu } from '../menu/menu';
 import { KpSplitButton } from './split-button';

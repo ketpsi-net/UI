@@ -1,4 +1,4 @@
-import { defineBehavior, defineLookup, flushBehaviors, getBehavior, registerLookup } from '@ketpsi-net/ui-core';
+import { defineBehavior, defineLookup, flushBehaviors, getBehavior, registerLookup } from '@ketpsi/ui-core';
 import { KpLookup } from './lookup';
 
 interface Item {

@@ -1,7 +1,7 @@
 import { KpBehavior } from '../behaviors/behavior';
 import { flushBehaviors, getBehavior, isBehaviorDefined } from '../behaviors/registry';
 import { en } from '../locale/locale';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { fa } from '@ketpsi/ui-locale-fa';
 import { renderTemplate } from '../dom/template';
 import { addIdReference, ensureId } from '../dom/ids';
 import { KetPsiUIApi, type KpPlugin } from './ketpsi-ui';

@@ -1,5 +1,5 @@
 # local-digits.ts
-[Source](../../src/field/local-digits.ts) · Package: @ketpsi-net/ui
+[Source](../../src/field/local-digits.ts) · Package: @ketpsi/ui
 
 ## Purpose
 Shows the digits of a plain text control in a `kp-field` in the digits of its place, like every other component: Persian `۱۴۰۳-۱۲۵` in a Persian page, Latin in an English one. Its value for the form stays in Latin digits. Used by [field](field.md).

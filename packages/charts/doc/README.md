@@ -1,11 +1,11 @@
-# @ketpsi-net/ui-charts
+# @ketpsi/ui-charts
 
-Charts for KetPsi.UI, as an optional package on top of [@ketpsi-net/ui-core](../../core/doc/README.md): line, area, grouped and stacked column, grouped and stacked bar and donut charts, and sparklines for stat tiles. Like the components, they are `kp-*` attributes on native elements, and they follow the theme's colors, light and dark, the reading direction (time runs right to left in a right-to-left page) and the page's digits. An app that doesn't need charts doesn't load this package. Its only runtime dependency is the core.
+Charts for KetPsi.UI, as an optional package on top of [@ketpsi/ui-core](../../core/doc/README.md): line, area, grouped and stacked column, grouped and stacked bar and donut charts, and sparklines for stat tiles. Like the components, they are `kp-*` attributes on native elements, and they follow the theme's colors, light and dark, the reading direction (time runs right to left in a right-to-left page) and the page's digits. An app that doesn't need charts doesn't load this package. Its only runtime dependency is the core.
 
 ```ts
-import { KetPsiUI } from '@ketpsi-net/ui-core';
-import { kpCharts, registerChart } from '@ketpsi-net/ui-charts';
-import '@ketpsi-net/ui-charts/styles.css';
+import { KetPsiUI } from '@ketpsi/ui-core';
+import { kpCharts, registerChart } from '@ketpsi/ui-charts';
+import '@ketpsi/ui-charts/styles.css';
 
 KetPsiUI.use(kpCharts);
 registerChart('flow', {

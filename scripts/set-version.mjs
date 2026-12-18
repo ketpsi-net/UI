@@ -1,4 +1,4 @@
-// Gives every published @ketpsi-net package the same version and points their @ketpsi-net dependencies at it.
+// Gives every published @ketpsi package the same version and points their @ketpsi dependencies at it.
 //
 //   npm run version:set -- 0.2.0
 //   npm run version:set -- 0.2.0-beta.1
@@ -21,7 +21,7 @@ for (const { dir } of all) {
   manifest.version = version;
   for (const field of ['dependencies', 'peerDependencies']) {
     for (const name of Object.keys(manifest[field] ?? {})) {
-      if (name.startsWith('@ketpsi-net/')) manifest[field][name] = `^${version}`;
+      if (name.startsWith('@ketpsi/')) manifest[field][name] = `^${version}`;
     }
   }
   writeFileSync(path, JSON.stringify(manifest, null, 2) + '\n');

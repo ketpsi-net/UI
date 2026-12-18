@@ -1,5 +1,5 @@
 # pick-list.ts / pick-list.css
-[Source](../../src/pick-list/pick-list.ts) · [Styles](../../src/pick-list/pick-list.css) · Package: @ketpsi-net/ui
+[Source](../../src/pick-list/pick-list.ts) · [Styles](../../src/pick-list/pick-list.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-pick-list` shows a `<select multiple>` as two lists, the options still to choose and the chosen ones, and lets the user move options between them. It replaces PrimeNG's `p-pickList`, for choices such as a user's roles or the currencies to display.

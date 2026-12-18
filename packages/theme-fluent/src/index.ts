@@ -1,4 +1,4 @@
-import { defineTheme } from '@ketpsi-net/ui-core';
+import { defineTheme } from '@ketpsi/ui-core';
 import css from './theme.css?inline';
 
 /**

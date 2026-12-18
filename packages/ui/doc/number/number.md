@@ -1,5 +1,5 @@
 # number.ts / number.css
-[Source (ts)](../../src/number/number.ts) · [Source (css)](../../src/number/number.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/number/number.ts) · [Source (css)](../../src/number/number.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-number` turns `<input type="text">` into a numeric input: only digits, an optional minus and an optional decimal part are accepted, digits of any numbering system can be typed and are shown in the digits of the page (the locale's; see `digits`), and thousands can be grouped (`1,250,000`). `formValue` is a real `number` (or `null`), so `kp-form` ([form](../form/form.md)) and the Angular accessor ([kp-value-accessor](../../../angular/projects/ui-angular/doc/lib/kp-value-accessor.md)) give numbers, not strings.

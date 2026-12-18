@@ -1,5 +1,5 @@
 # layout.ts
-[Source](../../src/data-table/layout.ts) · Package: @ketpsi-net/ui
+[Source](../../src/data-table/layout.ts) · Package: @ketpsi/ui
 
 ## Purpose
 `ColumnLayout<T>`: the user's column order, visibility and widths for a [data table](data-table.md), starting from the table definition and saved in `localStorage` when the definition has `persist`. Also `LayoutColumn<T>` (a column with its id, `visible` and `width`) and `MIN_COLUMN_WIDTH` (48). The class is internal to the package; `KpDataTable` and the [column chooser](column-chooser.md) use it.

@@ -1,4 +1,4 @@
-import { addIdReference, ensureId } from '@ketpsi-net/ui-core';
+import { addIdReference, ensureId } from '@ketpsi/ui-core';
 
 type Side = 'prefix' | 'suffix';
 const SIDES: readonly Side[] = ['prefix', 'suffix'];

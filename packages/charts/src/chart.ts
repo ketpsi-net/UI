@@ -1,4 +1,4 @@
-import { KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
+import { KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
 import { dateFormat, niceTicks, numberFormat } from './format';
 
 /**

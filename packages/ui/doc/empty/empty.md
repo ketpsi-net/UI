@@ -1,5 +1,5 @@
 # empty.css
-[Source (css)](../../src/empty/empty.css) · Package: @ketpsi-net/ui
+[Source (css)](../../src/empty/empty.css) · Package: @ketpsi/ui
 
 ## Purpose
 CSS-only `kp-empty`: what a list, table or page shows when it has nothing yet (an empty inbox, a search with no match, a failed load). An icon, a heading, a line of text and actions, centered. No behavior class; nothing to register.

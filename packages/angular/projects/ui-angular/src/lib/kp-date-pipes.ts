@@ -1,5 +1,5 @@
 import { Pipe, type PipeTransform, signal } from '@angular/core';
-import { formatDate, formatRelativeTime, type KpDateInput, type KpFormatDateOptions, type KpRelativeTimeOptions, onLocaleChange } from '@ketpsi-net/ui-core';
+import { formatDate, formatRelativeTime, type KpDateInput, type KpFormatDateOptions, type KpRelativeTimeOptions, onLocaleChange } from '@ketpsi/ui-core';
 
 /**
  * Counts locale changes, so templates that show dates are drawn again in the new language. Read inside the pipes,

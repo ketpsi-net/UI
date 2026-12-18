@@ -1,5 +1,5 @@
 # kp-segmented-value-accessor.ts
-[Source](../../src/lib/kp-segmented-value-accessor.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-segmented-value-accessor.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 `KpSegmentedValueAccessor` binds `formControlName`, `formControl` and `ngModel` to a whole `kp-segmented` group ([segmented](../../../../../ui/doc/segmented/segmented.md)), the way PrimeNG's `p-selectButton` is bound. The value is the chosen value (`string | null`) for radios, a `string[]` for checkboxes, and a `boolean` for one checkbox (a toggle button). Part of `KpForms`.

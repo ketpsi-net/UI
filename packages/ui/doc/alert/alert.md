@@ -1,5 +1,5 @@
 # alert.ts / alert.css
-[Source (ts)](../../src/alert/alert.ts) · [Source (css)](../../src/alert/alert.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/alert/alert.ts) · [Source (css)](../../src/alert/alert.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-alert type="warning">` is an inline message in the page: a box in the type's container color (`--kp-color-<type>-container`, with `--kp-color-on-<type>-container` text) with a colored start edge and an icon. It can be made dismissible.

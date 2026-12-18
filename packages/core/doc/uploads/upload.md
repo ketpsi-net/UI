@@ -1,5 +1,5 @@
 # upload.ts
-[Source](../../src/uploads/upload.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/uploads/upload.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 The uploader registry. An uploader describes where the files of a file field go and how an uploaded file is deleted. An app registers it once under a name, and every `<input type="file" kp-file upload="name">` uses it ([file component](../../../ui/doc/file/file.md)). The field's value is then the reference the server returned for each file, not the file.

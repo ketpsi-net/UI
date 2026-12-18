@@ -1,5 +1,5 @@
 # catalog.ts
-[Source](../../src/authoring/catalog.ts) · Package: @ketpsi-net/ui-forms
+[Source](../../src/authoring/catalog.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 What a form designer offers: the components it can place (its palette), the markup each one adds, and the settings each one has (its properties panel). The checker uses the same list to know which attributes are expected, so the designer and the checker always agree.

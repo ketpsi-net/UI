@@ -1,5 +1,5 @@
 # manifest.ts
-[Source](../../src/authoring/manifest.ts) · Package: @ketpsi-net/ui-forms (subpath `@ketpsi-net/ui-forms/authoring`)
+[Source](../../src/authoring/manifest.ts) · Package: @ketpsi/ui-forms (subpath `@ketpsi/ui-forms/authoring`)
 
 ## Purpose
 `formManifest(nodes)` describes the fields a form sends and the fixed rules on each (name, value type, `required`, `min` / `max`, lengths, `pattern`, lookup, `multiple`), as plain JSON. A builder publishes it next to the form's HTML, and a **server validates a submission against it**. Like the rest of authoring it works on the tree of [parse](parse.md) and needs no DOM, so it runs in Node.

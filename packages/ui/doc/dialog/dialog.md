@@ -1,5 +1,5 @@
 # dialog.ts / dialog.html / dialog.css
-[Source (ts)](../../src/dialog/dialog.ts) · [Source (html)](../../src/dialog/dialog.html) · [Source (css)](../../src/dialog/dialog.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/dialog/dialog.ts) · [Source (html)](../../src/dialog/dialog.html) · [Source (css)](../../src/dialog/dialog.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<dialog kp-dialog>` styles and completes the native modal dialog (`KpDialog`), and `openDialog<T>(options)` builds one from code and returns a promise-based reference. It replaces the old app's `ModalService.open()`. [messageBox](../message-box/message-box.md) and the Angular [KpModal](../../../angular/projects/ui-angular/doc/lib/kp-modal.md) are built on `openDialog`.

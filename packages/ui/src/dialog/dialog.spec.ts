@@ -1,5 +1,5 @@
-import { en, flushBehaviors, setLocale } from '@ketpsi-net/ui-core';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { en, flushBehaviors, setLocale } from '@ketpsi/ui-core';
+import { fa } from '@ketpsi/ui-locale-fa';
 import { messageBox } from '../message-box/message-box';
 import { openDialog } from './dialog';
 

@@ -9,7 +9,7 @@ import {
   onFormReset,
   onLocaleChange,
   toLocalDigits,
-} from '@ketpsi-net/ui-core';
+} from '@ketpsi/ui-core';
 
 type Side = 'source' | 'target';
 

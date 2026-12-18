@@ -1,4 +1,4 @@
-import { KpBehavior, nextRovingIndex } from '@ketpsi-net/ui-core';
+import { KpBehavior, nextRovingIndex } from '@ketpsi/ui-core';
 import { isDisabled, isRtl, itemsOf, KpMenuTree, levelOf, MENU_ITEMS, parentItemOf, submenuOf } from '../menu/menu-tree';
 import type { KpMenuSelectDetail } from '../menu/menu';
 

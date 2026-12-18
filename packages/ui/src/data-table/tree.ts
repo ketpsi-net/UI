@@ -8,7 +8,7 @@ import {
   type KpLookupTree,
   type KpLookupTreeNode,
   type KpLookupTreeRow,
-} from '@ketpsi-net/ui-core';
+} from '@ketpsi/ui-core';
 
 /** Whether a table definition makes a tree table (`parent` or `children`). */
 export function isTreeTable(definition: KpAnyTable | undefined): boolean {

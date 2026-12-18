@@ -1,4 +1,4 @@
-import { defineLocale } from '@ketpsi-net/ui-core';
+import { defineLocale } from '@ketpsi/ui-core';
 import { persian } from './persian-calendar';
 
 /**

@@ -1,5 +1,5 @@
 # chart.ts
-[Source](../src/chart.ts) · Package: @ketpsi-net/ui-charts
+[Source](../src/chart.ts) · Package: @ketpsi/ui-charts
 
 ## Purpose
 `kp-chart`: a line, area, column, bar or donut chart drawn in SVG, with a legend, a tooltip and the same numbers as a table. Put it on a `<figure>` (its `<figcaption>` stays first); on any other element it gets `role="figure"`.

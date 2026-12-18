@@ -1,8 +1,8 @@
 # index.ts
-[Source](../../src/authoring/index.ts) · Package: @ketpsi-net/ui-forms (subpath `@ketpsi-net/ui-forms/authoring`)
+[Source](../../src/authoring/index.ts) · Package: @ketpsi/ui-forms (subpath `@ketpsi/ui-forms/authoring`)
 
 ## Purpose
-The public API of `@ketpsi-net/ui-forms/authoring`: what a form designer or a server needs to read, check, write and draw forms written as HTML, and the catalog of components to offer. Importing it registers nothing.
+The public API of `@ketpsi/ui-forms/authoring`: what a form designer or a server needs to read, check, write and draw forms written as HTML, and the catalog of components to offer. Importing it registers nothing.
 
 ## Public API
 | Export | Kind | Documented in |

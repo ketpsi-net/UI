@@ -1,8 +1,8 @@
 # styles.css
-[Source](../src/styles.css) · Package: @ketpsi-net/ui-flow
+[Source](../src/styles.css) · Package: @ketpsi/ui-flow
 
 ## Purpose
-The flow tokens and the canvas styles, in the same cascade layers as `@ketpsi-net/ui` (`kp.tokens`, `kp.components`, `kp.theme`), so a theme can override the tokens. Import it as `@ketpsi-net/ui-flow/styles.css`, after `@ketpsi-net/ui/styles.css`. Node styles are the app's: only their placement, focus, selection, drop target and error marks are set here.
+The flow tokens and the canvas styles, in the same cascade layers as `@ketpsi/ui` (`kp.tokens`, `kp.components`, `kp.theme`), so a theme can override the tokens. Import it as `@ketpsi/ui-flow/styles.css`, after `@ketpsi/ui/styles.css`. Node styles are the app's: only their placement, focus, selection, drop target and error marks are set here.
 
 ## Tokens
 | Token | Default | Use |

@@ -1,6 +1,6 @@
-# @ketpsi-net/ui-forms/authoring
+# @ketpsi/ui-forms/authoring
 
-Everything a visual form designer, or a server that receives forms, needs to work with a form written as HTML, without being a designer itself. It is published as the subpath `@ketpsi-net/ui-forms/authoring`, built as a second entry of the package (see "Build" below). Apps that only show forms import `@ketpsi-net/ui-forms` and never load it.
+Everything a visual form designer, or a server that receives forms, needs to work with a form written as HTML, without being a designer itself. It is published as the subpath `@ketpsi/ui-forms/authoring`, built as a second entry of the package (see "Build" below). Apps that only show forms import `@ketpsi/ui-forms` and never load it.
 
 | Piece | What it does |
 |---|---|
@@ -23,12 +23,12 @@ Everything a visual form designer, or a server that receives forms, needs to wor
 3. `createFormDom(nodes)` and append `fragment` to the canvas. The real components draw it.
 4. **Select.** `treeNodeAt(dom, event.target)` maps a click to the tree node; `describeElement(nodes, node)` says which item it is, what to select (`root`) and which settings to show for the root and the control. `catalogByCategory()` gives the palette's groups.
 5. **Edit** the **tree**, not the canvas: `setAttribute` and `removeAttribute` for settings, `fillSnippet(item, nodes)` with `insertNodes` for a component dragged from the palette, and `moveNode`, `removeNode`, `wrapNode`, `unwrapNode`, `setGridSpan`, `duplicateNode` from [edit](edit.md). Draw again. For undo, keep the `writeFormHtml` text of each step.
-6. `checkFormTree(nodes)` after each edit; it needs no text and no positions. Highlight each issue with `issue.element` (select it on the canvas) and `issue.attribute`, and underline `issue.range` in the formula box. `expressionFunctions` (from `@ketpsi-net/ui-forms`) and `outline.fields` feed the box's suggestions, and `KpExpressionError.reason` is the message without the place.
+6. `checkFormTree(nodes)` after each edit; it needs no text and no positions. Highlight each issue with `issue.element` (select it on the canvas) and `issue.attribute`, and underline `issue.range` in the formula box. `expressionFunctions` (from `@ketpsi/ui-forms`) and `outline.fields` feed the box's suggestions, and `KpExpressionError.reason` is the message without the place.
 7. **Publish.** `writeFormHtml(nodes)` gives the form's HTML and `formManifest(nodes)` its manifest, plain JSON: the builder sends the manifest next to the HTML. A server validates each submission against the manifest (field names, value types, `required`, `min` / `max`, lengths, `pattern`, lookups, options). Rules that depend on other fields or on code (`data-show-if`, `data-required-if`, `data-valid-if`, `data-validate`, `data-compute`) stay client-side: the manifest lists them as `conditions` and a field that can be hidden is not plainly `required` (see [manifest](manifest.md)).
 8. Save the text. Reading that text again gives the same meaning, and writing it again gives the same text, so a person editing `form.html` and the designer can take turns.
 
 ```ts
-import { checkFormHtml, checkFormTree, createFormDom, describeElement, fillSnippet, formCatalog, treeNodeAt, writeFormHtml } from '@ketpsi-net/ui-forms/authoring';
+import { checkFormHtml, checkFormTree, createFormDom, describeElement, fillSnippet, formCatalog, treeNodeAt, writeFormHtml } from '@ketpsi/ui-forms/authoring';
 
 const { ok, issues, nodes, outline } = checkFormHtml(source, { actions: ['approve'], rules: ['dueAfterIssue'], lookups: ['currencies'] });
 const dom = createFormDom(nodes);
@@ -48,7 +48,7 @@ Call `checkFormHtml(source, { actions, rules, lookups, urls })` before storing o
 To show a stored form in a page, `mountForm(host, html, { actions, rules, lookups, urls })` does the check and, only when it passes, draws the form in the host through `createFormDom`. A refused form leaves the host as it was and `result.issues` say why; with `strict: true` warnings refuse it too. See [mount](mount.md).
 
 ## Build
-`packages/forms/vite.config.ts` passes `entries: { index: 'src/index.ts', 'authoring/index': 'src/authoring/index.ts' }` to `libraryConfig` in the root `vite.lib.ts`. With `entries`, each key becomes `dist/<key>.js` (the key `index` stays `index.js`); without it the config builds the single `src/index.ts` as before. `package.json` `exports` maps `./authoring` to `dist/authoring/index.js` and `dist/authoring/index.d.ts`. The root `tsconfig.json`, and `vitest.config.ts` alias `@ketpsi-net/ui-forms/authoring` to the source (before `@ketpsi-net/ui-forms`, which would otherwise take its prefix).
+`packages/forms/vite.config.ts` passes `entries: { index: 'src/index.ts', 'authoring/index': 'src/authoring/index.ts' }` to `libraryConfig` in the root `vite.lib.ts`. With `entries`, each key becomes `dist/<key>.js` (the key `index` stays `index.js`); without it the config builds the single `src/index.ts` as before. `package.json` `exports` maps `./authoring` to `dist/authoring/index.js` and `dist/authoring/index.d.ts`. The root `tsconfig.json`, and `vitest.config.ts` alias `@ketpsi/ui-forms/authoring` to the source (before `@ketpsi/ui-forms`, which would otherwise take its prefix).
 
 ## Limits
 - The checker does not run or check `form.ts` or `form.css`. `kp-mask` values and module code are not checked either.

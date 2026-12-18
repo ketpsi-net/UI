@@ -1,5 +1,5 @@
 # message-box.ts / message-box.css
-[Source (ts)](../../src/message-box/message-box.ts) · [Source (css)](../../src/message-box/message-box.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/message-box/message-box.ts) · [Source (css)](../../src/message-box/message-box.css) · Package: @ketpsi/ui
 
 ## Purpose
 `messageBox` shows modal messages that return promises: `alert`, `confirm`, `ask` and the general `show`. It replaces the old app's `MessageBoxService`. It is a thin layer over [openDialog](../dialog/dialog.md) with an icon that follows the message type. There is no behavior class.

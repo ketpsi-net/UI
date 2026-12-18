@@ -1,4 +1,4 @@
-import { defineBehavior, defineUploader, en, flushBehaviors, getBehavior, getFormValue, KetPsiUI, setLocale, type KpUploadContext } from '@ketpsi-net/ui-core';
+import { defineBehavior, defineUploader, en, flushBehaviors, getBehavior, getFormValue, KetPsiUI, setLocale, type KpUploadContext } from '@ketpsi/ui-core';
 import { KpField } from '../field/field';
 import { KpFile } from './file';
 

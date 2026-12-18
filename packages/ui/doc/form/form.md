@@ -1,5 +1,5 @@
 # form.ts
-[Source](../../src/form/form.ts) · Package: @ketpsi-net/ui
+[Source](../../src/form/form.ts) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-form` adds keyboard-first data entry to a native `<form>`: Enter moves to the next field, Enter on the last field submits, an invalid submit is blocked and the first invalid field is focused, and `formValue` returns typed values. It replaces the old app's `[totalForm]` Enter navigation ([roadmap](../../../../docs/roadmap.md)).

@@ -1,5 +1,5 @@
 # grid.css
-[Source (css)](../../src/grid/grid.css) · Package: @ketpsi-net/ui
+[Source (css)](../../src/grid/grid.css) · Package: @ketpsi/ui
 
 ## Purpose
 CSS-only `kp-grid`: a layout grid for forms and pages. It has no behavior class, so it is not in `components` ([index](../index.md)); only the stylesheet is loaded.

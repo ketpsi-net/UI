@@ -1,5 +1,5 @@
 # lookup.ts / lookup-picker.ts / lookup.html / lookup.css
-[Source (ts)](../../src/lookup/lookup.ts) · [Source (picker)](../../src/lookup/lookup-picker.ts) · [Source (html)](../../src/lookup/lookup.html) · [Source (css)](../../src/lookup/lookup.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/lookup/lookup.ts) · [Source (picker)](../../src/lookup/lookup-picker.ts) · [Source (html)](../../src/lookup/lookup.html) · [Source (css)](../../src/lookup/lookup.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-lookup` fills a native `<select>` from a lookup registered by name ([lookup registry](../../../core/doc/lookups/lookup.md)) and, when the lookup has search fields, replaces the native list with a searchable popup. It is the replacement for the old app's dropdown helpers. The select stays the source of truth for forms, validation and framework bindings; `formValue` returns the typed value (for example the number `5`, not the string `"5"`).

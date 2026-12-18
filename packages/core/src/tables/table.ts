@@ -47,7 +47,7 @@ export interface KpCellEditorInstance {
   attached?(): void;
 }
 
-/** A column's own cell editor, instead of the built-in one for its `type`. `controlEditor` in `@ketpsi-net/ui` builds one from markup. */
+/** A column's own cell editor, instead of the built-in one for its `type`. `controlEditor` in `@ketpsi/ui` builds one from markup. */
 export interface KpCellEditor<T = unknown> {
   create(context: KpCellEditorContext<T>): KpCellEditorInstance;
 }
@@ -120,7 +120,7 @@ export interface KpFilter {
   readonly operator: KpFilterOperator;
   /** The filter as typed by the user (Persian digits already made Latin). */
   readonly text: string;
-  /** The text read for the column type: a number, a day number (see `@ketpsi-net/ui-core` dates), a boolean, or the text. */
+  /** The text read for the column type: a number, a day number (see `@ketpsi/ui-core` dates), a boolean, or the text. */
   readonly value: unknown;
 }
 
@@ -147,7 +147,7 @@ export interface KpTablePage<T> {
   readonly totals?: Readonly<Record<string, unknown>>;
 }
 
-/** What a shortcut or code can do with a table. `KpDataTable` in `@ketpsi-net/ui` implements it. */
+/** What a shortcut or code can do with a table. `KpDataTable` in `@ketpsi/ui` implements it. */
 export interface KpTableHandle<T = unknown> {
   readonly element: HTMLTableElement;
   /** The rows after filtering and sorting (all pages). */

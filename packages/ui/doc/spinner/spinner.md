@@ -1,5 +1,5 @@
 # spinner.ts / spinner.css
-[Source (ts)](../../src/spinner/spinner.ts) · [Source (css)](../../src/spinner/spinner.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/spinner/spinner.ts) · [Source (css)](../../src/spinner/spinner.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<span kp-spinner>` is an indeterminate busy indicator: a ring that turns, in the primary color (`--kp-color-primary`); inside a button it takes the button's text color, and a `color` on the spinner changes it. Used on its own and inside the [loading overlay](../loading/loading.md).

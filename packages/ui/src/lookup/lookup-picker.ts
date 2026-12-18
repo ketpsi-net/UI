@@ -21,7 +21,7 @@ import {
   shouldVirtualize,
   showPopover,
   VIRTUAL_THRESHOLD,
-} from '@ketpsi-net/ui-core';
+} from '@ketpsi/ui-core';
 import type { KpLookup } from './lookup';
 import template from './lookup.html?raw';
 

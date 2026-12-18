@@ -1,5 +1,5 @@
 # layout.ts
-[Source](../src/layout.ts) · Package: @ketpsi-net/ui-flow
+[Source](../src/layout.ts) · Package: @ketpsi/ui-flow
 
 ## Purpose
 `layoutFlow(nodes, edges, options)` places the nodes of a directed graph in layers and returns each node's top-left corner. `kp-flow` uses it for flows without positions and for `layout()`; it also runs on its own (on a server, or in a test).

@@ -1,5 +1,5 @@
 # menubar.ts / menubar.css
-[Source (ts)](../../src/menubar/menubar.ts) · [Source (css)](../../src/menubar/menubar.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/menubar/menubar.ts) · [Source (css)](../../src/menubar/menubar.css) · Package: @ketpsi/ui
 
 ## Purpose
 `KpMenubar`: a horizontal bar of top-level items; an item followed by a nested menu opens it below (above when there is no room). Submenus nest to any depth and behave as in [kp-menu](../menu/menu.md).

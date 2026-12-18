@@ -313,7 +313,7 @@
   }
 
   /*
-   * Motion. The press ripple needs the materialRipple plugin (@ketpsi-net/ui-theme-material), which marks the pressed
+   * Motion. The press ripple needs the materialRipple plugin (@ketpsi/ui-theme-material), which marks the pressed
    * element and the press point; everything else is CSS. All of it stops for prefers-reduced-motion.
    */
 

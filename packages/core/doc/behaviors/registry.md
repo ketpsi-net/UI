@@ -1,5 +1,5 @@
 # registry.ts
-[Source](../../src/behaviors/registry.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/behaviors/registry.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 The registry maps `kp-*` attributes to [behavior](behavior.md) classes and keeps them attached to the right elements. Apps and plugins reach it through `KetPsiUI.define(...)` ([ketpsi-ui](../plugins/ketpsi-ui.md)); tests and framework code use `flushBehaviors`, `upgrade` and `getBehavior` directly. The full flow is in [Architecture](../../../../docs/architecture.md).

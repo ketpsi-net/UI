@@ -1,5 +1,5 @@
 # request.ts
-[Source](../src/request.ts) · Package: @ketpsi-net/ui-forms
+[Source](../src/request.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 How the forms runtime calls web APIs: one place to set the base URL, headers and `fetch` for the app, and one function that sends a request and returns the answer or throws a typed error.

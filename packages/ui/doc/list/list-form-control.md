@@ -1,5 +1,5 @@
 # list-form-control.ts
-[Source](../../src/list/list-form-control.ts) · Package: @ketpsi-net/ui · Styles: [tree.css](../tree/tree.md)
+[Source](../../src/list/list-form-control.ts) · Package: @ketpsi/ui · Styles: [tree.css](../tree/tree.md)
 
 ## Purpose
 `listFormControl(list)` gives a [kp-list](list.md) a hidden native `<select>` that stands in for it in its form. The list then takes part like a native control:

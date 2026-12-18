@@ -1,5 +1,5 @@
 # ensure-defined.ts
-[Source](../../src/internal/ensure-defined.ts) · Package: @ketpsi-net/ui
+[Source](../../src/internal/ensure-defined.ts) · Package: @ketpsi/ui
 
 ## Purpose
 `ensureDefined(type)` defines a behavior if nothing is defined under its attribute yet. The code services `openDialog`, `messageBox`, `toast` and `withLoading` call it, so they work even when the app never installed `kpComponents`. Not exported from the package.

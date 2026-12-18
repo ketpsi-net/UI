@@ -1,4 +1,4 @@
-import { getLocale, hidePopover, isAnchorInView, isPopoverOpen, placeFloating, showPopover } from '@ketpsi-net/ui-core';
+import { getLocale, hidePopover, isAnchorInView, isPopoverOpen, placeFloating, showPopover } from '@ketpsi/ui-core';
 import type { ColumnLayout } from './layout';
 
 /**

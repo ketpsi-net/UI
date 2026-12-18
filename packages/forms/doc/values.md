@@ -1,5 +1,5 @@
 # values.ts
-[Source](../src/values.ts) · Package: @ketpsi-net/ui-forms
+[Source](../src/values.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 Reading a form's values with their types, and writing a value into a field the way the user would, through the field's component.

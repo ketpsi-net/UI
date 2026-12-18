@@ -1,5 +1,5 @@
 import { en, formatText } from '../locale/locale';
-import { fa } from '@ketpsi-net/ui-locale-fa';
+import { fa } from '@ketpsi/ui-locale-fa';
 import { getFormValue } from '../forms/form-value';
 import { defineLookup, getLookup, registerLookup } from './lookup';
 

@@ -1,5 +1,5 @@
 # latin-form-data.ts
-[Source](../../src/internal/latin-form-data.ts) · Package: @ketpsi-net/ui (internal)
+[Source](../../src/internal/latin-form-data.ts) · Package: @ketpsi/ui (internal)
 
 ## Purpose
 `submitLatinDigits(control, signal, text?)` keeps the submitted text of a control in Latin digits while the control shows local ones (Persian in a Persian page). Used by `kp-number` ([number](../number/number.md)), `kp-date` ([date](../date/date.md)), `kp-time` ([time](../time/time.md)) and the plain text controls of `kp-field` ([local-digits](../field/local-digits.md)).

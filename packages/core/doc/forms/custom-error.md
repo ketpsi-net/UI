@@ -1,5 +1,5 @@
 # custom-error.ts
-[Source](../../src/forms/custom-error.ts) · Package: @ketpsi-net/ui-core
+[Source](../../src/forms/custom-error.ts) · Package: @ketpsi/ui-core
 
 ## Purpose
 Lets several parts set custom validity on one control without erasing each other. A control has a single custom validity message: `kp-number` and `kp-date` check their range, the Angular adapter shows validator errors, and an app may set a server error. With plain `setCustomValidity`, the next part that finds no error writes `''` and removes everyone else's.
@@ -14,7 +14,7 @@ Lets several parts set custom validity on one control without erasing each other
 |---|---|
 | `kp-number` | `KpNumber` range check ([number](../../../ui/doc/number/number.md)) |
 | `kp-date` | `KpDate` date and range check ([date](../../../ui/doc/date/date.md)) |
-| `angular` | `KpFieldValidation` in `@ketpsi-net/ui-angular` |
+| `angular` | `KpFieldValidation` in `@ketpsi/ui-angular` |
 
 ```ts
 setCustomError(input, 'server', 'This code already exists');

@@ -1,5 +1,5 @@
 # mount.ts
-[Source](../../src/authoring/mount.ts) · Package: @ketpsi-net/ui-forms
+[Source](../../src/authoring/mount.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 Shows a form whose HTML comes from somewhere else (a server, a database) safely. `mountForm(host, html, options)` checks the HTML first and draws it only when it passes. It is for forms edited at run time by people who are not developers: give it the module's action and rule names and the addresses the form may call. It needs a DOM.

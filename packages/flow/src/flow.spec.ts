@@ -1,4 +1,4 @@
-import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi-net/ui-core';
+import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi/ui-core';
 import { KpFlow, type KpFlowEdge } from './flow';
 
 beforeAll(() => defineBehavior(KpFlow));

@@ -1,5 +1,5 @@
 # check.ts
-[Source](../../src/authoring/check.ts) · Package: @ketpsi-net/ui-forms
+[Source](../../src/authoring/check.ts) · Package: @ketpsi/ui-forms
 
 ## Purpose
 Checks a form's HTML before it is used or opened in a designer: that it reads cleanly, holds one form, uses only markup a form needs (no scripts, frames or `on...` handlers, no `javascript:` URLs), and that its formulas, URLs, actions and field names make sense. Each problem comes with its line. It needs no DOM, so a server can check a form it receives before storing or serving it.

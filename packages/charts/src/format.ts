@@ -1,4 +1,4 @@
-import { digitsFor, getLocale } from '@ketpsi-net/ui-core';
+import { digitsFor, getLocale } from '@ketpsi/ui-core';
 
 /**
  * A number format in the locale's language and the digits of the element's place (the locale's, unless a `digits`

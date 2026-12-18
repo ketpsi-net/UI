@@ -1,5 +1,5 @@
 # kp-tristate-value-accessor.ts
-[Source](../../src/lib/kp-tristate-value-accessor.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-tristate-value-accessor.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 `KpTriStateValueAccessor` binds `formControlName`, `formControl` and `ngModel` to a `kp-tristate` checkbox ([tristate](../../../../../ui/doc/tristate/tristate.md)) as `true`, `false` or `null` ("either"), the way PrimeNG's `p-triStateCheckbox` is bound. Part of [KpForms](kp-forms.md).

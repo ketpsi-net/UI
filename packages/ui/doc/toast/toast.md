@@ -1,5 +1,5 @@
 # toast.ts / toast.css
-[Source (ts)](../../src/toast/toast.ts) · [Source (css)](../../src/toast/toast.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/toast/toast.ts) · [Source (css)](../../src/toast/toast.css) · Package: @ketpsi/ui
 
 ## Purpose
 Short, non-blocking notices. `KpToastRegion` (`<div kp-toast-region>`) is where toasts appear; the `toast` service (`show`, `info`, `success`, `warning`, `danger`, `dismissAll`, `configure`) creates the region when the page has none and adds toasts to it.

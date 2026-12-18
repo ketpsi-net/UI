@@ -1,4 +1,4 @@
-import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
+import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
 
 /**
  * `<div kp-alert type="warning">`: an inline message in the page.

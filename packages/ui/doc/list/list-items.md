@@ -1,5 +1,5 @@
 # list-items.ts
-[Source](../../src/list/list-items.ts) · Package: @ketpsi-net/ui
+[Source](../../src/list/list-items.ts) · Package: @ketpsi/ui
 
 ## Purpose
 Helpers that read the items of a [kp-list](list.md), including the children nested in a parent item. Shared by the list and its form stand-in ([list-form-control](list-form-control.md)) so both see the same items and values. Internal to the package.

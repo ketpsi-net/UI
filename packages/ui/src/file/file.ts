@@ -14,7 +14,7 @@ import {
   onUploaderRegistered,
   renderTemplate,
   setCustomError,
-} from '@ketpsi-net/ui-core';
+} from '@ketpsi/ui-core';
 import template from './file.html?raw';
 
 const KB = 1024;

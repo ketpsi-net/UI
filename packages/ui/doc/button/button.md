@@ -1,5 +1,5 @@
 # button.ts / button.css
-[Source (ts)](../../src/button/button.ts) · [Source (css)](../../src/button/button.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/button/button.ts) · [Source (css)](../../src/button/button.css) · Package: @ketpsi/ui
 
 ## Purpose
 `kp-button` turns a native `<button>` or `<a>` into a themed button. Appearance comes from attributes handled in CSS (`color`, `variant`, `size`); the `KpButton` behavior only handles the `loading` state. Form submission, focus and keyboard behavior stay native.

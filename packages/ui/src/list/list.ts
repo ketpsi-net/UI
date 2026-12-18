@@ -1,4 +1,4 @@
-import { createTypeahead, KpBehavior, KpVirtualWindow, nextRovingIndex, parseVirtual, shouldVirtualize, VIRTUAL_THRESHOLD } from '@ketpsi-net/ui-core';
+import { createTypeahead, KpBehavior, KpVirtualWindow, nextRovingIndex, parseVirtual, shouldVirtualize, VIRTUAL_THRESHOLD } from '@ketpsi/ui-core';
 import { listFormControl, releaseListFormControl, syncListFormControl } from './list-form-control';
 import { childGroup, isItemDisabled, itemLabel, itemValue, leafItems, leavesUnder, listItems, setWindowedItems } from './list-items';
 

@@ -1,11 +1,11 @@
-# @ketpsi-net/ui-flow
+# @ketpsi/ui-flow
 
-A canvas for flow diagrams, as an optional package on top of [@ketpsi-net/ui-core](../../core/doc/README.md): `kp-flow` places the app's own node elements, draws their connections, and lets the user pan, zoom, move nodes and connect ports, add a step after an open port ("+"), insert one into a connection, and see an overview (minimap), with a layered auto-layout. Ports can fan out to several nodes, and nodes can have named inputs. Workflow designers, approval chains and state machines are built on it. The nodes are the app's markup (or framework template), so the diagram stays the app's data; kp-flow writes a few attributes and reports what the user did. It follows the theme, light and dark, and the reading direction (flows run right to left in a right-to-left page). Its only runtime dependency is the core.
+A canvas for flow diagrams, as an optional package on top of [@ketpsi/ui-core](../../core/doc/README.md): `kp-flow` places the app's own node elements, draws their connections, and lets the user pan, zoom, move nodes and connect ports, add a step after an open port ("+"), insert one into a connection, and see an overview (minimap), with a layered auto-layout. Ports can fan out to several nodes, and nodes can have named inputs. Workflow designers, approval chains and state machines are built on it. The nodes are the app's markup (or framework template), so the diagram stays the app's data; kp-flow writes a few attributes and reports what the user did. It follows the theme, light and dark, and the reading direction (flows run right to left in a right-to-left page). Its only runtime dependency is the core.
 
 ```ts
-import { KetPsiUI } from '@ketpsi-net/ui-core';
-import { kpFlow } from '@ketpsi-net/ui-flow';
-import '@ketpsi-net/ui-flow/styles.css';
+import { KetPsiUI } from '@ketpsi/ui-core';
+import { kpFlow } from '@ketpsi/ui-flow';
+import '@ketpsi/ui-flow/styles.css';
 
 KetPsiUI.use(kpFlow);
 ```

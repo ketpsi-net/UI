@@ -1,5 +1,5 @@
 # toolbar.ts / toolbar.css
-[Source (ts)](../../src/toolbar/toolbar.ts) · [Source (css)](../../src/toolbar/toolbar.css) · Package: @ketpsi-net/ui
+[Source (ts)](../../src/toolbar/toolbar.ts) · [Source (css)](../../src/toolbar/toolbar.css) · Package: @ketpsi/ui
 
 ## Purpose
 `<div kp-toolbar>` (`KpToolbar`): a group of controls that is **one Tab stop**; arrow keys move between the controls.

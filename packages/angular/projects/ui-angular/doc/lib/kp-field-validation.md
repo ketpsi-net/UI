@@ -1,5 +1,5 @@
 # kp-field-validation.ts
-[Source](../../src/lib/kp-field-validation.ts) · Package: @ketpsi-net/ui-angular
+[Source](../../src/lib/kp-field-validation.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
 `KpFieldValidation` shows the errors of Angular validators in `kp-field`. `kp-field` reads the browser's validity, so a validator set only in code (`Validators.required`, `Validators.min(1)`, a custom validator) made the control invalid in Angular but showed nothing. Validation attributes in the template (`required`, `maxlength`) worked already, because Angular keeps them on the element.

@@ -1,4 +1,4 @@
-import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
+import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
 
 /**
  * `[kp-skeleton]`: a group that shows its content as placeholder blocks while it is loading. Put it around fields,
