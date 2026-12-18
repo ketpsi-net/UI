@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+jobs:
+  # Type-checks, tests and builds every package, then builds and tests the Angular adapter (its own workspace).
+  ci:
+    uses: ketpsi-net/Workflows/.github/workflows/npm-ci.yml@v2
+    with:
+      commands: |
+        npm ci
+        npm run typecheck
+        npm test
+        npm run build
+        npm --prefix packages/angular ci
+        npm run build:angular
+        npm run test:angular
+      cache-dependency-path: |
+        package-lock.json
+        packages/angular/package-lock.json

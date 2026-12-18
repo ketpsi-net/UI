@@ -1,0 +1,60 @@
+name: DeployPackages
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+      - '*.*.*-preview.*'
+
+jobs:
+  # Verifies the tag, builds and tests everything, checks every package version equals the tag, and packs the
+  # packages in publishing order (the same order as scripts/packages.mjs).
+  pack:
+    uses: ketpsi-net/Workflows/.github/workflows/npm-pack.yml@v2
+    with:
+      commands: |
+        npm ci
+        npm run typecheck
+        npm test
+        npm run build
+        npm --prefix packages/angular ci
+        npm run build:angular
+        npm run test:angular
+      cache-dependency-path: |
+        package-lock.json
+        packages/angular/package-lock.json
+      # One package folder per line; after "|" a command to run from the repository root before packing it.
+      packages: |
+        packages/core
+        packages/locale-fa
+        packages/locale-ar
+        packages/theme-base
+        packages/theme-bootstrap
+        packages/theme-fluent
+        packages/theme-material
+        packages/ui
+        packages/charts
+        packages/flow
+        packages/forms
+        packages/angular/dist/ui-angular | node scripts/package-files.mjs add packages/angular/dist/ui-angular packages/angular/projects/ui-angular
+
+  # Publishes with npm trusted publishing and provenance. This job must stay in this file: each package's trusted
+  # publisher on npmjs.com names deploy.workflow.yml. Trusted publishing needs a GitHub-hosted runner.
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: ketpsi-net/Workflows/actions/npm-publish@v2
+
+  # Publishes the tag's GitHub release from release_notes.md and adds it to the website's release pages.
+  release-notes:
+    needs: publish
+    uses: ketpsi-net/Workflows/.github/workflows/release-notes.yml@v2
+    permissions:
+      contents: write
+    with:
+      website-repository: ${{ vars.WEBSITE_REPOSITORY }}
+    secrets:
+      website-token: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
