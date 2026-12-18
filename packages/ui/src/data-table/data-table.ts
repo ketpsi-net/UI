@@ -752,7 +752,19 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
       if (this.#inDetail(event.target as Element)) return;
       const tr = (event.target as Element).closest('tr');
       const row = tr ? this.#rowOf.get(tr) : undefined;
-      if (row && !this.#editing && !(this.#definition?.editable ?? false)) this.#activate(row);
+      if (!row || this.#editing) return;
+      if (!(this.#definition?.editable ?? false)) {
+        this.#activate(row);
+        return;
+      }
+      // The first click made the cell current; a double click on an editable cell edits it, like Enter and F2. A
+      // checkbox cell already toggled on each click, so it is left alone.
+      const cell = (event.target as Element).closest('td');
+      const column = this.#gridColumns()[this.#focus.column];
+      if (cell && cell.cellIndex === this.#focus.column && column?.kind === 'data' && this.#canEdit(column.column) && !this.#toggles(column.column)) {
+        window.getSelection()?.removeAllRanges();
+        this.#startEdit();
+      }
     }, options);
     this.host.addEventListener('focusin', event => this.#onFocusIn(event), options);
     this.host.addEventListener('focusout', event => this.#onFocusOut(event), options);

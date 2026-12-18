@@ -121,6 +121,17 @@ describe('controlEditor', () => {
     expect(grid.rows[0]!.card).toBe('12345678');
   });
 
+  it('a double click on an editable cell starts editing it', async () => {
+    const { cell } = await render({ card: controlEditor('<input kp-mask="9999 9999">') });
+    const target = cell(0, 1);
+    target.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
+    target.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 2 }));
+    target.dispatchEvent(new MouseEvent('dblclick', { bubbles: true, detail: 2 }));
+    const input = target.querySelector<HTMLInputElement>('input');
+    expect(input).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+  });
+
   it('Tab saves the edit', async () => {
     const { grid, cell } = await render({ card: controlEditor('<input kp-mask="9999 9999">') });
     cell(1, 1).focus();
