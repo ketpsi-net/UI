@@ -1,0 +1,196 @@
+/*
+ * <div kp-grid>: a layout grid of 12 columns (or `kp-grid="N"` columns) for forms and pages.
+ *
+ * - Children take one column; `span="1..12|full"` widens one. `span-sm|md|lg|xl` change it once the GRID (not the
+ *   window) is at least 36, 48, 64 or 80rem wide, so the same markup works in a dialog and on a full page.
+ * - `start="1..12"` puts a child in a given column.
+ * - `rows="1..12"` gives the grid that many rows (sized to their content); `row="1..12"` puts a child in a given
+ *   row and `row-span="1..12"` makes it that many rows tall.
+ * - `justify-items` / `align-items="start|center|end|stretch"` align every child in its cell, across and down;
+ *   `justify-self` / `align-self` on a child override it for that child.
+ * - `gap="none|xs|sm|md|lg|xl"`; the default is md (space-4).
+ * - `kp-grid="auto"`: as many columns as fit, each at least `--kp-grid-min` wide (default 16rem).
+ *
+ * The grid is an inline-size container: it takes its width from its parent and cannot shrink to its content
+ * (inside a flex row, give it `flex: 1`).
+ */
+
+:where([kp-grid]) {
+  --_grid-cols: 12;
+  display: grid;
+  grid-template-columns: repeat(var(--_grid-cols), minmax(0, 1fr));
+  gap: var(--_grid-gap, var(--kp-space-4));
+  container: kp-grid / inline-size;
+}
+
+:where([kp-grid='auto']) {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--kp-grid-min, 16rem), 100%), 1fr));
+}
+
+:where([kp-grid='1']) { --_grid-cols: 1; }
+:where([kp-grid='2']) { --_grid-cols: 2; }
+:where([kp-grid='3']) { --_grid-cols: 3; }
+:where([kp-grid='4']) { --_grid-cols: 4; }
+:where([kp-grid='5']) { --_grid-cols: 5; }
+:where([kp-grid='6']) { --_grid-cols: 6; }
+:where([kp-grid='7']) { --_grid-cols: 7; }
+:where([kp-grid='8']) { --_grid-cols: 8; }
+:where([kp-grid='9']) { --_grid-cols: 9; }
+:where([kp-grid='10']) { --_grid-cols: 10; }
+:where([kp-grid='11']) { --_grid-cols: 11; }
+:where([kp-grid='12']) { --_grid-cols: 12; }
+
+:where([kp-grid][gap='none']) { --_grid-gap: 0px; }
+:where([kp-grid][gap='xs']) { --_grid-gap: var(--kp-space-1); }
+:where([kp-grid][gap='sm']) { --_grid-gap: var(--kp-space-2); }
+:where([kp-grid][gap='md']) { --_grid-gap: var(--kp-space-4); }
+:where([kp-grid][gap='lg']) { --_grid-gap: var(--kp-space-5); }
+:where([kp-grid][gap='xl']) { --_grid-gap: var(--kp-space-6); }
+
+:where([kp-grid] > [span='1']) { grid-column-end: span 1; }
+:where([kp-grid] > [span='2']) { grid-column-end: span 2; }
+:where([kp-grid] > [span='3']) { grid-column-end: span 3; }
+:where([kp-grid] > [span='4']) { grid-column-end: span 4; }
+:where([kp-grid] > [span='5']) { grid-column-end: span 5; }
+:where([kp-grid] > [span='6']) { grid-column-end: span 6; }
+:where([kp-grid] > [span='7']) { grid-column-end: span 7; }
+:where([kp-grid] > [span='8']) { grid-column-end: span 8; }
+:where([kp-grid] > [span='9']) { grid-column-end: span 9; }
+:where([kp-grid] > [span='10']) { grid-column-end: span 10; }
+:where([kp-grid] > [span='11']) { grid-column-end: span 11; }
+:where([kp-grid] > [span='12']) { grid-column-end: span 12; }
+:where([kp-grid] > [span='full']) { grid-column: 1 / -1; }
+
+:where([kp-grid] > [start='1']) { grid-column-start: 1; }
+:where([kp-grid] > [start='2']) { grid-column-start: 2; }
+:where([kp-grid] > [start='3']) { grid-column-start: 3; }
+:where([kp-grid] > [start='4']) { grid-column-start: 4; }
+:where([kp-grid] > [start='5']) { grid-column-start: 5; }
+:where([kp-grid] > [start='6']) { grid-column-start: 6; }
+:where([kp-grid] > [start='7']) { grid-column-start: 7; }
+:where([kp-grid] > [start='8']) { grid-column-start: 8; }
+:where([kp-grid] > [start='9']) { grid-column-start: 9; }
+:where([kp-grid] > [start='10']) { grid-column-start: 10; }
+:where([kp-grid] > [start='11']) { grid-column-start: 11; }
+:where([kp-grid] > [start='12']) { grid-column-start: 12; }
+
+:where([kp-grid][rows='1']) { grid-template-rows: repeat(1, auto); }
+:where([kp-grid][rows='2']) { grid-template-rows: repeat(2, auto); }
+:where([kp-grid][rows='3']) { grid-template-rows: repeat(3, auto); }
+:where([kp-grid][rows='4']) { grid-template-rows: repeat(4, auto); }
+:where([kp-grid][rows='5']) { grid-template-rows: repeat(5, auto); }
+:where([kp-grid][rows='6']) { grid-template-rows: repeat(6, auto); }
+:where([kp-grid][rows='7']) { grid-template-rows: repeat(7, auto); }
+:where([kp-grid][rows='8']) { grid-template-rows: repeat(8, auto); }
+:where([kp-grid][rows='9']) { grid-template-rows: repeat(9, auto); }
+:where([kp-grid][rows='10']) { grid-template-rows: repeat(10, auto); }
+:where([kp-grid][rows='11']) { grid-template-rows: repeat(11, auto); }
+:where([kp-grid][rows='12']) { grid-template-rows: repeat(12, auto); }
+
+:where([kp-grid] > [row='1']) { grid-row-start: 1; }
+:where([kp-grid] > [row='2']) { grid-row-start: 2; }
+:where([kp-grid] > [row='3']) { grid-row-start: 3; }
+:where([kp-grid] > [row='4']) { grid-row-start: 4; }
+:where([kp-grid] > [row='5']) { grid-row-start: 5; }
+:where([kp-grid] > [row='6']) { grid-row-start: 6; }
+:where([kp-grid] > [row='7']) { grid-row-start: 7; }
+:where([kp-grid] > [row='8']) { grid-row-start: 8; }
+:where([kp-grid] > [row='9']) { grid-row-start: 9; }
+:where([kp-grid] > [row='10']) { grid-row-start: 10; }
+:where([kp-grid] > [row='11']) { grid-row-start: 11; }
+:where([kp-grid] > [row='12']) { grid-row-start: 12; }
+
+:where([kp-grid] > [row-span='1']) { grid-row-end: span 1; }
+:where([kp-grid] > [row-span='2']) { grid-row-end: span 2; }
+:where([kp-grid] > [row-span='3']) { grid-row-end: span 3; }
+:where([kp-grid] > [row-span='4']) { grid-row-end: span 4; }
+:where([kp-grid] > [row-span='5']) { grid-row-end: span 5; }
+:where([kp-grid] > [row-span='6']) { grid-row-end: span 6; }
+:where([kp-grid] > [row-span='7']) { grid-row-end: span 7; }
+:where([kp-grid] > [row-span='8']) { grid-row-end: span 8; }
+:where([kp-grid] > [row-span='9']) { grid-row-end: span 9; }
+:where([kp-grid] > [row-span='10']) { grid-row-end: span 10; }
+:where([kp-grid] > [row-span='11']) { grid-row-end: span 11; }
+:where([kp-grid] > [row-span='12']) { grid-row-end: span 12; }
+
+:where([kp-grid][justify-items='start']) { justify-items: start; }
+:where([kp-grid][justify-items='center']) { justify-items: center; }
+:where([kp-grid][justify-items='end']) { justify-items: end; }
+:where([kp-grid][justify-items='stretch']) { justify-items: stretch; }
+:where([kp-grid][align-items='start']) { align-items: start; }
+:where([kp-grid][align-items='center']) { align-items: center; }
+:where([kp-grid][align-items='end']) { align-items: end; }
+:where([kp-grid][align-items='stretch']) { align-items: stretch; }
+
+:where([kp-grid] > [justify-self='start']) { justify-self: start; }
+:where([kp-grid] > [justify-self='center']) { justify-self: center; }
+:where([kp-grid] > [justify-self='end']) { justify-self: end; }
+:where([kp-grid] > [justify-self='stretch']) { justify-self: stretch; }
+:where([kp-grid] > [align-self='start']) { align-self: start; }
+:where([kp-grid] > [align-self='center']) { align-self: center; }
+:where([kp-grid] > [align-self='end']) { align-self: end; }
+:where([kp-grid] > [align-self='stretch']) { align-self: stretch; }
+
+@container kp-grid (min-width: 36rem) {
+  :where([kp-grid] > [span-sm='1']) { grid-column-end: span 1; }
+  :where([kp-grid] > [span-sm='2']) { grid-column-end: span 2; }
+  :where([kp-grid] > [span-sm='3']) { grid-column-end: span 3; }
+  :where([kp-grid] > [span-sm='4']) { grid-column-end: span 4; }
+  :where([kp-grid] > [span-sm='5']) { grid-column-end: span 5; }
+  :where([kp-grid] > [span-sm='6']) { grid-column-end: span 6; }
+  :where([kp-grid] > [span-sm='7']) { grid-column-end: span 7; }
+  :where([kp-grid] > [span-sm='8']) { grid-column-end: span 8; }
+  :where([kp-grid] > [span-sm='9']) { grid-column-end: span 9; }
+  :where([kp-grid] > [span-sm='10']) { grid-column-end: span 10; }
+  :where([kp-grid] > [span-sm='11']) { grid-column-end: span 11; }
+  :where([kp-grid] > [span-sm='12']) { grid-column-end: span 12; }
+  :where([kp-grid] > [span-sm='full']) { grid-column: 1 / -1; }
+}
+
+@container kp-grid (min-width: 48rem) {
+  :where([kp-grid] > [span-md='1']) { grid-column-end: span 1; }
+  :where([kp-grid] > [span-md='2']) { grid-column-end: span 2; }
+  :where([kp-grid] > [span-md='3']) { grid-column-end: span 3; }
+  :where([kp-grid] > [span-md='4']) { grid-column-end: span 4; }
+  :where([kp-grid] > [span-md='5']) { grid-column-end: span 5; }
+  :where([kp-grid] > [span-md='6']) { grid-column-end: span 6; }
+  :where([kp-grid] > [span-md='7']) { grid-column-end: span 7; }
+  :where([kp-grid] > [span-md='8']) { grid-column-end: span 8; }
+  :where([kp-grid] > [span-md='9']) { grid-column-end: span 9; }
+  :where([kp-grid] > [span-md='10']) { grid-column-end: span 10; }
+  :where([kp-grid] > [span-md='11']) { grid-column-end: span 11; }
+  :where([kp-grid] > [span-md='12']) { grid-column-end: span 12; }
+  :where([kp-grid] > [span-md='full']) { grid-column: 1 / -1; }
+}
+
+@container kp-grid (min-width: 64rem) {
+  :where([kp-grid] > [span-lg='1']) { grid-column-end: span 1; }
+  :where([kp-grid] > [span-lg='2']) { grid-column-end: span 2; }
+  :where([kp-grid] > [span-lg='3']) { grid-column-end: span 3; }
+  :where([kp-grid] > [span-lg='4']) { grid-column-end: span 4; }
+  :where([kp-grid] > [span-lg='5']) { grid-column-end: span 5; }
+  :where([kp-grid] > [span-lg='6']) { grid-column-end: span 6; }
+  :where([kp-grid] > [span-lg='7']) { grid-column-end: span 7; }
+  :where([kp-grid] > [span-lg='8']) { grid-column-end: span 8; }
+  :where([kp-grid] > [span-lg='9']) { grid-column-end: span 9; }
+  :where([kp-grid] > [span-lg='10']) { grid-column-end: span 10; }
+  :where([kp-grid] > [span-lg='11']) { grid-column-end: span 11; }
+  :where([kp-grid] > [span-lg='12']) { grid-column-end: span 12; }
+  :where([kp-grid] > [span-lg='full']) { grid-column: 1 / -1; }
+}
+
+@container kp-grid (min-width: 80rem) {
+  :where([kp-grid] > [span-xl='1']) { grid-column-end: span 1; }
+  :where([kp-grid] > [span-xl='2']) { grid-column-end: span 2; }
+  :where([kp-grid] > [span-xl='3']) { grid-column-end: span 3; }
+  :where([kp-grid] > [span-xl='4']) { grid-column-end: span 4; }
+  :where([kp-grid] > [span-xl='5']) { grid-column-end: span 5; }
+  :where([kp-grid] > [span-xl='6']) { grid-column-end: span 6; }
+  :where([kp-grid] > [span-xl='7']) { grid-column-end: span 7; }
+  :where([kp-grid] > [span-xl='8']) { grid-column-end: span 8; }
+  :where([kp-grid] > [span-xl='9']) { grid-column-end: span 9; }
+  :where([kp-grid] > [span-xl='10']) { grid-column-end: span 10; }
+  :where([kp-grid] > [span-xl='11']) { grid-column-end: span 11; }
+  :where([kp-grid] > [span-xl='12']) { grid-column-end: span 12; }
+  :where([kp-grid] > [span-xl='full']) { grid-column: 1 / -1; }
+}

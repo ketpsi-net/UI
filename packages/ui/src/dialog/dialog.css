@@ -1,0 +1,162 @@
+/* <dialog kp-dialog>: a modal surface with optional header, scrolling body and footer. */
+
+:where(dialog[kp-dialog]) {
+  --_size: 32rem;
+
+  box-sizing: border-box;
+  inline-size: min(var(--_size), calc(100vw - 2 * var(--kp-space-4)));
+  max-block-size: calc(100dvh - 2 * var(--kp-space-4));
+  padding: 0;
+  border: none;
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-3);
+}
+
+:where(dialog[kp-dialog][open]) {
+  display: flex;
+  flex-direction: column;
+  animation: kp-dialog-in var(--kp-motion-medium);
+}
+
+:where(dialog[kp-dialog])::backdrop {
+  background: color-mix(in srgb, black 45%, transparent);
+}
+
+:where(dialog[kp-dialog][size='sm']) { --_size: 24rem; }
+:where(dialog[kp-dialog][size='lg']) { --_size: 48rem; }
+:where(dialog[kp-dialog][size='full']) {
+  --_size: 100vw;
+  block-size: calc(100dvh - 2 * var(--kp-space-4));
+}
+
+:where([kp-dialog-header]) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-3);
+  padding-block: var(--kp-space-4) var(--kp-space-2);
+  padding-inline: var(--kp-space-5) var(--kp-space-3);
+}
+
+:where([kp-dialog-title]) {
+  flex: 1;
+  margin: 0;
+  font-size: var(--kp-font-size-lg);
+  font-weight: var(--kp-font-weight-bold);
+}
+
+:where([kp-dialog-header] > [kp-dialog-close]) {
+  margin-inline-start: auto;
+}
+
+/* An empty close button draws a ×; it gets its "Close" label from the behavior. */
+:where([kp-dialog-close]:empty) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--kp-control-height-sm);
+  block-size: var(--kp-control-height-sm);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kp-color-on-surface-variant);
+  font: inherit;
+  font-size: var(--kp-font-size-lg);
+  cursor: pointer;
+}
+
+:where([kp-dialog-close]:empty)::before {
+  /* Drawn, not a font glyph: a glyph sits wherever the font's metrics put it, off-center in many fonts. */
+  content: '';
+  display: block;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-dialog-close]:empty:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-dialog-close]:empty:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+}
+
+:where([kp-dialog-body]) {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding-block: var(--kp-space-2) var(--kp-space-4);
+  padding-inline: var(--kp-space-5);
+}
+
+:where(dialog[kp-dialog] > [kp-dialog-body]:first-child) {
+  padding-block-start: var(--kp-space-5);
+}
+
+:where([kp-dialog-footer]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--kp-space-2);
+  padding-block: var(--kp-space-3) var(--kp-space-4);
+  padding-inline: var(--kp-space-5);
+}
+
+@keyframes kp-dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--kp-space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(dialog[kp-dialog][open]) { animation: none; }
+}
+
+/* drawer="start" | "end": a full-height panel at that side of the window. */
+:where(dialog[kp-dialog][drawer]) {
+  --_size: 22rem;
+
+  inset-block: 0;
+  inset-inline: 0 auto;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  border-radius: 0;
+}
+
+:where(dialog[kp-dialog][drawer='end']) {
+  inset-inline: auto 0;
+}
+
+:where(dialog[kp-dialog][drawer][open]) {
+  animation-name: kp-drawer-in-start;
+}
+
+:where(dialog[kp-dialog][drawer='end'][open]) {
+  animation-name: kp-drawer-in-end;
+}
+
+:where(dialog[kp-dialog][drawer][size='sm']) { --_size: 16rem; }
+:where(dialog[kp-dialog][drawer][size='lg']) { --_size: 32rem; }
+
+@keyframes kp-drawer-in-start {
+  from { translate: -100% 0; }
+}
+
+@keyframes kp-drawer-in-end {
+  from { translate: 100% 0; }
+}
+
+/* In RTL the start side is on the right. */
+:where(dialog[kp-dialog][drawer][open]:dir(rtl)) { animation-name: kp-drawer-in-end; }
+:where(dialog[kp-dialog][drawer='end'][open]:dir(rtl)) { animation-name: kp-drawer-in-start; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(dialog[kp-dialog][drawer][open]) { animation: none; }
+}

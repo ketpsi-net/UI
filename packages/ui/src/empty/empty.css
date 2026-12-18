@@ -1,0 +1,84 @@
+/*
+ * <div kp-empty>: what a list, table or page shows when it has nothing yet. CSS only.
+ *   <div kp-empty>
+ *     <span kp-icon="search" aria-hidden="true"></span>
+ *     <h3>No tasks</h3>
+ *     <p>New tasks assigned to you show here.</p>
+ *     <button kp-button>Refresh</button>
+ *   </div>
+ * The first icon or image is drawn large and soft; the heading, text and actions are centered under it.
+ * size="sm": tighter, for a table cell or a panel. tone="danger" | "warning": for an error or a warning state,
+ * with a Retry button, so empty, loading and error states share one layout.
+ */
+
+:where([kp-empty]) {
+  --_icon: 3rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-space-2);
+  box-sizing: border-box;
+  min-block-size: 12rem;
+  padding: var(--kp-space-6) var(--kp-space-4);
+  color: var(--kp-color-on-surface-variant);
+  text-align: center;
+}
+
+:where([kp-empty]) > :where([kp-icon], svg, img):first-child {
+  inline-size: var(--_icon);
+  block-size: var(--_icon);
+  margin-block-end: var(--kp-space-2);
+  color: var(--kp-color-outline);
+  font-size: var(--_icon);
+}
+
+:where([kp-empty]) > :where(h1, h2, h3, h4, h5, h6, strong) {
+  margin: 0;
+  color: var(--kp-color-on-surface);
+  font-size: var(--kp-font-size-lg);
+  font-weight: 600;
+}
+
+:where([kp-empty]) > :where(p) {
+  max-inline-size: 36ch;
+  margin: 0;
+  font-size: var(--kp-font-size-sm);
+}
+
+/* Actions: one button, or several in a row that wraps. */
+:where([kp-empty]) > :where(button, a, [kp-toolbar], div:last-child:not(:first-child)) {
+  margin-block-start: var(--kp-space-3);
+}
+
+:where([kp-empty]) > :where(div:last-child:not(:first-child)) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-empty][size='sm']) {
+  --_icon: 2rem;
+
+  min-block-size: 0;
+  padding: var(--kp-space-4) var(--kp-space-3);
+}
+
+:where([kp-empty][size='sm']) > :where(h1, h2, h3, h4, h5, h6, strong) {
+  font-size: var(--kp-font-size-md);
+}
+
+:where([kp-empty][tone='danger']) > :where([kp-icon], svg, img):first-child {
+  color: var(--kp-color-danger);
+}
+
+:where([kp-empty][tone='warning']) > :where([kp-icon], svg, img):first-child {
+  color: var(--kp-color-warning);
+}
+
+/* A table cell holding it (<td colspan="…"><div kp-empty>) keeps the table's own padding off. */
+:where(td > [kp-empty]:only-child) {
+  min-block-size: 8rem;
+}

@@ -1,0 +1,27 @@
+/* [kp-overlay]: a small floating panel opened next to its [kp-overlay-trigger] button (see overlay.ts). */
+
+:where([kp-overlay]) {
+  position: fixed;
+  inset: auto;
+  z-index: 1000; /* only used when the Popover API (top layer) is missing */
+  box-sizing: border-box;
+  max-inline-size: min(24rem, calc(100vw - 1rem));
+  max-block-size: calc(100dvh - 1rem);
+  margin: 0;
+  padding: var(--kp-space-3);
+  overflow: auto;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where([kp-overlay]:focus-visible) {
+  outline: 2px solid var(--kp-color-primary);
+  outline-offset: 2px;
+}
+
+:where([kp-overlay][hidden]) {
+  display: none;
+}

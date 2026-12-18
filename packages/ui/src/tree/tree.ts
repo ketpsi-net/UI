@@ -1,0 +1,234 @@
+import { createTypeahead, KpBehavior } from '@ketpsi/ui-core';
+
+/**
+ * `<ul kp-tree>`: a tree view (ARIA tree) made of nested lists. An `li` with a nested `ul` is a branch; the `li`'s
+ * first element (or its text) is the label.
+ *
+ * - One Tab stop. Up/Down move through visible items; the inline-end arrow opens a branch, then goes to its first
+ *   child; the inline-start arrow closes it, then goes to the parent (follows RTL). Home/End, `*` opens the siblings,
+ *   letters jump. Enter or Space selects; click on a label selects, click on a branch's label also toggles it.
+ * - `li[aria-expanded="true"]` starts open. `multiple` allows several selected items (Ctrl+click, Space).
+ * - Fires `kp-tree-select` (`detail: { items, values }`) and `kp-tree-toggle` (`detail: { item, expanded }`).
+ * - Values are `data-value`, else the label text.
+ *
+ * ```html
+ * <ul kp-tree aria-label="Accounts">
+ *   <li data-value="1"><span>Assets</span>
+ *     <ul><li data-value="11">Cash</li><li data-value="12">Banks</li></ul>
+ *   </li>
+ * </ul>
+ * ```
+ */
+export class KpTree extends KpBehavior<HTMLElement> {
+  static readonly attribute = 'kp-tree';
+  static readonly hosts = ['ul', 'ol'];
+  static readonly observedAttributes = ['multiple'];
+
+  readonly #typeahead = createTypeahead();
+  #current: HTMLElement | undefined;
+  #observer: MutationObserver | undefined;
+
+  /** Every item, open or not, in document order. */
+  get items(): HTMLElement[] {
+    return [...this.host.querySelectorAll<HTMLElement>('li')].filter(item => item.closest('[kp-tree]') === this.host);
+  }
+
+  /** Items whose ancestors are all open, in the order they are shown. */
+  get visibleItems(): HTMLElement[] {
+    return this.items.filter(item => {
+      for (let parent = parentItem(item); parent; parent = parentItem(parent)) if (parent.getAttribute('aria-expanded') !== 'true') return false;
+      return true;
+    });
+  }
+
+  get selectedItems(): HTMLElement[] {
+    return this.items.filter(item => item.getAttribute('aria-selected') === 'true');
+  }
+
+  get values(): string[] {
+    return this.selectedItems.map(valueOf);
+  }
+
+  get multiple(): boolean {
+    return this.host.hasAttribute('multiple');
+  }
+
+  expand(item: HTMLElement, expanded = true): void {
+    if (!isBranch(item) || (item.getAttribute('aria-expanded') === 'true') === expanded) return;
+    item.setAttribute('aria-expanded', String(expanded));
+    groupOf(item)!.hidden = !expanded;
+    if (!expanded && this.#current && item.contains(this.#current) && item !== this.#current) this.#focus(item);
+    this.host.dispatchEvent(new CustomEvent('kp-tree-toggle', { bubbles: true, detail: { item, expanded } }));
+  }
+
+  /** Opens every branch (or closes every branch with `false`). */
+  expandAll(expanded = true): void {
+    for (const item of this.items) this.expand(item, expanded);
+  }
+
+  /** Selects the items with these values (only the first unless `multiple`), opening their parents. Fires no event. */
+  select(values: readonly string[]): void {
+    const wanted = this.multiple ? values : values.slice(0, 1);
+    for (const item of this.items) {
+      const selected = wanted.includes(valueOf(item));
+      item.setAttribute('aria-selected', String(selected));
+      if (selected) for (let parent = parentItem(item); parent; parent = parentItem(parent)) this.expand(parent);
+    }
+  }
+
+  override connected(): void {
+    const host = this.host;
+    host.setAttribute('role', 'tree');
+    const options = { signal: this.signal };
+    host.addEventListener('keydown', event => this.#onKey(event), options);
+    host.addEventListener('click', event => this.#onClick(event), options);
+    host.addEventListener('focusin', event => {
+      const item = (event.target as Element).closest<HTMLElement>('li');
+      if (item && this.items.includes(item)) this.#current = item;
+    }, options);
+    this.#observer = new MutationObserver(() => this.#sync());
+    this.#observer.observe(host, { childList: true, subtree: true });
+    this.#sync();
+  }
+
+  override attributeChanged(name: string): void {
+    if (name === 'multiple') this.host.setAttribute('aria-multiselectable', String(this.multiple));
+  }
+
+  override disconnected(): void {
+    this.#observer?.disconnect();
+  }
+
+  #sync(): void {
+    this.#observer?.disconnect();
+    const items = this.items;
+    for (const item of items) {
+      item.setAttribute('role', 'treeitem');
+      item.setAttribute('aria-level', String(levelOf(item, this.host)));
+      if (!item.hasAttribute('aria-selected')) item.setAttribute('aria-selected', 'false');
+      const group = groupOf(item);
+      if (group) {
+        group.setAttribute('role', 'group');
+        if (!item.hasAttribute('aria-expanded')) item.setAttribute('aria-expanded', 'false');
+        group.hidden = item.getAttribute('aria-expanded') !== 'true';
+      } else {
+        item.removeAttribute('aria-expanded');
+      }
+    }
+    const visible = this.visibleItems;
+    if (!this.#current || !visible.includes(this.#current)) this.#current = visible.find(item => item.getAttribute('aria-selected') === 'true') ?? visible[0];
+    for (const item of items) item.tabIndex = item === this.#current ? 0 : -1;
+    this.#observer?.observe(this.host, { childList: true, subtree: true });
+  }
+
+  #focus(item: HTMLElement): void {
+    this.#current = item;
+    for (const other of this.items) other.tabIndex = other === item ? 0 : -1;
+    item.focus();
+  }
+
+  #onClick(event: MouseEvent): void {
+    const item = (event.target as Element).closest<HTMLElement>('li');
+    if (!item || !this.items.includes(item)) return;
+    // A click inside a nested group belongs to that group's item, which `closest` already found.
+    if (isBranch(item) && !(event.ctrlKey || event.metaKey)) this.expand(item, item.getAttribute('aria-expanded') !== 'true');
+    if (!isDisabled(item)) this.#choose(item, this.multiple && (event.ctrlKey || event.metaKey));
+    this.#focus(item);
+  }
+
+  #onKey(event: KeyboardEvent): void {
+    const item = (event.target as Element).closest<HTMLElement>('li');
+    if (!item || item !== event.target || !this.items.includes(item)) return;
+    const visible = this.visibleItems;
+    const index = visible.indexOf(item);
+    const rtl = getComputedStyle(this.host).direction === 'rtl';
+    const open = rtl ? 'ArrowLeft' : 'ArrowRight';
+    const close = rtl ? 'ArrowRight' : 'ArrowLeft';
+    const expanded = item.getAttribute('aria-expanded') === 'true';
+    let target: HTMLElement | undefined;
+    switch (event.key) {
+      case 'ArrowDown':
+        target = visible[index + 1];
+        break;
+      case 'ArrowUp':
+        target = visible[index - 1];
+        break;
+      case 'Home':
+        target = visible[0];
+        break;
+      case 'End':
+        target = visible.at(-1);
+        break;
+      case open:
+        if (isBranch(item) && !expanded) this.expand(item);
+        else if (isBranch(item)) target = this.visibleItems[index + 1];
+        break;
+      case close:
+        if (isBranch(item) && expanded) this.expand(item, false);
+        else target = parentItem(item) ?? undefined;
+        break;
+      case '*':
+        for (const sibling of siblingsOf(item)) this.expand(sibling);
+        break;
+      case 'Enter':
+      case ' ':
+        if (!isDisabled(item)) this.#choose(item, this.multiple && event.key === ' ');
+        break;
+      default: {
+        const found = this.#typeahead(event, visible.map(labelOf), index);
+        if (found === null) return;
+        target = visible[found];
+      }
+    }
+    event.preventDefault();
+    if (target) this.#focus(target);
+  }
+
+  #choose(item: HTMLElement, toggle: boolean): void {
+    const before = this.values.join('\u0000');
+    if (toggle) item.setAttribute('aria-selected', String(item.getAttribute('aria-selected') !== 'true'));
+    else for (const other of this.items) other.setAttribute('aria-selected', String(other === item));
+    if (this.values.join('\u0000') === before) return;
+    this.host.dispatchEvent(new CustomEvent('kp-tree-select', { bubbles: true, detail: { items: this.selectedItems, values: this.values } }));
+  }
+}
+
+function groupOf(item: HTMLElement): HTMLElement | null {
+  return item.querySelector<HTMLElement>(':scope > ul, :scope > ol');
+}
+
+function isBranch(item: HTMLElement): boolean {
+  return groupOf(item) !== null;
+}
+
+function parentItem(item: HTMLElement): HTMLElement | null {
+  const parent = item.parentElement?.closest('li');
+  return parent && !parent.querySelector(':scope > [kp-tree]') && item.parentElement!.closest('[kp-tree]') === parent.closest('[kp-tree]') ? parent : null;
+}
+
+function siblingsOf(item: HTMLElement): HTMLElement[] {
+  return [...(item.parentElement?.children ?? [])].filter((child): child is HTMLElement => child instanceof HTMLLIElement);
+}
+
+function levelOf(item: HTMLElement, tree: HTMLElement): number {
+  let level = 1;
+  for (let parent = item.parentElement; parent && parent !== tree; parent = parent.parentElement) if (parent instanceof HTMLLIElement) level += 1;
+  return level;
+}
+
+/** The label: the item's own text, without its nested group. */
+function labelOf(item: HTMLElement): string {
+  return [...item.childNodes]
+    .filter(node => !(node instanceof HTMLUListElement || node instanceof HTMLOListElement))
+    .map(node => node.textContent ?? '')
+    .join('')
+    .trim();
+}
+
+function valueOf(item: HTMLElement): string {
+  return item.dataset['value'] ?? labelOf(item);
+}
+
+function isDisabled(item: HTMLElement): boolean {
+  return item.getAttribute('aria-disabled') === 'true';
+}

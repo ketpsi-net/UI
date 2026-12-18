@@ -1,0 +1,147 @@
+/*
+ * kp-segmented: the radios or checkboxes of a group drawn as joined buttons.
+ *   <fieldset kp-segmented><legend>…</legend><label><input type="radio" name="view" value="a"> A</label>…</fieldset>
+ * The inputs stay in the page (focusable, submitted) but are invisible; each label is a button, and a checked one is
+ * filled. Checkboxes (several choices, or one on/off toggle) also show a check mark, since a filled button alone
+ * doesn't say whether more can be chosen.
+ */
+
+:where([kp-segmented]) {
+  display: inline-flex;
+  /* A row even on a kp-field fieldset, whose field layout is a column. */
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 0;
+  /* In a grid or flex row of fields: its own height, level with the neighbors' controls at the bottom of the cell. */
+  align-self: end;
+  justify-self: start;
+  align-items: stretch;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where([kp-segmented][stretch]) {
+  display: flex;
+  justify-self: stretch;
+}
+
+:where([kp-segmented][stretch] > label) {
+  flex: 1 1 0;
+}
+
+:where([kp-segmented] > legend) {
+  /* Above the buttons, like the legend of a radio group, never inside a border. */
+  margin-block-end: var(--kp-space-1);
+  padding: 0;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+:where([kp-segmented] > label) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-space-2);
+  min-block-size: var(--kp-control-height);
+  min-inline-size: 0;
+  padding-inline: var(--kp-space-4);
+  border: 1px solid var(--kp-color-outline);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font-weight: var(--kp-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--kp-motion-fast),
+    color var(--kp-motion-fast),
+    border-color var(--kp-motion-fast);
+}
+
+/* Joined: neighbors share one border line; the outer corners are rounded. */
+:where([kp-segmented] > label + label) {
+  margin-inline-start: -1px;
+}
+
+:where([kp-segmented] > label:first-of-type) {
+  border-start-start-radius: var(--kp-radius-control);
+  border-end-start-radius: var(--kp-radius-control);
+}
+
+:where([kp-segmented] > label:last-of-type) {
+  border-start-end-radius: var(--kp-radius-control);
+  border-end-end-radius: var(--kp-radius-control);
+}
+
+/* The input stays focusable and submitted, under the label it belongs to. */
+:where([kp-segmented] > label > input:is([type='radio'], [type='checkbox'])) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  pointer-events: none;
+}
+
+:where([kp-segmented] > label:hover) {
+  background: color-mix(in srgb, var(--kp-color-on-surface) 8%, var(--kp-color-surface));
+}
+
+:where([kp-segmented] > label:has(> input:checked)) {
+  z-index: 1; /* its border is drawn over the neighbors' */
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+}
+
+/* Checkboxes: a check mark before the text of a checked one. */
+:where([kp-segmented] > label:has(> input[type='checkbox']:checked))::before {
+  content: '';
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+:where([kp-segmented] > label:has(> input:focus-visible)) {
+  z-index: 2;
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+}
+
+:where([kp-segmented] > label:has(> input:disabled)) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-segmented] > label:has(> input:disabled):hover) {
+  background: var(--kp-color-surface);
+}
+
+:where([kp-segmented] > label:has(> input:checked:disabled):hover) {
+  background: var(--kp-color-primary-container);
+}
+
+/* `required` and nothing chosen, once the user has been there (or the form was submitted). */
+:where([kp-segmented]:has(input:user-invalid) > label) {
+  border-color: var(--kp-color-danger);
+}
+
+:where([kp-segmented][size='sm'] > label) {
+  min-block-size: var(--kp-control-height-sm);
+  padding-inline: var(--kp-space-3);
+  font-size: var(--kp-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-segmented] > label) {
+    transition: none;
+  }
+}

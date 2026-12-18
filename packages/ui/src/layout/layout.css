@@ -1,0 +1,287 @@
+/*
+ * CSS-only layout components:
+ * - <article kp-card> with optional [kp-card-header], [kp-card-body], [kp-card-footer], [kp-card-media];
+ *   variant="outlined|elevated|filled", color="primary|success|warning|danger|neutral" for an accent;
+ *   <a kp-card>/<button kp-card> for a clickable card; <details kp-card> with <summary kp-card-header> to fold it
+ * - <fieldset kp-fieldset> with a <legend>: a titled group box (the old total-groupbox)
+ * - <details kp-accordion> with a <summary>; give several the same `name` to keep only one open (native behavior)
+ */
+
+/* Card */
+:where([kp-card]) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-1);
+}
+
+:where([kp-card]:not(:has([kp-card-body], [kp-card-header], [kp-card-footer]))) {
+  padding: var(--kp-space-4);
+}
+
+:where([kp-card-header]) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  padding: var(--kp-space-3) var(--kp-space-4);
+  border-block-end: var(--kp-border-width) solid var(--kp-color-outline);
+  font-weight: var(--kp-font-weight-bold);
+}
+
+:where([kp-card-header] > :is(h1, h2, h3, h4, h5, h6)) {
+  flex: 1;
+  margin: 0;
+  font-size: var(--kp-font-size-md);
+}
+
+:where([kp-card-body]) {
+  flex: 1;
+  padding: var(--kp-space-4);
+}
+
+:where([kp-card-footer]) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--kp-space-2);
+  padding: var(--kp-space-3) var(--kp-space-4);
+  border-block-start: var(--kp-border-width) solid var(--kp-color-outline);
+}
+
+/* Card: variants */
+:where([kp-card][variant='outlined']) {
+  box-shadow: none;
+}
+
+:where([kp-card][variant='elevated']) {
+  border-color: transparent;
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where([kp-card][variant='filled']) {
+  border-color: transparent;
+  background: var(--kp-color-surface-variant);
+  box-shadow: none;
+}
+
+/* Card: a colored accent on the start side. */
+:where([kp-card][color]) {
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--_card-accent);
+}
+
+:where([kp-card][color='primary']) { --_card-accent: var(--kp-color-primary); }
+:where([kp-card][color='success']) { --_card-accent: var(--kp-color-success); }
+:where([kp-card][color='warning']) { --_card-accent: var(--kp-color-warning); }
+:where([kp-card][color='danger']) { --_card-accent: var(--kp-color-danger); }
+:where([kp-card][color='neutral']) { --_card-accent: var(--kp-color-neutral); }
+
+/* Card: a full-width picture or video at the top (or anywhere between the sections). */
+:where([kp-card]:has(> [kp-card-media])) {
+  overflow: hidden;
+}
+
+:where([kp-card-media]) {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  object-fit: cover;
+}
+
+/* Card: a second line under the title, and buttons at the end of the header. */
+:where([kp-card-header]:has([kp-card-subtitle])) {
+  flex-wrap: wrap;
+}
+
+:where([kp-card-subtitle]) {
+  flex-basis: 100%;
+  order: 1;
+  margin: 0;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-regular);
+}
+
+:where([kp-card-actions]) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  margin-inline-start: auto;
+  font-weight: var(--kp-font-weight-regular);
+}
+
+/* Card: the whole card is a link or a button. */
+:where(a[kp-card], button[kp-card]) {
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    box-shadow var(--kp-motion-fast),
+    border-color var(--kp-motion-fast);
+}
+
+:where(a[kp-card], button[kp-card]):hover {
+  border-color: color-mix(in srgb, var(--kp-color-primary) 45%, var(--kp-color-outline));
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where(a[kp-card], button[kp-card]):focus-visible {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 2px;
+}
+
+/*
+ * Collapsible card: <details kp-card> whose <summary kp-card-header> folds the rest. Opens and closes smoothly where
+ * the browser can animate to `auto` (::details-content and interpolate-size); elsewhere it just toggles.
+ */
+:where(details[kp-card]) {
+  display: block;
+  interpolate-size: allow-keywords;
+}
+
+:where(details[kp-card] > summary[kp-card-header]) {
+  list-style: none;
+  cursor: pointer;
+}
+
+:where(details[kp-card] > summary[kp-card-header])::-webkit-details-marker {
+  display: none;
+}
+
+:where(details[kp-card] > summary[kp-card-header])::after {
+  content: '';
+  flex: none;
+  margin-inline-start: var(--kp-space-2);
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate var(--kp-motion-fast);
+}
+
+:where(details[kp-card][open] > summary[kp-card-header])::after {
+  rotate: 225deg;
+  translate: 0 25%;
+}
+
+:where(details[kp-card]:not([open]) > summary[kp-card-header]) {
+  border-block-end-color: transparent;
+}
+
+:where(details[kp-card] > summary[kp-card-header]:focus-visible) {
+  border-radius: inherit;
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where(details[kp-card])::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--kp-motion-medium),
+    content-visibility var(--kp-motion-medium) allow-discrete;
+}
+
+:where(details[kp-card][open])::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(details[kp-card])::details-content {
+    transition: none;
+  }
+}
+
+/* Fieldset group box */
+:where(fieldset[kp-fieldset]) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--kp-space-3) var(--kp-space-4) var(--kp-space-4);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+}
+
+:where(fieldset[kp-fieldset] > legend) {
+  padding-inline: var(--kp-space-2);
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-bold);
+}
+
+/* Accordion */
+:where(details[kp-accordion]) {
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+}
+
+/* Stacked accordions share their borders. */
+:where(details[kp-accordion] + details[kp-accordion]) {
+  margin-block-start: calc(-1 * var(--kp-border-width));
+}
+
+:where(details[kp-accordion]:has(+ details[kp-accordion])) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+:where(details[kp-accordion] + details[kp-accordion]) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+:where(details[kp-accordion] > summary) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  padding: var(--kp-space-3) var(--kp-space-4);
+  font-weight: var(--kp-font-weight-medium);
+  list-style: none;
+  cursor: pointer;
+}
+
+:where(details[kp-accordion] > summary)::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron at the inline end that turns when open. */
+:where(details[kp-accordion] > summary)::after {
+  content: '';
+  margin-inline-start: auto;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -25%;
+  transition: rotate var(--kp-motion-fast);
+}
+
+:where(details[kp-accordion][open] > summary)::after {
+  rotate: 225deg;
+  translate: 0 25%;
+}
+
+:where(details[kp-accordion] > summary:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where(details[kp-accordion][open] > summary) {
+  border-block-end: var(--kp-border-width) solid var(--kp-color-outline);
+}
+
+:where(details[kp-accordion] > :not(summary)) {
+  margin: 0;
+  padding: var(--kp-space-3) var(--kp-space-4);
+}

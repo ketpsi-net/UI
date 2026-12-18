@@ -1,0 +1,218 @@
+/* <ul kp-tree> and <ul kp-list>. */
+
+:where([kp-tree], [kp-tree] ul, [kp-tree] ol, ul[kp-list], ol[kp-list]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([kp-tree] [role='group']) {
+  padding-inline-start: var(--kp-space-5);
+}
+
+:where([kp-tree] [role='group'][hidden]) {
+  display: none;
+}
+
+:where([kp-tree] li) {
+  outline: none;
+  cursor: pointer;
+}
+
+/* The label row: the item's first element, or a leaf item itself. */
+:where([kp-tree] li > :first-child:not(ul, ol), [kp-tree] li:not(:has(> :not(ul, ol)))) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  min-block-size: var(--kp-control-height-sm);
+  padding-inline: var(--kp-space-2);
+  border-radius: var(--kp-radius-control);
+}
+
+/* Leaves line up with the labels of branches, after the chevron. */
+:where([kp-tree] li:not([aria-expanded]) > :first-child:not(ul, ol), [kp-tree] li:not([aria-expanded]):not(:has(> *))) {
+  padding-inline-start: calc(var(--kp-space-2) + 1rem + var(--kp-space-1));
+}
+
+:where([kp-tree] li[aria-expanded] > :first-child)::before {
+  content: '';
+  flex: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  margin-inline: 0.3rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: -45deg;
+  transition: rotate var(--kp-motion-fast);
+}
+
+:where([kp-tree]:dir(rtl) li[aria-expanded] > :first-child)::before {
+  rotate: 45deg;
+}
+
+:where([kp-tree] li[aria-expanded='true'] > :first-child)::before {
+  rotate: 45deg;
+}
+
+:where([kp-tree]:dir(rtl) li[aria-expanded='true'] > :first-child)::before {
+  rotate: -45deg;
+}
+
+:where([kp-tree] li > :first-child:not(ul, ol):hover, [kp-tree] li:not(:has(> *)):hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-tree] li[aria-selected='true'] > :first-child:not(ul, ol), [kp-tree] li[aria-selected='true']:not(:has(> *))) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+}
+
+:where([kp-tree] li:focus-visible > :first-child:not(ul, ol), [kp-tree] li:focus-visible:not(:has(> *))) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where([kp-tree] li[aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* List */
+/* The hidden select that stands in for a kp-list in its form (name, required, kp-field): focusable, out of sight. */
+:where(select[data-kp-list-control]) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where([kp-list]) {
+  box-sizing: border-box;
+  padding: var(--kp-space-1);
+  overflow-y: auto;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+}
+
+/* A windowed list (many items, only the ones on screen rendered) needs a height to scroll in; the spacers stand for the rest. */
+:where([kp-list][data-virtual]) {
+  max-block-size: var(--_virtual-height, 20rem);
+}
+
+:where([kp-list] > [data-kp-virtual-spacer]) {
+  display: block;
+  box-sizing: border-box;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+/* In a field, the list is the field's box: full width, primary while focused, red with the field's error. */
+:where([kp-field] > [kp-list]) {
+  inline-size: 100%;
+}
+
+:where([kp-field] > [kp-list]:focus-within) {
+  border-color: var(--kp-color-primary);
+}
+
+:where([kp-field][data-invalid] > [kp-list]) {
+  border-color: var(--kp-color-danger);
+}
+
+:where([kp-list] [role='option']) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  min-block-size: var(--kp-control-height-sm);
+  padding-inline: var(--kp-space-3);
+  border-radius: var(--kp-radius-control);
+  outline: none;
+  cursor: pointer;
+}
+
+:where([kp-list] [role='option']:not(:has(> [role='group'])):hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-list] [role='option'][aria-selected='true']:not(:has(> [role='group']))) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+}
+
+/* The mark before each item: a checkbox in a multiple list, a radio in a single-choice one. */
+:where([kp-list] [role='option'])::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid var(--kp-color-outline);
+  border-radius: 50%;
+}
+
+:where([kp-list][multiple] [role='option'])::before {
+  border-radius: 3px;
+}
+
+:where([kp-list]:not([multiple]) [role='option'][aria-selected='true'])::before {
+  border-color: var(--kp-color-primary);
+  background: radial-gradient(circle, var(--kp-color-primary) 0 35%, transparent 40%);
+}
+
+/* Centered on the line, the box sits above Arabic-script letters, which are low in it: move it down to them. */
+:where(:is(:lang(fa), :lang(ar), :lang(ur), :lang(ps), :lang(ckb), :lang(ku)) [kp-list] [role='option'])::before {
+  translate: 0 0.2em;
+}
+
+:where([kp-list][multiple] [role='option'][aria-selected='true'])::before {
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 85% no-repeat;
+}
+
+:where([kp-list] [role='option']:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where([kp-list] [role='option'][aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* A parent item: its own row (mark and text), then its children under it, indented. */
+:where([kp-list] [role='option']:has(> [role='group'])) {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  grid-template-rows: minmax(var(--kp-control-height-sm), auto);
+  min-block-size: 0;
+  padding-inline-end: 0;
+}
+
+:where([kp-list] [role='option'] > [role='group']) {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: var(--kp-space-4);
+  list-style: none;
+  cursor: default;
+}
+
+/* Some of a parent's children are selected: a dash. */
+:where([kp-list][multiple] [role='option'][aria-checked='mixed'])::before {
+  border-color: var(--kp-color-primary);
+  background:
+    linear-gradient(var(--kp-color-on-primary), var(--kp-color-on-primary)) center / 55% 2px no-repeat,
+    var(--kp-color-primary);
+}

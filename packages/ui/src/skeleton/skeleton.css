@@ -1,0 +1,95 @@
+/*
+ * kp-skeleton: while the group has `loading` (not "false"), its content shows as shimmering placeholder blocks.
+ * The selectors read the attribute, so the blocks show from the first paint, before the script runs.
+ * Colors: --kp-skeleton-color and --kp-skeleton-highlight (a theme may set them), else derived from the text color.
+ */
+
+:where([kp-skeleton]) {
+  --_kp-skeleton-base: var(--kp-skeleton-color, color-mix(in srgb, var(--kp-color-on-surface) 9%, transparent));
+  --_kp-skeleton-shine: var(--kp-skeleton-highlight, color-mix(in srgb, var(--kp-color-on-surface) 17%, transparent));
+}
+
+/* The status that announces the loading: read by screen readers, not shown. */
+:where([kp-skeleton-status]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The blocks: each keeps its own size, place and corner radius; its value, text and border are hidden. */
+:where([kp-skeleton][loading]:not([loading='false'])) :where(
+  input:not([type='hidden']),
+  select,
+  textarea,
+  button,
+  [kp-button],
+  label,
+  legend,
+  h1, h2, h3, h4, h5, h6,
+  p,
+  img,
+  [kp-list],
+  [kp-lookup-trigger],
+  [kp-file-box],
+  [kp-badge],
+  [kp-skeleton-item]
+):not([data-kp-enhanced], [kp-skeleton-skip], [kp-skeleton-skip] *) {
+  border-color: transparent !important;
+  background: linear-gradient(90deg, var(--_kp-skeleton-base) 30%, var(--_kp-skeleton-shine) 50%, var(--_kp-skeleton-base) 70%) 0 0 / 300% 100% !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+  user-select: none;
+  animation: kp-skeleton-shine 1.6s ease-in-out infinite;
+}
+
+/* Text blocks are as wide and as tall as their text (also in a stretching grid or flex row), slightly rounded. */
+:where([kp-skeleton][loading]:not([loading='false'])) :where(label, legend, h1, h2, h3, h4, h5, h6, p):not([kp-skeleton-skip], [kp-skeleton-skip] *) {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  block-size: fit-content;
+  border-radius: var(--kp-radius-control, 4px);
+}
+
+/* What is inside a block (a button's icon, a list's items, a lookup's chips) is hidden, so each block reads as one shape. */
+:where([kp-skeleton][loading]:not([loading='false'])) :where(button, [kp-button], label, legend, h1, h2, h3, h4, h5, h6, p, [kp-list], [kp-lookup-trigger], [kp-file-box], [kp-badge], [kp-skeleton-item]):not([kp-skeleton-skip], [kp-skeleton-skip] *) > * {
+  visibility: hidden;
+}
+
+/*
+ * A field shows one box: its hint, error, prefix, suffix and calendar button are hidden, and placeholders too.
+ * Other loading signs (a lookup's busy ring while its options load, spinners, loading overlays) are hidden as well:
+ * the blocks already say it.
+ */
+:where([kp-skeleton][loading]:not([loading='false'])) :where([kp-hint], [kp-error], [kp-field] > [kp-prefix]:not(input, select, textarea), [kp-field] > [kp-suffix]:not(input, select, textarea), [kp-date-trigger], [kp-busy-ring], [kp-spinner], [kp-loading-overlay]):not([kp-skeleton-skip], [kp-skeleton-skip] *) {
+  visibility: hidden !important;
+}
+
+:where([kp-skeleton][loading]:not([loading='false'])) :where(input, textarea)::placeholder {
+  color: transparent;
+}
+
+/* An image keeps its box and shows the block instead of the picture. */
+:where([kp-skeleton][loading]:not([loading='false'])) :where(img):not([kp-skeleton-skip], [kp-skeleton-skip] *) {
+  object-position: -200vmax 0;
+}
+
+/* The shine moves in the reading direction. */
+:where([kp-skeleton][loading]:not([loading='false']):dir(rtl)) * {
+  animation-direction: reverse;
+}
+
+@keyframes kp-skeleton-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-skeleton][loading]:not([loading='false'])) * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,104 @@
+/*
+ * KetPsi.UI base theme: the default value of every --kp-* token, for light and dark.
+ * Dark mode follows the OS (color-scheme: light dark); force it with data-kp-color-scheme="light|dark" on any element.
+ */
+@layer kp.tokens, kp.components, kp.theme;
+
+@layer kp.theme {
+  :root {
+    color-scheme: light dark;
+
+    /* Color */
+    --kp-color-primary: light-dark(#0077b6, #4fb3e8);
+    --kp-color-on-primary: light-dark(#ffffff, #00263b);
+    --kp-color-neutral: light-dark(#4a5d6a, #b0c2cf);
+    --kp-color-on-neutral: light-dark(#ffffff, #1e2a33);
+    --kp-color-danger: light-dark(#dd2d4a, #ff7a8f);
+    --kp-color-on-danger: light-dark(#ffffff, #4a0010);
+    --kp-color-success: light-dark(#5f8226, #a7c957);
+    --kp-color-on-success: light-dark(#ffffff, #1b2e05);
+    --kp-color-warning: light-dark(#967210, #e9c46a);
+    --kp-color-on-warning: light-dark(#ffffff, #3d2c00);
+
+    /* Containers: soft backgrounds for alerts, soft badges and selected rows, with the text color that goes on them. */
+    --kp-color-primary-container: light-dark(#caf0f8, #003e5e);
+    --kp-color-on-primary-container: light-dark(#023047, #caf0f8);
+    --kp-color-neutral-container: light-dark(#e3e8ec, #2c3a44);
+    --kp-color-on-neutral-container: light-dark(#1e2a33, #dce4ea);
+    --kp-color-danger-container: light-dark(#fbd5db, #6b1022);
+    --kp-color-on-danger-container: light-dark(#5c0d1b, #fbd5db);
+    --kp-color-success-container: light-dark(#a7c957, #2f3f12);
+    --kp-color-on-success-container: light-dark(#1b2e05, #d6e8a8);
+    --kp-color-warning-container: light-dark(#e9c46a, #4a3a08);
+    --kp-color-on-warning-container: light-dark(#3d2c00, #f5e1ad);
+
+    --kp-color-surface: light-dark(#ffffff, #1b1d21);
+    --kp-color-on-surface: light-dark(#1b1d21, #e6e7ea);
+    /* kp-skeleton blocks and their moving shine: tints of the text color. */
+    --kp-skeleton-color: color-mix(in srgb, var(--kp-color-on-surface) 9%, transparent);
+    --kp-skeleton-highlight: color-mix(in srgb, var(--kp-color-on-surface) 17%, transparent);
+    --kp-color-surface-variant: light-dark(#f2f4f7, #25282d);
+    --kp-color-on-surface-variant: light-dark(#4a5361, #b3b8c1);
+    --kp-color-outline: light-dark(#c3c8d0, #4a4f57);
+    --kp-color-focus-ring: color-mix(in srgb, var(--kp-color-primary) 45%, transparent);
+
+    /* Interaction states: how much of the foreground color is mixed in. */
+    --kp-state-hover: 8%;
+    --kp-state-pressed: 14%;
+    --kp-state-disabled-opacity: 0.5;
+
+    /* Typography. Vazirmatn is used when installed; it reads well in Persian and Latin. */
+    --kp-font-family: Vazirmatn, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --kp-font-size-xs: 0.75rem;
+    --kp-font-size-sm: 0.875rem;
+    --kp-font-size-md: 1rem;
+    --kp-font-size-lg: 1.125rem;
+    --kp-font-weight-regular: 400;
+    --kp-font-weight-medium: 500;
+    --kp-font-weight-bold: 700;
+
+    /* Spacing scale */
+    --kp-space-1: 0.25rem;
+    --kp-space-2: 0.5rem;
+    --kp-space-3: 0.75rem;
+    --kp-space-4: 1rem;
+    --kp-space-5: 1.5rem;
+    --kp-space-6: 2rem;
+
+    /* Shape and size */
+    --kp-radius-control: 0.5rem;
+    --kp-radius-surface: 0.75rem;
+    --kp-border-width: 1px;
+    --kp-control-height-sm: 2rem;
+    --kp-control-height: 2.5rem;
+    --kp-control-height-lg: 3rem;
+    --kp-focus-ring-width: 3px;
+    --kp-focus-ring-offset: 2px;
+
+    /* Elevation */
+    --kp-shadow-1: 0 1px 2px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.08);
+    --kp-shadow-2: 0 4px 12px rgb(0 0 0 / 0.14);
+    --kp-shadow-3: 0 12px 32px rgb(0 0 0 / 0.2);
+
+    /* Motion */
+    --kp-motion-fast: 120ms ease-out;
+    --kp-motion-medium: 200ms ease-out;
+  }
+
+  [data-kp-color-scheme='light'] { color-scheme: light; }
+  [data-kp-color-scheme='dark'] { color-scheme: dark; }
+
+  body {
+    background: var(--kp-color-surface);
+    color: var(--kp-color-on-surface);
+    font-family: var(--kp-font-family);
+    font-size: var(--kp-font-size-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --kp-motion-fast: 0ms linear;
+      --kp-motion-medium: 0ms linear;
+    }
+  }
+}

@@ -1,0 +1,104 @@
+/* <ol kp-order-list>: items the user puts in order, with up/down buttons after them. */
+:where([kp-order-list]) {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--kp-space-1);
+  list-style: none;
+  overflow: auto;
+  border: var(--kp-border-width) solid color-mix(in srgb, var(--kp-color-outline) 50%, transparent);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+}
+
+:where([kp-order-list] > li) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  padding: var(--kp-space-2) var(--kp-space-3);
+  padding-inline-start: var(--kp-space-2);
+  border-radius: calc(var(--kp-radius-control) / 2);
+  outline: none;
+  cursor: grab;
+}
+
+/* A grip shows the item can be dragged. */
+:where([kp-order-list] > li)::before {
+  content: '';
+  flex: none;
+  inline-size: 0.75rem;
+  block-size: 1rem;
+  background: currentColor;
+  opacity: 0.45;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cg fill='black'%3E%3Ccircle cx='3' cy='3' r='1.4'/%3E%3Ccircle cx='9' cy='3' r='1.4'/%3E%3Ccircle cx='3' cy='8' r='1.4'/%3E%3Ccircle cx='9' cy='8' r='1.4'/%3E%3Ccircle cx='3' cy='13' r='1.4'/%3E%3Ccircle cx='9' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-order-list] > li + li) {
+  border-block-start: var(--kp-border-width) solid color-mix(in srgb, var(--kp-color-outline) 50%, transparent);
+}
+
+:where([kp-order-list] > li:hover) {
+  background: color-mix(in srgb, var(--kp-color-on-surface) 6%, transparent);
+}
+
+:where([kp-order-list] > li[data-current]) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+}
+
+:where([kp-order-list] > li:focus-visible) {
+  box-shadow: inset 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+:where([kp-order-list] > li[data-dragging]) {
+  opacity: 0.5;
+}
+
+:where([kp-order-list] > li[data-drop-before]) {
+  box-shadow: inset 0 2px 0 var(--kp-color-primary);
+}
+
+:where([kp-order-list] > li[data-drop-after]) {
+  box-shadow: inset 0 -2px 0 var(--kp-color-primary);
+}
+
+:where([kp-order-list][aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+}
+
+:where([kp-order-list][aria-disabled='true'] > li) {
+  cursor: default;
+}
+
+:where([kp-order-list-controls]) {
+  display: flex;
+  gap: var(--kp-space-1);
+  margin-block-start: var(--kp-space-2);
+}
+
+:where([kp-order-list-command]) {
+  --_padding-inline: var(--kp-space-2);
+}
+
+:where([kp-order-list-command])::before {
+  content: '';
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: var(--_icon) center / contain no-repeat;
+}
+
+:where([kp-order-list-command='up']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 15l7-7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-order-list-command='down']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-order-list-command='top']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 17l7-7 7 7M5 5h14' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-order-list-command='bottom']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 7l7 7 7-7M5 19h14' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* Read by screen readers only. */
+:where([kp-order-list-status]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

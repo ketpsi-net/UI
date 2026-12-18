@@ -1,0 +1,174 @@
+/*
+ * KetPsi.UI Bootstrap theme: the --kp-* tokens with Bootstrap 5.3 values (colors, the light and dark color modes,
+ * radii, control sizes, focus ring, shadows), plus a few refinements tokens can't express (buttons that darken on
+ * hover, outlined buttons that fill, the focus glow). Import it instead of the base theme, never together with
+ * another theme. Dark mode follows the OS (color-scheme: light dark); force it with data-kp-color-scheme="light|dark".
+ *
+ * When Bootstrap itself is on the page, its --bs-* variables win: the tokens read them first and fall back to
+ * Bootstrap's defaults, so a customized Bootstrap (brand color, radius, font, dark mode) carries over.
+ */
+@layer kp.tokens, kp.components, kp.theme;
+
+@layer kp.theme {
+  :root {
+    color-scheme: light dark;
+
+    /* Color: Bootstrap's theme colors; neutral is "secondary". Surfaces follow the light and dark color modes. */
+    --kp-color-primary: var(--bs-primary, #0d6efd);
+    --kp-color-on-primary: #ffffff;
+    --kp-color-neutral: var(--bs-secondary, #6c757d);
+    --kp-color-on-neutral: #ffffff;
+    --kp-color-danger: var(--bs-danger, #dc3545);
+    --kp-color-on-danger: #ffffff;
+    --kp-color-success: var(--bs-success, #198754);
+    --kp-color-on-success: #ffffff;
+    --kp-color-warning: var(--bs-warning, #ffc107);
+    --kp-color-on-warning: #000000;
+
+    /*
+     * Containers: soft backgrounds for alerts, soft badges and selected rows, with the text color that goes on them.
+     * Bootstrap's own subtle background and text-emphasis colors when they are there.
+     */
+    --kp-color-primary-container: var(--bs-primary-bg-subtle, color-mix(in srgb, var(--kp-color-primary) 14%, var(--kp-color-surface)));
+    --kp-color-on-primary-container: var(--bs-primary-text-emphasis, color-mix(in srgb, var(--kp-color-primary) 55%, var(--kp-color-on-surface)));
+    --kp-color-neutral-container: var(--bs-secondary-bg-subtle, color-mix(in srgb, var(--kp-color-neutral) 14%, var(--kp-color-surface)));
+    --kp-color-on-neutral-container: var(--bs-secondary-text-emphasis, color-mix(in srgb, var(--kp-color-neutral) 55%, var(--kp-color-on-surface)));
+    --kp-color-danger-container: var(--bs-danger-bg-subtle, color-mix(in srgb, var(--kp-color-danger) 14%, var(--kp-color-surface)));
+    --kp-color-on-danger-container: var(--bs-danger-text-emphasis, color-mix(in srgb, var(--kp-color-danger) 55%, var(--kp-color-on-surface)));
+    --kp-color-success-container: var(--bs-success-bg-subtle, color-mix(in srgb, var(--kp-color-success) 14%, var(--kp-color-surface)));
+    --kp-color-on-success-container: var(--bs-success-text-emphasis, color-mix(in srgb, var(--kp-color-success) 55%, var(--kp-color-on-surface)));
+    --kp-color-warning-container: var(--bs-warning-bg-subtle, color-mix(in srgb, var(--kp-color-warning) 14%, var(--kp-color-surface)));
+    --kp-color-on-warning-container: var(--bs-warning-text-emphasis, color-mix(in srgb, var(--kp-color-warning) 55%, var(--kp-color-on-surface)));
+
+    --kp-color-surface: var(--bs-body-bg, light-dark(#ffffff, #212529));
+    --kp-color-on-surface: var(--bs-body-color, light-dark(#212529, #dee2e6));
+    /* kp-skeleton blocks and their moving shine: tints of the text color. */
+    --kp-skeleton-color: color-mix(in srgb, var(--kp-color-on-surface) 9%, transparent);
+    --kp-skeleton-highlight: color-mix(in srgb, var(--kp-color-on-surface) 17%, transparent);
+    --kp-color-surface-variant: var(--bs-tertiary-bg, light-dark(#f8f9fa, #2b3035));
+    --kp-color-on-surface-variant: var(--bs-secondary-color, light-dark(#595c5f, #a7acb1));
+    --kp-color-outline: var(--bs-border-color, light-dark(#dee2e6, #495057));
+    --kp-color-focus-ring: var(--bs-focus-ring-color, color-mix(in srgb, var(--kp-color-primary) 25%, transparent));
+
+    /* Interaction states. Solid buttons darken instead (see the refinements). */
+    --kp-state-hover: 8%;
+    --kp-state-pressed: 14%;
+    --kp-state-disabled-opacity: 0.65;
+
+    /* Typography: Bootstrap's system font stack; Vazirmatn, when installed, before the generic fallback. */
+    --kp-font-family: var(
+      --bs-body-font-family,
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      'Noto Sans',
+      'Liberation Sans',
+      Arial,
+      Vazirmatn,
+      sans-serif
+    );
+    --kp-font-size-xs: 0.75rem;
+    --kp-font-size-sm: 0.875rem;
+    --kp-font-size-md: 1rem;
+    --kp-font-size-lg: 1.25rem;
+    --kp-font-weight-regular: 400;
+    --kp-font-weight-medium: 500;
+    --kp-font-weight-bold: 700;
+
+    /* Spacing scale */
+    --kp-space-1: 0.25rem;
+    --kp-space-2: 0.5rem;
+    --kp-space-3: 0.75rem;
+    --kp-space-4: 1rem;
+    --kp-space-5: 1.5rem;
+    --kp-space-6: 3rem;
+
+    /* Shape and size: .form-control and .btn heights (31, 38 and 48px). */
+    --kp-radius-control: var(--bs-border-radius, 0.375rem);
+    --kp-radius-surface: var(--bs-border-radius-lg, 0.5rem);
+    --kp-border-width: var(--bs-border-width, 1px);
+    --kp-control-height-sm: calc(1.5em + 0.5rem + 2px);
+    --kp-control-height: calc(1.5em + 0.75rem + 2px);
+    --kp-control-height-lg: calc(1.5em + 1rem + 2px);
+    --kp-focus-ring-width: var(--bs-focus-ring-width, 0.25rem);
+    --kp-focus-ring-offset: 0px;
+
+    /* Elevation: .shadow-sm, .shadow and .shadow-lg. */
+    --kp-shadow-1: var(--bs-box-shadow-sm, 0 0.125rem 0.25rem rgb(0 0 0 / 0.075));
+    --kp-shadow-2: var(--bs-box-shadow, 0 0.5rem 1rem rgb(0 0 0 / 0.15));
+    --kp-shadow-3: var(--bs-box-shadow-lg, 0 1rem 3rem rgb(0 0 0 / 0.175));
+
+    /* Motion */
+    --kp-motion-fast: 150ms ease-in-out;
+    --kp-motion-medium: 300ms ease;
+  }
+
+  [data-kp-color-scheme='light'] { color-scheme: light; }
+  [data-kp-color-scheme='dark'] { color-scheme: dark; }
+
+  body {
+    background: var(--kp-color-surface);
+    color: var(--kp-color-on-surface);
+    font-family: var(--kp-font-family);
+    font-size: var(--kp-font-size-md);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --kp-motion-fast: 0ms linear;
+      --kp-motion-medium: 0ms linear;
+    }
+  }
+
+  /* ---- Refinements ---------------------------------------------------------------------------------------- */
+  /* Theme rules win over every component rule, so a state a rule here would hide is set again after it. */
+
+  :where([kp-button]) {
+    font-weight: var(--kp-font-weight-regular);
+  }
+
+  /* Solid buttons darken on hover and press, like .btn-primary. */
+  :where([kp-button]:not([variant='outlined'], [variant='text'])):where(:hover:not(:disabled, [aria-disabled='true'])) {
+    background: color-mix(in srgb, var(--_bg), black 15%);
+  }
+
+  :where([kp-button]:not([variant='outlined'], [variant='text'])):where(:active:not(:disabled, [aria-disabled='true'])) {
+    background: color-mix(in srgb, var(--_bg), black 20%);
+  }
+
+  /* Outlined buttons have a border in their color and fill with it on hover, like .btn-outline-primary. */
+  :where([kp-button][variant='outlined']) {
+    border-color: var(--_bg);
+  }
+
+  :where([kp-button][variant='outlined']):where(:hover, :active):where(:not(:disabled, [aria-disabled='true'])) {
+    background: var(--_bg);
+    color: var(--_fg);
+  }
+
+  /* The focus glow: a half-transparent ring in the button's own color. */
+  :where([kp-button]:focus-visible) {
+    outline: none;
+    box-shadow: 0 0 0 var(--kp-focus-ring-width) color-mix(in srgb, var(--_bg) 50%, transparent);
+  }
+
+  /* Text fields keep their border on hover and get a lighter primary border with the ring on focus. */
+  :where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):hover:not(:disabled), [kp-lookup-trigger]:hover:not(:disabled), [kp-file-box]:hover:not([data-disabled]), [kp-tags-box]:hover:not([data-disabled])) {
+    border-color: var(--kp-color-outline);
+  }
+
+  :where([kp-field][data-invalid] :is(input:not([type='range'], [data-kp-bare]), select, textarea), [kp-lookup-trigger][aria-invalid='true'], [kp-field][data-invalid] > [kp-file-box], [kp-field][data-invalid] > [kp-tags-box]) {
+    border-color: var(--kp-color-danger);
+  }
+
+  :where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):focus-visible, [kp-lookup-trigger]:focus-visible, [kp-file]:focus-visible + [kp-file-box], [kp-file-box]:has(:focus-visible), [kp-tags-box]:has(:focus-visible)) {
+    border-color: color-mix(in srgb, var(--kp-color-primary) 50%, var(--kp-color-surface));
+  }
+
+  :where([kp-field][data-invalid] :is(input:not([type='range'], [data-kp-bare]), select, textarea):focus-visible, [kp-lookup-trigger][aria-invalid='true']:focus-visible, [kp-field][data-invalid] > [kp-file]:focus-visible + [kp-file-box], [kp-field][data-invalid] > [kp-file-box]:has(:focus-visible), [kp-field][data-invalid] > [kp-tags-box]:has(:focus-visible)) {
+    border-color: var(--kp-color-danger);
+  }
+}

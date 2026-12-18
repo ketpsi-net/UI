@@ -1,0 +1,24 @@
+/* <div kp-toolbar>: controls in a row with small gaps; [kp-toolbar-separator] adds a divider. */
+
+:where([kp-toolbar]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-toolbar][orientation='vertical']) {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:where([kp-toolbar-separator]) {
+  align-self: stretch;
+  inline-size: var(--kp-border-width);
+  margin-inline: var(--kp-space-1);
+  background: var(--kp-color-outline);
+}
+
+:where([kp-toolbar-spacer]) {
+  flex: 1;
+}

@@ -1,0 +1,521 @@
+/*
+ * KetPsi.UI Material theme: the --kp-* tokens with Material Design 3 values (the baseline color scheme, shapes,
+ * elevation and motion), for light and dark, plus a few refinements tokens can't express (pill buttons, outlined
+ * text fields, rounder dialogs). Import it instead of the base theme, never together with another theme.
+ * Dark mode follows the OS (color-scheme: light dark); force it with data-kp-color-scheme="light|dark" on any element.
+ */
+@layer kp.tokens, kp.components, kp.theme;
+
+@layer kp.theme {
+  :root {
+    color-scheme: light dark;
+
+    /* Color: the Material 3 baseline scheme. Success and warning aren't Material roles; they use matching tones. */
+    --kp-color-primary: light-dark(#0077b6, #4fb3e8);
+    --kp-color-on-primary: light-dark(#ffffff, #00263b);
+    --kp-color-neutral: light-dark(#4a5d6a, #b0c2cf);
+    --kp-color-on-neutral: light-dark(#ffffff, #1e2a33);
+    --kp-color-danger: light-dark(#dd2d4a, #ff7a8f);
+    --kp-color-on-danger: light-dark(#ffffff, #4a0010);
+    --kp-color-success: light-dark(#5f8226, #a7c957);
+    --kp-color-on-success: light-dark(#ffffff, #1b2e05);
+    --kp-color-warning: light-dark(#967210, #e9c46a);
+    --kp-color-on-warning: light-dark(#ffffff, #3d2c00);
+
+    /* Containers: soft backgrounds for alerts, soft badges and selected rows, with the text color that goes on them. */
+    --kp-color-primary-container: light-dark(#caf0f8, #003e5e);
+    --kp-color-on-primary-container: light-dark(#023047, #caf0f8);
+    --kp-color-neutral-container: light-dark(#e3e8ec, #2c3a44);
+    --kp-color-on-neutral-container: light-dark(#1e2a33, #dce4ea);
+    --kp-color-danger-container: light-dark(#fbd5db, #6b1022);
+    --kp-color-on-danger-container: light-dark(#5c0d1b, #fbd5db);
+    --kp-color-success-container: light-dark(#a7c957, #2f3f12);
+    --kp-color-on-success-container: light-dark(#1b2e05, #d6e8a8);
+    --kp-color-warning-container: light-dark(#e9c46a, #4a3a08);
+    --kp-color-on-warning-container: light-dark(#3d2c00, #f5e1ad);
+
+    --kp-color-surface: light-dark(#fef7ff, #141218);
+    --kp-color-on-surface: light-dark(#1d1b20, #e6e0e9);
+    /* kp-skeleton blocks and their moving shine: tints of the text color. */
+    --kp-skeleton-color: color-mix(in srgb, var(--kp-color-on-surface) 10%, transparent);
+    --kp-skeleton-highlight: color-mix(in srgb, var(--kp-color-on-surface) 18%, transparent);
+    --kp-color-surface-variant: light-dark(#f3edf7, #211f26);
+    --kp-color-on-surface-variant: light-dark(#49454f, #cac4d0);
+    /* Material's outline-variant: dividers, table lines and popup borders. Text fields use the stronger outline. */
+    --kp-color-outline: light-dark(#cac4d0, #49454f);
+    --kp-color-focus-ring: light-dark(#625b71, #ccc2dc);
+
+    /* Interaction states: Material's state-layer opacities. */
+    --kp-state-hover: 8%;
+    --kp-state-pressed: 10%;
+    --kp-state-disabled-opacity: 0.38;
+
+    /* Typography: Roboto (not bundled) for Latin; Persian falls back to Vazirmatn when installed. */
+    --kp-font-family: Roboto, Vazirmatn, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --kp-font-size-xs: 0.75rem;
+    --kp-font-size-sm: 0.875rem;
+    --kp-font-size-md: 1rem;
+    --kp-font-size-lg: 1.125rem;
+    --kp-font-weight-regular: 400;
+    --kp-font-weight-medium: 500;
+    --kp-font-weight-bold: 500;
+
+    /* Spacing scale */
+    --kp-space-1: 0.25rem;
+    --kp-space-2: 0.5rem;
+    --kp-space-3: 0.75rem;
+    --kp-space-4: 1rem;
+    --kp-space-5: 1.5rem;
+    --kp-space-6: 2rem;
+
+    /* Shape and size: extra-small corners on controls, medium on surfaces (cards, menus, popups). */
+    --kp-radius-control: 0.25rem;
+    --kp-radius-surface: 0.75rem;
+    --kp-border-width: 1px;
+    --kp-control-height-sm: 2rem;
+    --kp-control-height: 2.5rem;
+    --kp-control-height-lg: 3.5rem;
+    --kp-focus-ring-width: 3px;
+    --kp-focus-ring-offset: 2px;
+
+    /* Elevation: Material levels 1–3. */
+    --kp-shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+    --kp-shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+    --kp-shadow-3: 0 4px 8px 3px rgb(0 0 0 / 0.15), 0 1px 3px rgb(0 0 0 / 0.3);
+
+    /* Motion: Material's standard easing. */
+    --kp-motion-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+    --kp-motion-medium: 300ms cubic-bezier(0.2, 0, 0, 1);
+
+    /* Private to this theme: the stronger outline of text fields and outlined buttons. */
+    --_md-outline: light-dark(#79747e, #938f99);
+    --_md-surface-high: light-dark(#ece6f0, #2b2930);
+    /* Material 3 motion: emphasized easing for things that enter and leave. */
+    --_md-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --_md-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  }
+
+  [data-kp-color-scheme='light'] { color-scheme: light; }
+  [data-kp-color-scheme='dark'] { color-scheme: dark; }
+
+  body {
+    background: var(--kp-color-surface);
+    color: var(--kp-color-on-surface);
+    font-family: var(--kp-font-family);
+    font-size: var(--kp-font-size-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --kp-motion-fast: 0ms linear;
+      --kp-motion-medium: 0ms linear;
+    }
+  }
+
+  /* ---- Refinements ---------------------------------------------------------------------------------------- */
+
+  /* Buttons are pills with wider padding; outlined buttons use the stronger outline. */
+  :where([kp-button]) {
+    --_padding-inline: var(--kp-space-5);
+    border-radius: 999px;
+    letter-spacing: 0.00625rem;
+  }
+
+  :where([kp-button][size='sm']) {
+    --_padding-inline: var(--kp-space-3);
+  }
+
+  :where([kp-button][variant='outlined']) {
+    border-color: var(--_md-outline);
+  }
+
+  /* A split button is one pill: its inner edges stay square. */
+  :where([kp-split-button] > [kp-button]:not(:last-child)) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  :where([kp-split-button] > [kp-button]:not(:first-child)) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  :where([kp-split-button-toggle]) {
+    --_padding-inline: var(--kp-space-3);
+  }
+
+  /* Segmented buttons, like M3's: a pill with the stronger outline. */
+  :where([kp-segmented] > label) {
+    border-color: var(--_md-outline);
+  }
+
+  :where([kp-segmented] > label:first-of-type) {
+    border-start-start-radius: 999px;
+    border-end-start-radius: 999px;
+  }
+
+  :where([kp-segmented] > label:last-of-type) {
+    border-start-end-radius: 999px;
+    border-end-end-radius: 999px;
+  }
+
+  :where([kp-segmented] > label:has(> input:checked)) {
+    border-color: var(--_md-outline);
+  }
+
+  /* Outlined text fields: a stronger outline, and on focus a 2px primary border instead of a ring. */
+  :where([kp-field] :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea), [kp-lookup-trigger], [kp-file-box], [kp-tags-box]) {
+    border-color: var(--_md-outline);
+  }
+
+  /* Theme rules win over every component rule, so the hover color is set again here. */
+  :where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):hover:not(:disabled), [kp-lookup-trigger]:hover:not(:disabled), [kp-file-box]:hover:not([data-disabled]), [kp-tags-box]:hover:not([data-disabled])) {
+    border-color: var(--kp-color-on-surface);
+  }
+
+  :where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):focus-visible, [kp-lookup-trigger]:focus-visible, [kp-file]:focus-visible + [kp-file-box], [kp-file-box]:has(:focus-visible), [kp-tags-box]:has(:focus-visible), [kp-lookup-trigger][aria-expanded='true']) {
+    border-color: var(--kp-color-primary);
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--kp-color-primary);
+  }
+
+  :where([kp-field][data-invalid] :is(input:not([type='range'], [data-kp-bare]), select, textarea), [kp-lookup-trigger][aria-invalid='true'], [kp-field][data-invalid] > [kp-file-box], [kp-field][data-invalid] > [kp-tags-box]) {
+    border-color: var(--kp-color-danger);
+  }
+
+  :where([kp-field][data-invalid] :is(input:not([type='range'], [data-kp-bare]), select, textarea):focus-visible, [kp-lookup-trigger][aria-invalid='true']:focus-visible, [kp-field][data-invalid] > [kp-file]:focus-visible + [kp-file-box], [kp-field][data-invalid] > [kp-file-box]:has(:focus-visible), [kp-field][data-invalid] > [kp-tags-box]:has(:focus-visible)) {
+    border-color: var(--kp-color-danger);
+    box-shadow: inset 0 0 0 1px var(--kp-color-danger);
+  }
+
+  /*
+   * Floating labels, like Angular Material's outline form field: the label sits inside the box until the field has
+   * a value (data-filled, set by kp-field), a placeholder or focus; then it moves onto the top border, small. The
+   * label and the control share the first grid row. label-position="above" on a field keeps the label above.
+   */
+  :where([kp-field]:not(fieldset, [label-position='above']):has(> label):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box]))) {
+    --_kp-control-row: 1;
+    --_md-label-inset: calc(var(--kp-space-3) - 0.25rem);
+    display: grid;
+    align-content: start;
+    padding-block-start: 0.5rem; /* room for the floated label above the box */
+  }
+
+  :where([kp-field]:not(fieldset, [label-position='above'], [data-adorned]):has(> label):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box]))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :where([kp-field]:not(fieldset, [label-position='above']):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box])) > :is(label, input, select:not([data-kp-enhanced]), textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box], [kp-list])) {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  :where([kp-field]:not(fieldset, [label-position='above']):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box])) > label) {
+    z-index: 2;
+    align-self: center;
+    justify-self: start;
+    box-sizing: border-box;
+    max-inline-size: calc(100% - 2 * var(--_md-label-inset));
+    margin-inline-start: calc(var(--_md-label-inset) + var(--_kp-prefix-size, 0px));
+    padding-inline: 0.25rem;
+    overflow: hidden;
+    border-radius: 2px;
+    color: var(--kp-color-on-surface-variant);
+    font-size: var(--kp-font-size-md);
+    font-weight: var(--kp-font-weight-regular);
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none; /* a press on the label reaches the control under it */
+    transition:
+      translate var(--kp-motion-fast),
+      font-size var(--kp-motion-fast),
+      margin var(--kp-motion-fast),
+      color var(--kp-motion-fast);
+  }
+
+  /* A textarea's label starts on its first line. */
+  :where([kp-field]:not(fieldset, [label-position='above']):has(> textarea) > label) {
+    align-self: start;
+    margin-block-start: var(--kp-space-2);
+  }
+
+  /* Floated: on the top border, over a gap in the outline, at the start (also past a prefix). */
+  :where([kp-field]:not(fieldset, [label-position='above']):is(
+    :focus-within,
+    [data-filled],
+    :has(> :is(input, textarea)[placeholder]:not([placeholder=''])),
+    :has(> [kp-lookup-trigger][aria-expanded='true']),
+    :has(> [kp-file-box]), /* the box shows its choose button and placeholder, so the label is always above it */
+    :has(> [kp-list]) /* a list shows its items, so the label sits on its top border */
+  ):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box])) > label) {
+    align-self: start;
+    margin-block-start: 0;
+    margin-inline-start: var(--_md-label-inset);
+    background: var(--kp-color-surface);
+    font-size: var(--kp-font-size-xs);
+    translate: 0 -50%;
+  }
+
+  /*
+   * In a loading kp-skeleton the floating label would be a block over the box's block: it sits small, fully above
+   * the box (in the room the field keeps for the floated label), whether or not the field has a value.
+   */
+  :where([kp-skeleton][loading]:not([loading='false'])) :where([kp-field]:not(fieldset, [label-position='above']):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box], [kp-list])) > label) {
+    align-self: start;
+    margin-block-start: 0;
+    margin-inline-start: var(--_md-label-inset);
+    padding-inline: 0;
+    font-size: var(--kp-font-size-xs);
+    translate: 0 calc(-100% - 2px);
+    transition: none;
+  }
+
+  :where([kp-field]:not(fieldset, [label-position='above']):focus-within > label) {
+    color: var(--kp-color-primary);
+  }
+
+  :where([kp-field][data-invalid]:not(fieldset, [label-position='above']) > label) {
+    color: var(--kp-color-danger);
+  }
+
+  /*
+   * Horizontal radio and checkbox groups next to fields with labels inside: the legend stays at the top start, small
+   * like a floated label, and the options' line starts where the boxes do (0.5rem down), so they line up with them.
+   */
+  :where(fieldset:is([kp-radio-group], [kp-checkbox-group])[orientation='horizontal']:not([label-position='above']) > legend) {
+    font-size: var(--kp-font-size-xs);
+    line-height: 1.25;
+    margin-block-end: calc(0.5rem - 1lh);
+  }
+
+  /* The calendar button stands in the box's row instead of being pulled up onto it. */
+  :where([kp-field]:not(fieldset, [label-position='above']):has(> label) > [kp-date-trigger]) {
+    z-index: 1;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: center;
+    justify-self: end;
+    margin: 0 var(--kp-space-1);
+  }
+
+  /* Dialogs: extra-large corners on a raised surface. Drawers keep their square edge. */
+  :where(dialog[kp-dialog]:not([drawer])) {
+    border-radius: 1.75rem;
+    background: var(--_md-surface-high);
+  }
+
+  /* Menus and popups: small corners on a container surface, no border. */
+  :where([kp-menu], [kp-lookup-popup], [kp-date-popup]) {
+    border-color: transparent;
+    border-radius: var(--kp-radius-control);
+    background: var(--kp-color-surface-variant);
+  }
+
+  /*
+   * Motion. The press ripple needs the materialRipple plugin (@ketpsi/ui-theme-material), which marks the pressed
+   * element and the press point; everything else is CSS. All of it stops for prefers-reduced-motion.
+   */
+
+  /* Ripple: a circle drawn as a background image, so it needs no extra element, follows the corners and stays
+     under the text. It grows from the press point and fades once released. */
+  @property --_md-ripple-radius {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  /* The circle's opacity in percent. A number, because a color made from currentColor doesn't fade smoothly. */
+  @property --_md-ripple-opacity {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 12;
+  }
+
+  :where([data-kp-ripple]:not(input)) {
+    --_md-ripple-color: color-mix(in srgb, currentColor calc(var(--_md-ripple-opacity) * 1%), transparent);
+    background-image: radial-gradient(
+      circle at var(--_md-ripple-x) var(--_md-ripple-y),
+      var(--_md-ripple-color) var(--_md-ripple-radius),
+      transparent var(--_md-ripple-radius)
+    );
+  }
+
+  :where([data-kp-ripple='in']:not(input)) {
+    animation: md-ripple-grow 450ms var(--_md-decelerate) forwards;
+  }
+
+  /* The grow animation keeps running (same name, same place in the list) while the fade starts. */
+  :where([data-kp-ripple='out']:not(input)) {
+    animation:
+      md-ripple-grow 450ms var(--_md-decelerate) forwards,
+      md-ripple-fade 375ms linear forwards;
+  }
+
+  @keyframes md-ripple-grow {
+    from { --_md-ripple-radius: 0px; }
+    to { --_md-ripple-radius: var(--_md-ripple-size); }
+  }
+
+  @keyframes md-ripple-fade {
+    to { --_md-ripple-opacity: 0; }
+  }
+
+  /* Checkboxes, radios and switches: a 2.5rem halo centered on the box, or on the switch's thumb, that grows in and
+     fades once released; primary when checked. */
+  :where(input:is([kp-checkbox], [kp-radio])) {
+    position: relative;
+  }
+
+  :where(input:is([kp-checkbox], [kp-radio], [kp-switch]))::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    left: 50%;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--kp-color-on-surface) 12%, transparent);
+    opacity: 0;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+
+  :where(input:is([kp-checkbox], [kp-radio], [kp-switch]):checked)::after {
+    background: color-mix(in srgb, var(--kp-color-primary) 12%, transparent);
+  }
+
+  /* The switch's thumb is 1.25rem - 8px wide, 2px from the start; checked, 6px from the end. */
+  :where(input[kp-switch])::after {
+    left: auto;
+    inset-inline-start: calc(-0.625rem - 2px);
+    translate: 0 -50%;
+    transition: inset-inline-start var(--kp-motion-fast);
+  }
+
+  :where(input[kp-switch]:checked)::after {
+    inset-inline-start: calc(100% - 1.875rem + 2px);
+  }
+
+  :where(input[data-kp-ripple='in'])::after {
+    animation: md-halo-in 200ms var(--_md-decelerate) forwards;
+  }
+
+  :where(input[data-kp-ripple='out'])::after {
+    animation:
+      md-halo-in 200ms var(--_md-decelerate) forwards,
+      md-halo-out 375ms linear forwards;
+  }
+
+  @keyframes md-halo-in {
+    from { opacity: 0; scale: 0.4; }
+    to { opacity: 1; scale: 1; }
+  }
+
+  @keyframes md-halo-out {
+    to { opacity: 0; }
+  }
+
+  /* Menus and popups unfold from their anchor side and fade out. clip-path (not scale) keeps the size the
+     positioning code measures; the extra 2rem around the box leaves room for the shadow. */
+  :where([kp-menu], [kp-lookup-popup], [kp-date-popup]) {
+    clip-path: inset(-2rem);
+    transition:
+      clip-path 250ms var(--_md-decelerate),
+      opacity 100ms linear,
+      display 250ms allow-discrete,
+      overlay 250ms allow-discrete;
+  }
+
+  @starting-style {
+    :where([kp-menu], [kp-lookup-popup], [kp-date-popup]) {
+      clip-path: inset(0 -2rem 100% -2rem);
+      opacity: 0;
+    }
+
+    :where([kp-menu], [kp-lookup-popup], [kp-date-popup])[data-placement='top'] {
+      clip-path: inset(100% -2rem 0 -2rem);
+    }
+  }
+
+  :where([kp-menu][hidden], [kp-lookup-popup][hidden], [kp-date-popup][hidden]) {
+    opacity: 0;
+    transition:
+      opacity 150ms linear,
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+  }
+
+  /* Dialogs (not drawers) fade and slide in, and fade out when closed. */
+  :where(dialog[kp-dialog]:not([drawer])) {
+    opacity: 0;
+    translate: 0 -1.5rem;
+    animation: none;
+    transition:
+      opacity 150ms var(--_md-accelerate),
+      translate 200ms var(--_md-accelerate),
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  :where(dialog[kp-dialog]:not([drawer])[open]) {
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity 200ms linear,
+      translate 400ms var(--_md-decelerate),
+      display 400ms allow-discrete,
+      overlay 400ms allow-discrete;
+  }
+
+  @starting-style {
+    :where(dialog[kp-dialog]:not([drawer])[open]) {
+      opacity: 0;
+      translate: 0 -1.5rem;
+    }
+  }
+
+  :where(dialog[kp-dialog])::backdrop {
+    transition:
+      opacity 200ms linear,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  :where(dialog[kp-dialog]:not([open]))::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    :where(dialog[kp-dialog][open])::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where([kp-menu], [kp-lookup-popup], [kp-date-popup], dialog[kp-dialog]:not([drawer])),
+    :where(dialog[kp-dialog])::backdrop {
+      translate: none;
+      transition: none;
+    }
+
+    /* Show the pressed state without the growing circle. */
+    :where(input[data-kp-ripple='in'])::after {
+      animation: none;
+      opacity: 1;
+    }
+
+    :where(input[data-kp-ripple='out'])::after {
+      animation: none;
+    }
+
+    :where([data-kp-ripple]:not(input)) {
+      --_md-ripple-radius: 200vmax;
+      animation: none;
+    }
+
+    :where([data-kp-ripple='out']:not(input)) {
+      --_md-ripple-opacity: 0;
+    }
+  }
+}

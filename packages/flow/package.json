@@ -1,0 +1,51 @@
+{
+  "name": "@ketpsi/ui-flow",
+  "version": "0.1.0",
+  "description": "Flow diagrams for KetPsi.UI: kp-flow places the app's own node elements on a canvas that pans and zooms, draws their ports and connections, lets the user connect and move them, and lays out flows that have no positions. Follows the theme, light and dark, and the reading direction.",
+  "license": "MIT",
+  "author": "KetPsi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/KetPsi.UI.git",
+    "directory": "packages/flow"
+  },
+  "homepage": "https://github.com/ketpsi-net/KetPsi.UI/tree/dev/packages/flow#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/KetPsi.UI/issues"
+  },
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "flow",
+    "diagram",
+    "graph",
+    "workflow",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "dependencies": {
+    "@ketpsi/ui-core": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

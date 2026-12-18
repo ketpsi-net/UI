@@ -1,0 +1,95 @@
+/*
+ * <input kp-otp>: the real input stays (hidden, focusable, the source of truth); one box per character is drawn right
+ * after it. Codes read left to right whatever the page's direction.
+ */
+
+:where(input[kp-otp][data-kp-enhanced]) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where([kp-otp-boxes]) {
+  display: inline-flex;
+  gap: var(--kp-space-2);
+  max-inline-size: 100%;
+  /* Sized to its boxes and placed at the start of the field (the right in RTL), though the code reads left to right. */
+  align-self: start;
+  direction: ltr;
+  cursor: text;
+  user-select: none;
+}
+
+:where([kp-otp-boxes] > *) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--kp-control-height);
+  block-size: var(--kp-control-height);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font: inherit;
+  font-size: var(--kp-font-size-lg);
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color var(--kp-motion-fast),
+    box-shadow var(--kp-motion-fast);
+}
+
+:where([kp-otp-boxes]:hover:not([data-disabled]) > *) {
+  border-color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-otp-boxes] > [data-active]) {
+  border-color: var(--kp-color-primary);
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+/* A blinking caret in the empty box that takes the next character. */
+:where([kp-otp-boxes] > [data-active]:not([data-filled]))::after {
+  content: '';
+  inline-size: 1px;
+  block-size: 1.25em;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where([kp-otp-boxes] > [data-active]:not([data-filled]))::after {
+    animation: kp-otp-caret 1s steps(1) infinite;
+  }
+}
+
+@keyframes kp-otp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+:where([kp-field][data-invalid] [kp-otp-boxes] > *) {
+  border-color: var(--kp-color-danger);
+}
+
+:where([kp-field][data-invalid] [kp-otp-boxes] > [data-active]) {
+  outline-color: color-mix(in srgb, var(--kp-color-danger) 40%, transparent);
+}
+
+:where([kp-otp-boxes][data-disabled]) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-otp-boxes][data-readonly] > *) {
+  background: transparent;
+}

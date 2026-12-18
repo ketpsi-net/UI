@@ -1,0 +1,30 @@
+{
+  "name": "ketpsi-ui-angular-workspace",
+  "private": true,
+  "description": "Angular CLI workspace that builds @ketpsi/ui-angular. Separate from the root workspace because Angular's compiler needs TypeScript 6.0. Run `npm run build` at the repository root first.",
+  "scripts": {
+    "build": "ng build ui-angular",
+    "test": "ng test ui-angular --watch=false"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@ketpsi/ui": "file:../ui",
+    "@ketpsi/ui-core": "file:../core",
+    "@ketpsi/ui-locale-fa": "file:../locale-fa",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "jsdom": "^31.0.0",
+    "ng-packagr": "^22.3.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}

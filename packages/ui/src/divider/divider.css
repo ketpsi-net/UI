@@ -1,0 +1,58 @@
+/*
+ * <hr kp-divider>: a line between parts of a page. CSS only.
+ * With a label, use an element that can hold it: <div kp-divider><b>Results</b></div>.
+ * align: start, center (default) or end, for the label. variant: dashed or dotted (default solid).
+ * orientation="vertical": a vertical line between items of a flex row (stretched to the row's height).
+ */
+
+:where([kp-divider]) {
+  --_style: solid;
+
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-3);
+  box-sizing: border-box;
+  block-size: auto;
+  margin: var(--kp-space-4) 0;
+  padding: 0;
+  border: 0;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+}
+
+:where([kp-divider])::before,
+:where([kp-divider])::after {
+  content: '';
+  flex: 1 1 0;
+  border-block-start: var(--kp-border-width) var(--_style) var(--kp-color-outline);
+}
+
+/* No label: one unbroken line. */
+:where([kp-divider]:empty) {
+  gap: 0;
+}
+
+:where([kp-divider][align='start'])::before,
+:where([kp-divider][align='end'])::after {
+  flex: 0 0 var(--kp-space-4);
+}
+
+:where([kp-divider][variant='dashed']) { --_style: dashed; }
+:where([kp-divider][variant='dotted']) { --_style: dotted; }
+
+:where([kp-divider][orientation='vertical']) {
+  flex-direction: column;
+  align-self: stretch;
+  min-block-size: 1em;
+  margin: 0 var(--kp-space-3);
+}
+
+:where([kp-divider][orientation='vertical'])::before,
+:where([kp-divider][orientation='vertical'])::after {
+  border-block-start: 0;
+  border-inline-start: var(--kp-border-width) var(--_style) var(--kp-color-outline);
+}
+
+:where([kp-divider][hidden]) {
+  display: none;
+}

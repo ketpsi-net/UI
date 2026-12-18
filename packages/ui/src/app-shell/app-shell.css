@@ -1,0 +1,239 @@
+/*
+ * <div kp-app-shell>: header, navigation and main content. Mobile-first: below 48rem the navigation is an off-canvas
+ * drawer at the inline-start edge (the host's ::before is the dimmed area behind it); from 48rem it is a column, or an
+ * icon rail with `collapsed`. The breakpoint is a media query (not a container query, which cannot style the container
+ * itself and would make the shell a containing block for the fixed drawer); keep it in sync with WIDE in app-shell.ts.
+ *
+ * Parts: [kp-app-header], [kp-app-nav], [kp-app-nav-toggle], [kp-app-nav-collapse], [kp-app-nav-label], [kp-app-main].
+ * Themes may set --_app-nav-size (the navigation's width), --_app-nav-rail-size (the rail's) and --_app-header-height.
+ * Safe areas: env() has no logical names, so both sides use the larger inset.
+ */
+
+:where([kp-app-shell]) {
+  --_app-nav-size: 16rem;
+  --_app-nav-rail-size: 4rem;
+  --_app-header-height: 3.5rem;
+  --_app-safe-inline: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100dvh;
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font-family: var(--kp-font-family);
+}
+
+:where([kp-app-header]) {
+  display: flex;
+  flex-wrap: wrap; /* more than fits on a phone wraps to a second row instead of widening the page */
+  align-items: center;
+  gap: var(--kp-space-3);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  min-block-size: var(--_app-header-height);
+  padding-block: var(--kp-space-2);
+  padding-block-start: max(var(--kp-space-2), env(safe-area-inset-top, 0px));
+  padding-inline: max(var(--kp-space-4), var(--_app-safe-inline));
+  border-block-end: var(--kp-border-width) solid var(--kp-color-outline);
+  background: var(--kp-color-surface);
+}
+
+:where([kp-app-main]) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  padding-block: var(--kp-space-4);
+  padding-block-end: max(var(--kp-space-4), env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--kp-space-4), var(--_app-safe-inline));
+  overscroll-behavior: contain;
+}
+
+/* ---- narrow: the navigation is a drawer ------------------------------------------------------------------------ */
+
+:where([kp-app-nav]) {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--_app-nav-size) - var(--kp-space-6));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-space-1);
+  box-sizing: border-box;
+  inline-size: min(var(--_app-nav-size), 85vw);
+  padding-block: max(var(--kp-space-3), env(safe-area-inset-top, 0px)) max(var(--kp-space-3), env(safe-area-inset-bottom, 0px));
+  padding-inline: var(--kp-space-3);
+  padding-inline-start: max(var(--kp-space-3), var(--_app-safe-inline));
+  overflow: auto;
+  border-inline-end: var(--kp-border-width) solid var(--kp-color-outline);
+  background: var(--kp-color-surface);
+  box-shadow: var(--kp-shadow-3);
+  visibility: hidden;
+  transition:
+    inset-inline-start var(--kp-motion-medium),
+    visibility 0s var(--kp-motion-medium);
+}
+
+:where([kp-app-shell][data-nav-open] [kp-app-nav]) {
+  inset-inline-start: 0;
+  visibility: visible;
+  transition: inset-inline-start var(--kp-motion-medium);
+}
+
+/* The dimmed area behind the open drawer; a click on it reaches the host. */
+:where([kp-app-shell])::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: color-mix(in srgb, black 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--kp-motion-medium);
+}
+
+:where([kp-app-shell][data-nav-open])::before {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:where([kp-app-nav-collapse]) {
+  display: none;
+}
+
+/* ---- the navigation's items ------------------------------------------------------------------------------------ */
+
+:where([kp-app-nav] a[href], [kp-app-nav] button) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-3);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height);
+  padding-block: var(--kp-space-1);
+  padding-inline: var(--kp-space-3);
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:where([kp-app-nav] a[href]:hover, [kp-app-nav] button:hover) {
+  background: color-mix(in srgb, currentColor calc(var(--kp-state-hover) * 100%), transparent);
+}
+
+:where([kp-app-nav] [aria-current='page']) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+:where([kp-app-nav] a[href]:focus-visible, [kp-app-nav] button:focus-visible, [kp-app-nav-toggle]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where([kp-app-nav-toggle]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: var(--kp-control-height);
+  min-block-size: var(--kp-control-height);
+  padding: 0;
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---- wide: a column or an icon rail ---------------------------------------------------------------------------- */
+
+@media (min-width: 48rem) {
+  :where([kp-app-shell]) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  :where([kp-app-nav]) {
+    position: static;
+    grid-column: 1;
+    grid-row: 2;
+    z-index: auto;
+    inline-size: var(--_app-nav-size);
+    padding-block: var(--kp-space-3);
+    padding-inline-start: max(var(--kp-space-3), var(--_app-safe-inline));
+    box-shadow: none;
+    visibility: visible;
+    transition: inline-size var(--kp-motion-medium);
+  }
+
+  :where([kp-app-main]) {
+    grid-column: 2;
+  }
+
+  :where([kp-app-shell])::before {
+    display: none;
+  }
+
+  :where([kp-app-nav-toggle]) {
+    display: none;
+  }
+
+  :where([kp-app-nav-collapse]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: var(--kp-control-height-sm);
+    min-block-size: var(--kp-control-height-sm);
+    padding: 0;
+    border: none;
+    border-radius: var(--kp-radius-control);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  :where([kp-app-shell][collapsed] [kp-app-nav]) {
+    inline-size: var(--_app-nav-rail-size);
+  }
+
+  :where([kp-app-shell][collapsed] [kp-app-nav] a[href], [kp-app-shell][collapsed] [kp-app-nav] button) {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  /* Labels leave the layout but stay in the accessibility tree, so each link keeps its name. */
+  :where([kp-app-shell][collapsed] [kp-app-nav-label]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-app-nav]),
+  :where([kp-app-shell])::before {
+    transition: none;
+  }
+}

@@ -1,0 +1,18 @@
+/* <input kp-autocomplete>: its suggestions reuse the lookup popup and list, without the search box. */
+
+:where([kp-lookup-popup][data-kp-autocomplete]) {
+  padding: var(--kp-space-1);
+}
+
+:where([kp-lookup-popup][data-kp-autocomplete] > [kp-lookup-list]) {
+  margin-block-start: 0;
+}
+
+:where([kp-lookup-popup][data-kp-autocomplete] > [kp-lookup-list]:empty) {
+  display: none;
+}
+
+:where([kp-lookup-popup][data-kp-autocomplete] > [kp-lookup-list]:empty + [kp-lookup-status]) {
+  margin-block-start: 0;
+  padding-block: var(--kp-space-2);
+}

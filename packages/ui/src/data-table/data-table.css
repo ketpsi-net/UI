@@ -1,0 +1,598 @@
+/*
+ * <table kp-data-table> and the frame the behavior puts around it:
+ * [kp-data-table-frame] > [kp-data-table-scroll] > table, then [kp-data-table-footer].
+ * Height: set --kp-data-table-height (or block-size on the frame) to scroll the rows under a sticky header.
+ */
+
+:where([kp-data-table-frame]) {
+  --_line: var(--kp-color-outline);
+  --_head: color-mix(in srgb, var(--kp-color-on-surface) 5%, var(--kp-color-surface));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  /* A wide table scrolls inside the frame instead of widening the grid or flex cell the frame sits in. */
+  contain: inline-size;
+  border: var(--kp-border-width) solid var(--_line);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+}
+
+:where([kp-data-table-header]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-2) var(--kp-space-3);
+  padding: var(--kp-space-2) var(--kp-space-3);
+  border-block-end: var(--kp-border-width) solid var(--_line);
+}
+
+/* The title takes the free space, so the actions sit at the end of the row. */
+:where([kp-data-table-header]) > :where(h1, h2, h3, h4, h5, h6, [kp-data-table-header-title]) {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--kp-font-size-md);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+/* The search panel goes on a row of its own, under the title and actions. */
+:where([kp-data-table-header-panel]) {
+  flex: 1 1 100%;
+  min-inline-size: 0;
+  padding-block-start: var(--kp-space-2);
+  border-block-start: var(--kp-border-width) solid var(--_line);
+}
+
+:where([kp-data-table-header-panel][hidden]) {
+  display: none;
+}
+
+:where([kp-data-table-header] ~ [kp-data-table-scroll]) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+:where([kp-data-table-scroll]) {
+  flex: 1;
+  min-block-size: 0;
+  max-block-size: var(--kp-data-table-height, none);
+  overflow: auto;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+/* Many rows: only the ones on screen are rendered, so the scroller needs a height; the spacer rows stand for the rest. */
+:where([kp-data-table-scroll][data-virtual]) {
+  max-block-size: var(--kp-data-table-height, 32rem);
+}
+
+:where(table[kp-data-table] > tbody > [data-kp-virtual-spacer]) {
+  pointer-events: none;
+}
+
+:where(table[kp-data-table] > tbody > [data-kp-virtual-spacer] > td) {
+  padding: 0;
+  border: 0;
+}
+
+:where(table[kp-data-table]) {
+  min-inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--kp-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every column has a width (set in the definition or by resizing): the widths are kept exactly. */
+:where(table[kp-data-table][data-fixed-layout]) {
+  table-layout: fixed;
+  min-inline-size: 0;
+}
+
+:where(table[kp-data-table] col[data-kind='handle']) { inline-size: 36px; }
+:where(table[kp-data-table] col[data-kind='expand']) { inline-size: 40px; }
+:where(table[kp-data-table] col[data-kind='select']) { inline-size: 44px; }
+:where(table[kp-data-table] col[data-kind='number']) { inline-size: 56px; }
+
+:where(table[kp-data-table] :is(th, td)) {
+  box-sizing: border-box;
+  padding-block: var(--kp-space-1);
+  padding-inline: var(--kp-space-2);
+  border-block-end: var(--kp-border-width) solid var(--_line);
+  border-inline-end: var(--kp-border-width) solid var(--_line);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+:where(table[kp-data-table] :is(th, td):last-child) {
+  border-inline-end: none;
+}
+
+/* Header and filter row stay visible while the rows scroll. */
+:where(table[kp-data-table] thead) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--_head);
+}
+
+:where(table[kp-data-table] thead th) {
+  position: relative;
+  block-size: var(--kp-control-height-sm);
+  font-weight: var(--kp-font-weight-bold);
+  text-align: start;
+  user-select: none;
+}
+
+:where(table[kp-data-table] th[kp-sortable]) {
+  cursor: pointer;
+}
+
+:where(table[kp-data-table] th[kp-sortable]:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+/* Sort arrow after the title; a number when several columns are sorted. */
+:where(table[kp-data-table] th[aria-sort='ascending'] [kp-data-table-title])::after { content: ' \25B2' / ''; }
+:where(table[kp-data-table] th[aria-sort='descending'] [kp-data-table-title])::after { content: ' \25BC' / ''; }
+
+:where(table[kp-data-table] th[aria-sort] [kp-data-table-title])::after {
+  color: var(--kp-color-primary);
+  font-size: 0.7em;
+}
+
+:where(table[kp-data-table] th[data-sort-order])::before {
+  content: attr(data-sort-order);
+  margin-inline-end: var(--kp-space-1);
+  color: var(--kp-color-primary);
+  font-size: 0.7em;
+}
+
+:where([kp-data-table-resize]) {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -3px;
+  z-index: 1;
+  inline-size: 7px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+:where([kp-data-table-resize]:hover) {
+  background: color-mix(in srgb, var(--kp-color-primary) 40%, transparent);
+}
+
+:where(table[kp-data-table] [kp-data-table-filters] td) {
+  padding: 2px;
+}
+
+:where([kp-data-table-filter]) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: calc(var(--kp-control-height-sm) - 6px);
+  padding-inline: var(--kp-space-2);
+  border: var(--kp-border-width) solid var(--_line);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+:where([kp-data-table-filter]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: -1px;
+}
+
+:where(table[kp-data-table] tbody tr:hover) {
+  --_tint: color-mix(in srgb, currentColor 4%, transparent);
+  background: var(--_tint);
+}
+
+:where(table[kp-data-table] tbody tr[aria-selected='true']) {
+  --_tint: var(--kp-color-primary-container);
+  background: var(--_tint);
+  color: var(--kp-color-on-primary-container);
+}
+
+/*
+ * Pinned columns (selection, row number, `frozen`): they stick at the start edge while the rows scroll sideways.
+ * They need an opaque background so the cells scrolling under them don't show through; the row's tint is painted
+ * on top of it.
+ */
+:where(table[kp-data-table] [data-frozen]) {
+  position: sticky;
+  z-index: 1;
+  background: linear-gradient(var(--_tint, transparent), var(--_tint, transparent)), var(--kp-color-surface);
+}
+
+:where(table[kp-data-table] :is(thead, tfoot) [data-frozen]) {
+  background: var(--_head);
+}
+
+:where(table[kp-data-table] [data-frozen-edge]) {
+  border-inline-end-width: 2px;
+}
+
+:where(table[kp-data-table] tr[data-status='new'] td:first-child) {
+  box-shadow: inset 3px 0 0 var(--kp-color-success);
+}
+
+:where(table[kp-data-table] tr[data-status='changed'] td:first-child) {
+  box-shadow: inset 3px 0 0 var(--kp-color-warning);
+}
+
+:where(table[kp-data-table]:dir(rtl) tr[data-status] td:first-child) {
+  box-shadow: inset -3px 0 0 var(--kp-color-warning);
+}
+
+:where(table[kp-data-table]:dir(rtl) tr[data-status='new'] td:first-child) {
+  box-shadow: inset -3px 0 0 var(--kp-color-success);
+}
+
+:where(table[kp-data-table] :is(th, td):focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where(table[kp-data-table] td[aria-invalid='true']) {
+  box-shadow: inset 0 -2px 0 var(--kp-color-danger);
+}
+
+:where([kp-data-table-number]) {
+  color: var(--kp-color-on-surface-variant);
+  text-align: center;
+}
+
+:where(table[kp-data-table] td[data-editing]) {
+  padding: 0;
+  overflow: visible;
+}
+
+:where([kp-data-table-editor]),
+:where(td[data-editing] [kp-lookup-trigger]) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height-sm);
+  margin: 0;
+  border: 2px solid var(--kp-color-primary);
+  border-radius: 0;
+  font: inherit;
+}
+
+:where([kp-data-table-editor]:focus) {
+  outline: none;
+}
+
+:where(table[kp-data-table] tbody input[type='checkbox']) {
+  margin: 0;
+  vertical-align: middle;
+}
+
+:where([kp-data-table-empty] td) {
+  padding: var(--kp-space-6) var(--kp-space-4);
+  color: var(--kp-color-on-surface-variant);
+  text-align: center;
+  white-space: normal;
+}
+
+:where([kp-data-table-empty][data-error] td) {
+  color: var(--kp-color-danger);
+}
+
+:where(table[kp-data-table] tfoot) {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 2;
+}
+
+:where(table[kp-data-table] tfoot td) {
+  border-block-start: var(--kp-border-width) solid var(--_line);
+  border-block-end: none;
+  background: var(--_head);
+  font-weight: var(--kp-font-weight-bold);
+}
+
+:where([kp-data-table-frame][data-loading]) :where([kp-data-table-scroll]) {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+:where([kp-data-table-footer]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-3);
+  padding: var(--kp-space-2) var(--kp-space-3);
+  border-block-start: var(--kp-border-width) solid var(--_line);
+  font-size: var(--kp-font-size-sm);
+}
+
+:where([kp-data-table-footer][hidden]) {
+  display: none;
+}
+
+:where([kp-data-table-page-size]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-data-table-page-size] select) {
+  block-size: var(--kp-control-height-sm);
+  padding-inline: var(--kp-space-2);
+  border: var(--kp-border-width) solid var(--_line);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font: inherit;
+}
+
+:where([kp-data-table-page-size] select) {
+  padding-inline-end: calc(var(--kp-space-2) + 1.25rem);
+}
+
+/* The table's selects (a filter, the page size) draw the chevron of field selects and lookups, at their padding. */
+:where(select[kp-data-table-filter], [kp-data-table-page-size] select) {
+  --_chevron: var(--kp-color-on-surface-variant);
+  appearance: none;
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--_chevron) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--_chevron) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+  background-position:
+    right calc(var(--kp-space-2) + 6px) center,
+    right var(--kp-space-2) center;
+}
+
+:where(select[kp-data-table-filter]) {
+  padding-inline-end: calc(var(--kp-space-2) + 1rem);
+}
+
+:where(select[kp-data-table-filter], [kp-data-table-page-size] select):dir(rtl) {
+  background-position:
+    left var(--kp-space-2) center,
+    left calc(var(--kp-space-2) + 6px) center;
+}
+
+:where([kp-data-table-range]) {
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-data-table-footer] [kp-pagination]) {
+  margin-inline-start: auto;
+}
+
+:where([kp-data-table-footer] [kp-pagination][hidden]) {
+  display: none;
+}
+
+/* Column chooser popup. */
+:where([kp-data-table-columns]) {
+  position: fixed;
+  inset: auto;
+  z-index: 1000;
+  box-sizing: border-box;
+  min-inline-size: 12rem;
+  max-block-size: min(24rem, calc(100dvh - 1rem));
+  margin: 0;
+  padding: var(--kp-space-2);
+  overflow-y: auto;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where([kp-data-table-columns][hidden]) {
+  display: none;
+}
+
+:where([kp-data-table-columns-list]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-space-1);
+  margin-block-end: var(--kp-space-2);
+}
+
+:where([kp-data-table-columns-list] label) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  padding-block: var(--kp-space-1);
+  cursor: pointer;
+}
+
+/* ---- Row details ---------------------------------------------------------------------------------------------- */
+
+/* The expand button: a chevron toward the row's end edge, turning down while the detail is open. */
+:where([kp-data-table-expand]) {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: none;
+  color: var(--kp-color-on-surface-variant);
+  cursor: pointer;
+}
+
+:where([kp-data-table-expand]:hover) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+:where([kp-data-table-expand])::before {
+  content: '';
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--kp-motion-fast);
+}
+
+:where([kp-data-table-expand]:dir(rtl))::before {
+  scale: -1 1;
+}
+
+:where([kp-data-table-expand][aria-expanded='true'])::before {
+  rotate: 90deg;
+}
+
+:where([kp-data-table-expand][aria-expanded='true']:dir(rtl))::before {
+  rotate: -90deg;
+}
+
+/* The detail row: one cell across the table, its content wraps and isn't tinted by hover or selection. */
+:where(table[kp-data-table] tbody tr[kp-data-table-detail]) {
+  background: color-mix(in srgb, var(--kp-color-on-surface) 3%, var(--kp-color-surface));
+  color: var(--kp-color-on-surface);
+}
+
+:where(table[kp-data-table] tr[kp-data-table-detail] > td) {
+  padding-block: var(--kp-space-3);
+  padding-inline: var(--kp-space-4);
+  overflow: visible;
+  white-space: normal;
+  text-align: start;
+}
+
+:where([kp-data-table-detail-content][aria-busy='true']) {
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-data-table-detail-content][data-error]) {
+  color: var(--kp-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-data-table-expand])::before {
+    transition: none;
+  }
+}
+
+/* ---- Tree tables ---------------------------------------------------------------------------------------------- */
+
+/* The tree column: indented by the row's level, with the open/close button (or a gap of its size) before the text. */
+:where([kp-data-table-tree-cell]) {
+  --_tree-indent: 1.25rem;
+}
+
+:where([kp-data-table-tree-cell]) {
+  padding-inline-start: calc(var(--kp-space-2) + var(--_tree-level, 0) * var(--_tree-indent));
+}
+
+:where([kp-data-table-tree-cell]) > :where([kp-data-table-tree-toggle], [kp-data-table-tree-spacer]) {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-end: var(--kp-space-1);
+}
+
+:where([kp-data-table-tree-toggle]) {
+  padding: 0;
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: none;
+  color: var(--kp-color-on-surface-variant);
+  cursor: pointer;
+}
+
+:where([kp-data-table-tree-toggle]:hover) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+:where([kp-data-table-tree-toggle])::before {
+  content: '';
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--kp-motion-fast);
+}
+
+:where([kp-data-table-tree-toggle]:dir(rtl))::before {
+  scale: -1 1;
+}
+
+:where([kp-data-table-tree-toggle][aria-expanded='true'])::before {
+  rotate: 90deg;
+}
+
+:where([kp-data-table-tree-toggle][aria-expanded='true']:dir(rtl))::before {
+  rotate: -90deg;
+}
+
+/* Parent rows read as groups: their text and rolled-up values are bold. */
+:where(table[kp-data-table] tbody tr[data-parent] > td:not([kp-data-table-number])) {
+  font-weight: 600;
+}
+
+/* ---- Row reorder ---------------------------------------------------------------------------------------------- */
+
+/* The drag handle: a grip, the cursor shows it can be grabbed. Disabled while the table is sorted or paged by a server. */
+:where([kp-data-table-handle]) {
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-inline: auto;
+  border-radius: var(--kp-radius-control);
+  color: var(--kp-color-on-surface-variant);
+  cursor: grab;
+}
+
+:where([kp-data-table-handle]:hover) {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+:where([kp-data-table-handle])::before {
+  content: '';
+  inline-size: 0.75rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16'%3E%3Cg fill='black'%3E%3Ccircle cx='3' cy='3' r='1.4'/%3E%3Ccircle cx='9' cy='3' r='1.4'/%3E%3Ccircle cx='3' cy='8' r='1.4'/%3E%3Ccircle cx='9' cy='8' r='1.4'/%3E%3Ccircle cx='3' cy='13' r='1.4'/%3E%3Ccircle cx='9' cy='13' r='1.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-data-table-handle][aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-data-table-handle][aria-disabled='true']:hover) {
+  background: none;
+}
+
+:where(table[kp-data-table] tbody tr[data-dragging]) {
+  opacity: 0.5;
+}
+
+/* The drop line: where the dragged row will go. */
+:where(table[kp-data-table] tbody tr[data-drop-before] > td) {
+  box-shadow: inset 0 2px 0 var(--kp-color-primary);
+}
+
+:where(table[kp-data-table] tbody tr[data-drop-after] > td) {
+  box-shadow: inset 0 -2px 0 var(--kp-color-primary);
+}
+
+/* Read by screen readers only: where a moved row went. */
+:where([kp-data-table-status]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

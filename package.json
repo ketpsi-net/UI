@@ -1,0 +1,36 @@
+{
+  "name": "ketpsi-ui",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/locale-fa",
+    "packages/locale-ar",
+    "packages/theme-base",
+    "packages/theme-bootstrap",
+    "packages/theme-fluent",
+    "packages/theme-material",
+    "packages/ui",
+    "packages/charts",
+    "packages/flow",
+    "packages/forms"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:angular": "npm --prefix packages/angular run build",
+    "test:angular": "npm --prefix packages/angular test",
+    "version:set": "node scripts/set-version.mjs",
+    "release": "node scripts/publish.mjs",
+    "release:dry": "node scripts/publish.mjs --dry-run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

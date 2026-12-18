@@ -1,0 +1,67 @@
+/*
+ * The ring kp-busy draws around its element: an SVG rectangle over the element's border box, measured by the
+ * behavior. Its path is 100 units long, so the progress is the dash length.
+ */
+
+:where([kp-busy-ring]) {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  /* Quick loads never show it. */
+  animation: kp-busy-in var(--kp-motion-medium) 150ms both;
+}
+
+:where([kp-busy-ring] > svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+:where([kp-busy-ring]:dir(rtl) > svg) {
+  /* Start at the top of the start side and run toward the end side. */
+  scale: -1 1;
+}
+
+:where([kp-busy-ring] rect) {
+  fill: none;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+:where([kp-busy-ring] rect[data-part='track']) {
+  stroke: color-mix(in srgb, var(--kp-color-primary) 18%, transparent);
+}
+
+:where([kp-busy-ring] rect[data-part='bar']) {
+  stroke: var(--kp-color-primary);
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray var(--kp-motion-medium);
+}
+
+:where([kp-busy-ring][data-indeterminate] rect[data-part='bar']) {
+  stroke-dasharray: 22 78;
+  animation: kp-busy-run 1.6s linear infinite;
+}
+
+@keyframes kp-busy-in {
+  from { opacity: 0; }
+}
+
+@keyframes kp-busy-run {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Reduced motion keeps the bar running, slower, like the other loading indicators: a ring that only fades in and
+   out reads as blinking, not as loading. */
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-busy-ring][data-indeterminate] rect[data-part='bar']) {
+    animation-duration: 3.2s;
+  }
+
+  :where([kp-busy-ring] rect[data-part='bar']) {
+    transition: none;
+  }
+}

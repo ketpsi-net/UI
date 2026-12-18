@@ -1,0 +1,163 @@
+/*
+ * <div kp-filter-bar>: a form of filter fields, its actions, and a row of saved-filter chips. Mobile-first and based
+ * on the bar's own width (a container query): below 40rem the form is a panel under a "Filters" button; from 40rem
+ * it is a row of fields. Parts added by the behavior: [kp-filter-toggle], [kp-filter-actions], [kp-filter-saved],
+ * [kp-filter-chip], [kp-filter-name].
+ */
+
+:where([kp-filter-bar]) {
+  container: kp-filter-bar / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-space-3);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  font-family: var(--kp-font-family);
+  color: var(--kp-color-on-surface);
+}
+
+/* The `display` rules below would otherwise beat the browser's [hidden] rule. */
+:where([kp-filter-bar] [hidden]) {
+  display: none;
+}
+
+:where([kp-filter-toggle]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  align-self: flex-start;
+  box-sizing: border-box;
+  min-block-size: var(--kp-control-height);
+  padding-inline: var(--kp-space-4);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where([kp-filter-toggle]:focus-visible, [kp-filter-chip] button:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+}
+
+/* Narrow: the form is a panel under the toggle. */
+:where([kp-filter-bar] > form) {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--kp-control-height) + var(--kp-space-2));
+  z-index: 3;
+  flex-direction: column;
+  gap: var(--kp-space-3);
+  box-sizing: border-box;
+  padding: var(--kp-space-4);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where([kp-filter-bar][data-open] > form) {
+  display: flex;
+}
+
+:where([kp-filter-actions]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-filter-name]) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-filter-name-input]) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: var(--kp-control-height);
+  padding-inline: var(--kp-space-3);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+:where([kp-filter-name-input]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+}
+
+/* ---- saved filters --------------------------------------------------------------------------------------------- */
+
+:where([kp-filter-saved]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-filter-chip]) {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: 999px;
+  background: var(--kp-color-surface);
+}
+
+:where([kp-filter-chip] button) {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--kp-control-height-sm);
+  padding-block: 0;
+  padding-inline: var(--kp-space-3);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--kp-font-size-sm);
+  cursor: pointer;
+}
+
+:where([kp-filter-chip] button:hover) {
+  background: color-mix(in srgb, currentColor calc(var(--kp-state-hover) * 100%), transparent);
+}
+
+:where([kp-filter-chip-remove]) {
+  padding-inline: var(--kp-space-2);
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-filter-chip] button[aria-pressed='true']) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+/* ---- wide: the fields in a row, no toggle ---------------------------------------------------------------------- */
+
+@container kp-filter-bar (min-width: 40rem) {
+  :where([kp-filter-toggle]) {
+    display: none;
+  }
+
+  :where([kp-filter-bar] > form) {
+    position: static;
+    display: flex;
+    flex-flow: row wrap;
+    align-items: end;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}

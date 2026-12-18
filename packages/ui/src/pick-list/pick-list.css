@@ -1,0 +1,215 @@
+/* <select multiple kp-pick-list>: two lists side by side, the move buttons between, the order buttons after. */
+
+:where(select[kp-pick-list][data-kp-enhanced]) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where([kp-pick-list-panel]) {
+  --_line: var(--kp-color-outline);
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+
+:where([kp-pick-list-body]) {
+  display: flex;
+  align-items: stretch;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-pick-list-pane]) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: var(--kp-border-width) solid var(--_line);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  overflow: hidden;
+}
+
+:where([kp-pick-list-header]) {
+  padding-block: var(--kp-space-2);
+  padding-inline: var(--kp-space-3);
+  border-block-end: var(--kp-border-width) solid var(--_line);
+  background: color-mix(in srgb, var(--kp-color-on-surface) 4%, var(--kp-color-surface));
+  font-weight: var(--kp-font-weight-medium);
+}
+
+/* The search box: plain, on the list's own surface (the field's box styles don't apply to it). */
+:where([kp-pick-list-pane] > input[kp-pick-list-filter]) {
+  box-sizing: border-box;
+  inline-size: auto;
+  min-block-size: var(--kp-control-height-sm);
+  margin: var(--kp-space-2);
+  padding-block: 0;
+  padding-inline: var(--kp-space-2);
+  border: var(--kp-border-width) solid var(--_line);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font: inherit;
+  font-size: var(--kp-font-size-sm);
+}
+
+:where([kp-pick-list-pane] > input[kp-pick-list-filter]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+  border-color: var(--_line);
+}
+
+:where([kp-pick-list-items]) {
+  flex: 1 1 auto;
+  block-size: var(--kp-pick-list-height, 16rem);
+  margin: 0;
+  padding: var(--kp-space-1);
+  overflow: auto;
+  list-style: none;
+}
+
+:where([kp-pick-list-items]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: calc(-1 * var(--kp-focus-ring-width));
+}
+
+:where([kp-pick-list-items] > li[role='option']) {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: var(--kp-space-1);
+  padding-inline: var(--kp-space-2);
+  border-radius: var(--kp-radius-control);
+  cursor: pointer;
+  user-select: none;
+}
+
+:where([kp-pick-list-items] > li[role='option'] > small) {
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-xs);
+}
+
+:where([kp-pick-list-items] > li[role='option']:hover) {
+  background: color-mix(in srgb, var(--kp-color-on-surface) 6%, transparent);
+}
+
+:where([kp-pick-list-items] > li[aria-selected='true']) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+}
+
+:where([kp-pick-list-items] > li[aria-selected='true'] > small) {
+  color: inherit;
+}
+
+/* The current item while the list has focus. */
+:where([kp-pick-list-items]:focus-visible > li[data-active]) {
+  box-shadow: inset 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+:where([kp-pick-list-items] > li[aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-pick-list-empty]) {
+  padding: var(--kp-space-3);
+  color: var(--kp-color-on-surface-variant);
+  text-align: center;
+}
+
+/* Dragging: the list that takes the drop is tinted; in an ordered list a line shows where the items go. */
+:where([kp-pick-list-items][data-drop]) {
+  background: color-mix(in srgb, var(--kp-color-primary) 6%, transparent);
+}
+
+:where([kp-pick-list-items] > li[data-drop-before]) {
+  box-shadow: inset 0 2px 0 var(--kp-color-primary);
+}
+
+:where([kp-pick-list-controls]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--kp-space-2);
+}
+
+/* Hidden parts (the order buttons without `ordered`, the search boxes with filter="false") stay hidden. */
+:where([kp-pick-list-panel] [hidden]) {
+  display: none;
+}
+
+:where([kp-pick-list-command]) {
+  --_padding-inline: var(--kp-space-2);
+}
+
+:where([kp-pick-list-command])::before {
+  content: '';
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: var(--_icon) center / contain no-repeat;
+}
+
+:where([kp-pick-list-command='to-target']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='all-to-target']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 5l7 7-7 7M12 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='to-source']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 5l-7 7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='all-to-source']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18 5l-7 7 7 7M12 5l-7 7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='up']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 15l7-7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='down']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='top']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 17l7-7 7 7M5 5h14' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:where([kp-pick-list-command='bottom']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 7l7 7 7-7M5 19h14' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* The move arrows point from one list to the other: mirrored in RTL, where the chosen list is on the left. */
+:where([kp-pick-list-controls='move'] > [kp-pick-list-command]:dir(rtl))::before {
+  scale: -1 1;
+}
+
+/* With the field's error, the chosen list's border turns red. */
+:where([kp-field][data-invalid] > [kp-pick-list-panel] [kp-pick-list-pane='target']) {
+  --_line: var(--kp-color-danger);
+}
+
+:where([kp-pick-list-panel][data-disabled]) {
+  opacity: var(--kp-state-disabled-opacity);
+}
+
+:where([kp-pick-list-panel][data-disabled] li[role='option']) {
+  cursor: not-allowed;
+}
+
+/* Narrow: the lists stack, the buttons lie in a row between them and point down and up. */
+@container (max-inline-size: 30rem) {
+  :where([kp-pick-list-body]) {
+    flex-direction: column;
+  }
+
+  :where([kp-pick-list-controls]) {
+    flex-direction: row;
+  }
+
+  :where([kp-pick-list-pane]) {
+    flex-basis: auto;
+  }
+
+  :where([kp-pick-list-items]) {
+    block-size: calc(var(--kp-pick-list-height, 16rem) * 0.75);
+  }
+
+  :where([kp-pick-list-command='to-target']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  :where([kp-pick-list-command='all-to-target']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 6l7 7 7-7M5 12l7 7 7-7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  :where([kp-pick-list-command='to-source']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 15l7-7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  :where([kp-pick-list-command='all-to-source']) { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 18l7-7 7 7M5 12l7-7 7 7' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+  :where([kp-pick-list-controls='move'] > [kp-pick-list-command]:dir(rtl))::before {
+    scale: none;
+  }
+}

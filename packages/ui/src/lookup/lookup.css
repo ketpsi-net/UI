@@ -1,0 +1,328 @@
+/* <select kp-lookup>: native select by default; button + popover when searchable (data-kp-enhanced). */
+
+:where(select[kp-lookup][aria-busy='true']) {
+  cursor: progress;
+}
+
+/* The enhanced select stays focusable and in the form, but out of sight. */
+:where(select[kp-lookup][data-kp-enhanced]) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where([kp-lookup-trigger]) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height);
+  padding-block: 0;
+  padding-inline: var(--kp-space-3);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+:where([kp-lookup-trigger]:hover:not(:disabled)) {
+  border-color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-lookup-trigger]:focus-visible, [kp-lookup-trigger][aria-expanded='true']) {
+  border-color: var(--kp-color-primary);
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-lookup-trigger][aria-invalid='true']) {
+  border-color: var(--kp-color-danger);
+}
+
+:where([kp-lookup-trigger]:disabled) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-lookup-text]) {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The same chevron a native select in a kp-field draws (field.css): two 6px strokes. */
+:where([kp-lookup-arrow]) {
+  --_chevron: var(--kp-color-on-surface-variant);
+  flex: none;
+  inline-size: 12px;
+  block-size: 6px;
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--_chevron) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--_chevron) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+  background-position: left center, right center;
+}
+
+:where([kp-lookup-popup]) {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-inline-size: min(32rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: var(--kp-space-2);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-2);
+  z-index: 1000; /* only used when the Popover API (top layer) is missing */
+}
+
+:where([kp-lookup-popup][hidden]) {
+  display: none;
+}
+
+:where([kp-lookup-search]) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height-sm);
+  padding-inline: var(--kp-space-2);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: inherit;
+  font: inherit;
+}
+
+:where([kp-lookup-search]:focus-visible) {
+  border-color: var(--kp-color-primary);
+  outline: none;
+}
+
+:where([kp-lookup-list]) {
+  max-block-size: 16rem;
+  margin: var(--kp-space-2) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+:where([kp-lookup-list] > [data-kp-virtual-spacer]) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+:where([kp-lookup-list] > [role='option']) {
+  padding-block: var(--kp-space-2);
+  padding-inline: var(--kp-space-3);
+  border-radius: var(--kp-radius-control);
+  cursor: pointer;
+}
+
+:where([kp-lookup-list] > [role='option']:hover, [kp-lookup-list] > [role='option'][data-active]) {
+  background: var(--kp-color-surface-variant);
+}
+
+:where([kp-lookup-list] > [role='option'][aria-selected='true']) {
+  color: var(--kp-color-primary);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+:where([kp-lookup-status]) {
+  margin: var(--kp-space-2) 0 0;
+  padding-inline: var(--kp-space-3);
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+}
+
+:where([kp-lookup-status][hidden]) {
+  display: none;
+}
+
+/* Multiple: the chosen items are chips on the button, and the list shows a check box on each option. */
+:where([kp-lookup-text]:has(> [kp-lookup-chip])) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kp-space-1);
+  overflow: visible;
+  white-space: normal;
+}
+
+:where([kp-lookup-trigger]:has([kp-lookup-chip])) {
+  padding-block: var(--kp-space-1);
+}
+
+:where([kp-lookup-chip]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding-block: 0.125rem;
+  padding-inline: var(--kp-space-2) var(--kp-space-1);
+  border-radius: 999px;
+  background: var(--kp-color-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.4;
+}
+
+:where([kp-lookup-chip-remove]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+:where([kp-lookup-chip-remove])::before {
+  content: '';
+  display: block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-lookup-chip-remove]:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-pressed), transparent);
+}
+
+:where([kp-lookup-trigger]:disabled [kp-lookup-chip-remove]) {
+  display: none;
+}
+
+:where([kp-lookup-list][aria-multiselectable='true'] > [role='option']) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+}
+
+:where([kp-lookup-list][aria-multiselectable='true'] > [role='option'])::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid var(--kp-color-outline);
+  border-radius: 3px;
+}
+
+/* Centered on the line, the box sits above Arabic-script letters, which are low in it: move it down to them. */
+:where(:is(:lang(fa), :lang(ar), :lang(ur), :lang(ps), :lang(ckb), :lang(ku)) [kp-lookup-list][aria-multiselectable='true'] > [role='option'])::before {
+  translate: 0 0.2em;
+}
+
+:where([kp-lookup-list][aria-multiselectable='true'] > [role='option'][aria-selected='true'])::before {
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 85% no-repeat;
+}
+
+/* Tree: a definition with `parent` or `children`. The rows are flat (so a window can render them); `--_level` indents. */
+:where([kp-lookup-list] > [role='treeitem']) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--kp-control-height-sm);
+  padding-inline-start: calc(var(--kp-space-3) + (var(--_level, 1) - 1) * var(--kp-space-4));
+  padding-inline-end: var(--kp-space-3);
+  border-radius: var(--kp-radius-control);
+  cursor: pointer;
+}
+
+:where([kp-lookup-list] > [role='treeitem']:hover, [kp-lookup-list] > [role='treeitem'][data-active]) {
+  background: var(--kp-color-surface-variant);
+}
+
+:where([kp-lookup-list] > [role='treeitem'][aria-selected='true']) {
+  color: var(--kp-color-primary);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+/* A parent that cannot be chosen (`selectable="leaf"`) only opens and closes. */
+:where([kp-lookup-list] > [role='treeitem'][data-unselectable]) {
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-lookup-label]) {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* The chevron column: empty on a leaf, so the labels line up. It comes first, before the check box. */
+:where([kp-lookup-toggle]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  order: -1;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+:where([role='treeitem'][aria-expanded] > [kp-lookup-toggle])::before {
+  content: '';
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  rotate: -45deg;
+  transition: rotate var(--kp-motion-fast);
+}
+
+:where([kp-lookup-list]:dir(rtl) [role='treeitem'][aria-expanded] > [kp-lookup-toggle])::before {
+  rotate: 45deg;
+}
+
+:where([role='treeitem'][aria-expanded='true'] > [kp-lookup-toggle])::before {
+  rotate: 45deg;
+}
+
+:where([kp-lookup-list]:dir(rtl) [role='treeitem'][aria-expanded='true'] > [kp-lookup-toggle])::before {
+  rotate: -45deg;
+}
+
+/* Multiple: a check box on each row; a dash on a parent with only some of its items chosen. */
+:where([kp-lookup-list][aria-multiselectable='true'] > [role='treeitem'])::before {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 2px solid var(--kp-color-outline);
+  border-radius: 3px;
+}
+
+:where(:is(:lang(fa), :lang(ar), :lang(ur), :lang(ps), :lang(ckb), :lang(ku)) [kp-lookup-list][aria-multiselectable='true'] > [role='treeitem'])::before {
+  translate: 0 0.2em;
+}
+
+:where([kp-lookup-list][aria-multiselectable='true'] > [role='treeitem'][aria-checked='true'])::before {
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 85% no-repeat;
+}
+
+:where([kp-lookup-list][aria-multiselectable='true'] > [role='treeitem'][aria-checked='mixed'])::before {
+  border-color: var(--kp-color-primary);
+  background:
+    linear-gradient(var(--kp-color-on-primary), var(--kp-color-on-primary)) center / 55% 2px no-repeat,
+    var(--kp-color-primary);
+}

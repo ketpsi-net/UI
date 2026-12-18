@@ -1,0 +1,82 @@
+/*
+ * [kp-avatar]: a picture in a circle, with initials or a person outline when there is no picture (see avatar.ts).
+ * size: sm, md (default), lg, xl. shape="square": a rounded square. color: primary, success, warning, danger, neutral
+ * (set from the name when not given, as data-color).
+ */
+
+:where([kp-avatar]) {
+  --_size: 2.5rem;
+  --_bg: var(--kp-color-neutral-container);
+  --_fg: var(--kp-color-on-neutral-container);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: calc(var(--_size) * 0.4);
+  font-weight: var(--kp-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+}
+
+:where([kp-avatar][size='sm']) { --_size: 1.75rem; }
+:where([kp-avatar][size='lg']) { --_size: 3.25rem; }
+:where([kp-avatar][size='xl']) { --_size: 4.5rem; }
+
+:where([kp-avatar][shape='square']) {
+  border-radius: var(--kp-radius-surface);
+}
+
+:where([kp-avatar][color='primary'], [kp-avatar][data-color='primary']) { --_bg: var(--kp-color-primary-container); --_fg: var(--kp-color-on-primary-container); }
+:where([kp-avatar][color='success'], [kp-avatar][data-color='success']) { --_bg: var(--kp-color-success-container); --_fg: var(--kp-color-on-success-container); }
+:where([kp-avatar][color='warning'], [kp-avatar][data-color='warning']) { --_bg: var(--kp-color-warning-container); --_fg: var(--kp-color-on-warning-container); }
+:where([kp-avatar][color='danger'], [kp-avatar][data-color='danger']) { --_bg: var(--kp-color-danger-container); --_fg: var(--kp-color-on-danger-container); }
+:where([kp-avatar][color='neutral'], [kp-avatar][data-color='neutral']) { --_bg: var(--kp-color-neutral-container); --_fg: var(--kp-color-on-neutral-container); }
+
+:where([kp-avatar]) > :where(img) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* No picture yet (or a broken one): the text, the initials or the person outline instead. */
+:where([kp-avatar][data-fallback]) > :where(img) {
+  display: none;
+}
+
+:where([kp-avatar]:not([data-fallback])) > :where([kp-avatar-initials]) {
+  display: none;
+}
+
+/* The person outline, when there is nothing else to show. */
+:where([kp-avatar][data-fallback]:not(:has([kp-avatar-initials])))::before {
+  content: '';
+  inline-size: 60%;
+  block-size: 60%;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* A loaded picture hides the avatar's own text. */
+:where([kp-avatar][data-text]:not([data-fallback])) {
+  font-size: 0;
+}
+
+/* The avatar's own text is the fallback: then no outline. */
+:where([kp-avatar][data-fallback][data-text])::before {
+  content: none;
+}
+
+:where([kp-avatar][hidden]) {
+  display: none;
+}

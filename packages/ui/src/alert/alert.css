@@ -1,0 +1,95 @@
+/* <div kp-alert type="…">: a box in the type's container color, with a colored start edge and an icon. */
+
+:where([kp-alert]) {
+  --_tone: var(--kp-color-primary);
+  --_on-tone: var(--kp-color-on-primary);
+  --_container: var(--kp-color-primary-container);
+  --_on-container: var(--kp-color-on-primary-container);
+  --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11v6M12 7.5v.01'/%3E%3C/svg%3E");
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  min-block-size: calc(1.25rem + 2 * var(--kp-space-3));
+  padding-block: var(--kp-space-3);
+  padding-inline: calc(var(--kp-space-3) + 1.25rem + var(--kp-space-3)) var(--kp-space-4);
+  border: var(--kp-border-width) solid color-mix(in srgb, var(--_tone) 35%, transparent);
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--_tone);
+  border-radius: var(--kp-radius-surface);
+  background: var(--_container);
+  color: var(--_on-container);
+}
+
+:where([kp-alert][type='success']) { --_tone: var(--kp-color-success); --_on-tone: var(--kp-color-on-success); --_container: var(--kp-color-success-container); --_on-container: var(--kp-color-on-success-container); --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5L17 8.5'/%3E%3C/svg%3E"); }
+:where([kp-alert][type='warning']) { --_tone: var(--kp-color-warning); --_on-tone: var(--kp-color-on-warning); --_container: var(--kp-color-warning-container); --_on-container: var(--kp-color-on-warning-container); --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v6M12 16.75v.01'/%3E%3C/svg%3E"); }
+:where([kp-alert][type='danger']) { --_tone: var(--kp-color-danger); --_on-tone: var(--kp-color-on-danger); --_container: var(--kp-color-danger-container); --_on-container: var(--kp-color-on-danger-container); --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7v6M12 16.75v.01'/%3E%3C/svg%3E"); }
+
+/*
+ * The icon: a circle in the tone (::before) and the drawn glyph over it (::after), centered on the first line of
+ * text (1lh), not on the font's idea of where a character sits.
+ */
+:where([kp-alert])::before,
+:where([kp-alert])::after {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--kp-space-3) + (1lh - 1.25rem) / 2);
+  inset-inline-start: var(--kp-space-3);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+:where([kp-alert])::before {
+  border-radius: 50%;
+  background: var(--_tone);
+}
+
+:where([kp-alert])::after {
+  background: var(--_on-tone);
+  mask: var(--_glyph) center / 100% no-repeat;
+}
+
+:where([kp-alert][dismissible]) {
+  padding-inline-end: calc(var(--kp-control-height-sm) + var(--kp-space-2));
+}
+
+:where([kp-alert-close]) {
+  position: absolute;
+  inset-block-start: calc(var(--kp-space-3) + (1lh - var(--kp-control-height-sm)) / 2);
+  inset-inline-end: var(--kp-space-1);
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--kp-control-height-sm);
+  block-size: var(--kp-control-height-sm);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--kp-color-on-surface-variant);
+  font: inherit;
+  cursor: pointer;
+}
+
+:where([kp-alert-close])::before {
+  /* Drawn, not a font glyph: a glyph sits wherever the font's metrics put it, off-center in many fonts. */
+  content: '';
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-alert-close]:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-alert-close]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+}
+
+/* The `display` above would otherwise beat the browser's [hidden] rule. */
+:where([kp-alert][hidden]) {
+  display: none;
+}

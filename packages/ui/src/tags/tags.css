@@ -1,0 +1,152 @@
+/* <select multiple kp-tags>: a field box holding the tags as chips and a text box to type more. */
+
+:where(select[kp-tags][data-kp-enhanced]) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where([kp-tags-box]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-1);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height);
+  padding-block: calc(var(--kp-space-1) - var(--kp-border-width));
+  padding-inline: var(--kp-space-2);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  cursor: text;
+  transition:
+    border-color var(--kp-motion-fast),
+    background-color var(--kp-motion-fast);
+}
+
+:where([kp-tags-box]:hover:not([data-disabled])) {
+  border-color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-tags-box]:has(:focus-visible)) {
+  border-color: var(--kp-color-primary);
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-field][data-invalid] > [kp-tags-box]) {
+  border-color: var(--kp-color-danger);
+}
+
+:where([kp-tags-box][data-disabled]) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* The text box: no box of its own, it takes the rest of the line. */
+:where([kp-tags-box] > input[kp-tags-input]) {
+  flex: 1 1 6rem;
+  min-inline-size: 6rem;
+  min-block-size: calc(var(--kp-control-height) - 2 * var(--kp-space-1));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+:where([kp-tags-box] > input[kp-tags-input]::placeholder) {
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-tag]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding-block: 0.125rem;
+  padding-inline: var(--kp-space-2) var(--kp-space-1);
+  border-radius: 999px;
+  background: var(--kp-color-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.4;
+  cursor: default;
+}
+
+:where([kp-tag-text]) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Marked by a first Backspace: the next one removes it. */
+:where([kp-tag][data-armed]) {
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+  box-shadow: inset 0 0 0 1px var(--kp-color-primary);
+}
+
+/* A tag typed again: the chip that already has it flashes. */
+:where([kp-tag][data-flash]) {
+  animation: kp-tag-flash 0.7s ease-out;
+}
+
+@keyframes kp-tag-flash {
+  0%,
+  40% {
+    background: var(--kp-color-warning-container);
+    color: var(--kp-color-on-warning-container);
+  }
+}
+
+:where([kp-tag-remove]) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+:where([kp-tag-remove])::before {
+  content: '';
+  display: block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-tag-remove]:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-pressed), transparent);
+}
+
+:where([kp-tag-remove]:disabled) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-tag][data-flash]) {
+    animation: none;
+    outline: 2px solid var(--kp-color-warning);
+  }
+}

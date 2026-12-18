@@ -1,0 +1,26 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node", "vite/client", "vitest/globals"],
+    "paths": {
+      "@ketpsi/ui-core": ["./packages/core/src/index.ts"],
+      "@ketpsi/ui": ["./packages/ui/src/index.ts"],
+      "@ketpsi/ui-charts": ["./packages/charts/src/index.ts"],
+      "@ketpsi/ui-flow": ["./packages/flow/src/index.ts"],
+      "@ketpsi/ui-forms": ["./packages/forms/src/index.ts"],
+      "@ketpsi/ui-forms/authoring": ["./packages/forms/src/authoring/index.ts"],
+      "@ketpsi/ui-locale-fa": ["./packages/locale-fa/src/index.ts"],
+      "@ketpsi/ui-locale-ar": ["./packages/locale-ar/src/index.ts"],
+      "@ketpsi/ui-theme-base": ["./packages/theme-base/src/index.ts"],
+      "@ketpsi/ui-theme-bootstrap": ["./packages/theme-bootstrap/src/index.ts"],
+      "@ketpsi/ui-theme-fluent": ["./packages/theme-fluent/src/index.ts"],
+      "@ketpsi/ui-theme-material": ["./packages/theme-material/src/index.ts"],
+      "@ketpsi/ui-angular": ["./packages/angular/projects/ui-angular/src/public-api.ts"],
+      "@angular/*": ["./node_modules/@angular/*"],
+      "rxjs": ["./node_modules/rxjs"]
+    }
+  },
+  "include": ["packages/*/src", "vitest.config.ts", "vitest.setup.ts", "vite.lib.ts", "packages/*/vite.config.ts"]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "@ketpsi/ui-forms",
+  "version": "0.1.0",
+  "description": "Forms for KetPsi.UI written as HTML, CSS and TS: computed fields, conditions, rules and built-in web API actions from data-* attributes, with a small safe expression language.",
+  "license": "MIT",
+  "author": "KetPsi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/KetPsi.UI.git",
+    "directory": "packages/forms"
+  },
+  "homepage": "https://github.com/ketpsi-net/KetPsi.UI/tree/dev/packages/forms#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/KetPsi.UI/issues"
+  },
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "forms",
+    "form-builder",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./authoring": {
+      "types": "./dist/authoring/index.d.ts",
+      "import": "./dist/authoring/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "dependencies": {
+    "@ketpsi/ui-core": "^0.1.0",
+    "@ketpsi/ui": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

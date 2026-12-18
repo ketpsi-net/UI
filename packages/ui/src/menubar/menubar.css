@@ -1,0 +1,50 @@
+/* <menu kp-menubar>: a horizontal bar of top-level items. Their menus are the `kp-menu` popup styles (see menu.css). */
+
+:where([kp-menubar]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-1);
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--kp-space-1);
+  list-style: none;
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+}
+
+:where([kp-menubar] > li) {
+  display: block;
+}
+
+:where([kp-menubar] > li > [role='menuitem'], [kp-menubar] > [role='menuitem']) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--kp-control-height-sm);
+  padding-block: var(--kp-space-1);
+  padding-inline: var(--kp-space-3);
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:where([kp-menubar] > li > [role='menuitem']:is(:hover, :focus, [aria-expanded='true']), [kp-menubar] > [role='menuitem']:is(:hover, :focus, [aria-expanded='true'])) {
+  outline: none;
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-menubar] > li > [role='menuitem']:focus-visible, [kp-menubar] > [role='menuitem']:focus-visible) {
+  box-shadow: inset 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+:where([kp-menubar] > li > [role='menuitem']:is(:disabled, [aria-disabled='true']), [kp-menubar] > [role='menuitem']:is(:disabled, [aria-disabled='true'])) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}

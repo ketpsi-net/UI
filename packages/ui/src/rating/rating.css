@@ -1,0 +1,113 @@
+/*
+ * kp-rating: a row of stars over a native radio group.
+ *   <fieldset kp-rating name="score" max="5" value="3"><legend>…</legend></fieldset>
+ * Each label is a star and its radio is invisible but focusable and submitted. A star is filled when it is the chosen
+ * one or comes before it; hovering previews the value under the pointer. Filled stars use the warning color, empty
+ * ones the outline color. The star is one mask, so its size and color come from tokens.
+ */
+
+:where([kp-rating]) {
+  display: inline-flex;
+  /* A row even on a kp-field fieldset, whose field layout is a column. */
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: var(--kp-space-1);
+  align-self: end;
+  justify-self: start;
+  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where([kp-rating] > legend) {
+  /* Above the stars, like the legend of a radio group, never inside a border. */
+  margin-block-end: var(--kp-space-1);
+  padding: 0;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+:where([kp-rating] > label) {
+  /* 1 when this star is filled; the rules below set it. */
+  --_on: 0;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: calc(var(--kp-control-height) * 0.6);
+  block-size: calc(var(--kp-control-height) * 0.6);
+  cursor: pointer;
+  user-select: none;
+}
+
+:where([kp-rating][size='sm'] > label) {
+  inline-size: calc(var(--kp-control-height-sm) * 0.6);
+  block-size: calc(var(--kp-control-height-sm) * 0.6);
+}
+
+/* The star itself: a mask over a color. */
+:where([kp-rating] > label)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z' fill='black' stroke='black' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition: background-color var(--kp-motion-fast);
+}
+
+/* The input stays focusable and submitted, over the star it belongs to. */
+:where([kp-rating] > label > input[type='radio']) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  pointer-events: none;
+}
+
+/* Filled: the chosen star, and every star before it (the chosen one comes later in the row). */
+:where([kp-rating] > label:is(:has(> input:checked), :has(~ label > input:checked))) {
+  --_on: 1;
+}
+
+/* Preview: while a star is hovered, the stars up to it are filled and the rest are empty. */
+:where([kp-rating]:not([readonly], [disabled], :disabled):has(> label:hover) > label) {
+  --_on: 0;
+}
+
+:where([kp-rating]:not([readonly], [disabled], :disabled):has(> label:hover) > label:is(:hover, :has(~ label:hover))) {
+  --_on: 1;
+}
+
+:where([kp-rating] > label)::before {
+  background: color-mix(in srgb, var(--kp-color-warning) calc(var(--_on) * 100%), var(--kp-color-outline));
+}
+
+:where([kp-rating] > label:has(> input:focus-visible)) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+  border-radius: var(--kp-radius-control);
+}
+
+:where([kp-rating][readonly] > label) {
+  cursor: default;
+}
+
+:where([kp-rating]:disabled > label, [kp-rating][disabled] > label) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* `required` and nothing chosen, once the user has been there (or the form was submitted). */
+:where([kp-rating]:has(input:user-invalid) > label:not(:has(> input:checked), :has(~ label > input:checked)))::before {
+  background: var(--kp-color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-rating] > label)::before {
+    transition: none;
+  }
+}

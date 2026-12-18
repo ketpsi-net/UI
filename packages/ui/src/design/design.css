@@ -1,0 +1,30 @@
+/*
+ * [kp-design]: a form builder's canvas (see design.ts). Controls look as usual but don't take the pointer's look; what
+ * the pointer is over gets a light dashed outline, and the selected element a solid one.
+ */
+
+:where([kp-design]) {
+  position: relative;
+  cursor: default;
+}
+
+:where([kp-design]) :where(*) {
+  cursor: default;
+  user-select: none;
+}
+
+:where([kp-design]) :where([kp-field], fieldset, button, [kp-button], [kp-card], [kp-grid] > *, label, h1, h2, h3, h4, h5, h6, p, [kp-divider], [kp-alert]):hover {
+  outline: var(--kp-border-width) dashed var(--kp-color-outline);
+  outline-offset: 2px;
+}
+
+:where([kp-design]) :where([data-kp-design-selected]),
+:where([kp-design]) :where([data-kp-design-selected]):hover {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-primary);
+  outline-offset: 2px;
+}
+
+/* The sample placeholders read as samples, a little softer than a real placeholder. */
+:where([kp-design]) :where([data-kp-design-placeholder])::placeholder {
+  font-style: italic;
+}

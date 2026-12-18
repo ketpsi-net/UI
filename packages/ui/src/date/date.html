@@ -1,0 +1,28 @@
+<button type="button" kp-date-trigger aria-haspopup="dialog" aria-expanded="false"></button>
+<div kp-date-popup role="dialog" popover="manual" hidden>
+  <div kp-date-header>
+    <button type="button" kp-date-nav="-12"></button>
+    <button type="button" kp-date-nav="-1"></button>
+    <span kp-date-title aria-live="polite"></span>
+    <button type="button" kp-date-nav="1"></button>
+    <button type="button" kp-date-nav="12"></button>
+  </div>
+  <table kp-date-grid role="grid">
+    <thead><tr></tr></thead>
+    <tbody></tbody>
+  </table>
+  <div kp-date-time role="group" hidden>
+    <span kp-date-time-label></span>
+    <span kp-date-time-fields dir="ltr">
+      <input type="text" kp-date-time-part="hour" role="spinbutton" inputmode="numeric" maxlength="2" autocomplete="off" aria-valuemin="0" aria-valuemax="23">
+      <span aria-hidden="true">:</span>
+      <input type="text" kp-date-time-part="minute" role="spinbutton" inputmode="numeric" maxlength="2" autocomplete="off" aria-valuemin="0" aria-valuemax="59">
+      <span kp-date-time-seconds aria-hidden="true">:</span>
+      <input type="text" kp-date-time-part="second" role="spinbutton" inputmode="numeric" maxlength="2" autocomplete="off" aria-valuemin="0" aria-valuemax="59">
+    </span>
+  </div>
+  <div kp-date-footer>
+    <button type="button" kp-date-today kp-button variant="text" size="sm"></button>
+    <button type="button" kp-date-done kp-button size="sm" hidden></button>
+  </div>
+</div>

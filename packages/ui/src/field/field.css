@@ -1,0 +1,274 @@
+/* Structure of <div kp-field>: label, native control, hint and error, stacked. */
+
+:where([kp-field]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-space-1);
+  min-inline-size: 0;
+}
+
+/* A field's own label. In a fieldset group the labels are the options, and the legend is the group's label. */
+:where([kp-field]:not(fieldset) > label, fieldset[kp-field] > legend) {
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+/* A group asks for a choice with `required` on itself (kp-segmented) or on its inputs. */
+:where([kp-field]:not(fieldset):has(:required) > label, fieldset[kp-field]:is(:has(:required), [required]) > legend)::after {
+  content: ' *';
+  color: var(--kp-color-danger);
+}
+
+:where([kp-field] :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea)) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height);
+  padding-block: var(--kp-space-2);
+  padding-inline: var(--kp-space-3);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  font: inherit;
+  transition:
+    border-color var(--kp-motion-fast),
+    box-shadow var(--kp-motion-fast);
+}
+
+:where([kp-field] textarea) {
+  min-block-size: calc(var(--kp-control-height) * 2);
+  resize: vertical;
+}
+
+/*
+ * One-line controls are exactly the control height, whatever the theme's line height and padding: text boxes,
+ * selects and the lookup button line up in a row.
+ */
+:where([kp-field] :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select:not([multiple], [size]))) {
+  block-size: var(--kp-control-height);
+  padding-block: 0;
+}
+
+/* A native select draws the same chevron as kp-lookup's button instead of the browser's arrow. */
+:where([kp-field] select:not([multiple], [size])) {
+  --_chevron: var(--kp-color-on-surface-variant);
+  appearance: none;
+  padding-inline-end: calc(var(--kp-space-3) + 1.25rem);
+  background-image:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--_chevron) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--_chevron) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+  background-repeat: no-repeat;
+  background-size: 6px 6px;
+  background-position:
+    right calc(var(--kp-space-3) + 6px) center,
+    right var(--kp-space-3) center;
+}
+
+:where([kp-field] select:not([multiple], [size]):dir(rtl)) {
+  background-position:
+    left var(--kp-space-3) center,
+    left calc(var(--kp-space-3) + 6px) center;
+}
+
+/* text-align="start|center|end" on the field: where the text sits inside its box. Not in :where(), so it wins over the
+   alignment kp-date and kp-mask give their boxes. */
+[kp-field][text-align='start'] :where(input, textarea, select) { text-align: start; }
+[kp-field][text-align='center'] :where(input, textarea, select) { text-align: center; }
+[kp-field][text-align='end'] :where(input, textarea, select) { text-align: end; }
+/* Those boxes read left to right whatever the page, so start and end follow the page's direction, not theirs. */
+[kp-field][text-align='start']:dir(ltr) :where(input[kp-date], input[kp-number], input[kp-mask]:not([dir]), input[kp-time]:not([dir])),
+[kp-field][text-align='end']:dir(rtl) :where(input[kp-date], input[kp-number], input[kp-mask]:not([dir]), input[kp-time]:not([dir])) { text-align: left; }
+[kp-field][text-align='start']:dir(rtl) :where(input[kp-date], input[kp-number], input[kp-mask]:not([dir]), input[kp-time]:not([dir])),
+[kp-field][text-align='end']:dir(ltr) :where(input[kp-date], input[kp-number], input[kp-mask]:not([dir]), input[kp-time]:not([dir])) { text-align: right; }
+
+:where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):hover:not(:disabled)) {
+  border-color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):focus-visible) {
+  border-color: var(--kp-color-primary);
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-field] :is(input:not([type='range'], [data-kp-bare]), select, textarea):disabled) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/*
+ * Read-only (data-readonly, set by kp-field and kp-form on a read-only field, or on a bare read-only control or its
+ * label): no caret, no text selection, a plain cursor, and a quieter box that doesn't react to hover. The value is
+ * still sent; see field.md. Outside :where(), so these win over the components' own box styles (a lookup's button,
+ * a list) loaded after this file; a theme can still restyle [data-readonly].
+ */
+[data-readonly],
+[data-readonly] * {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-readonly] :where(input, textarea),
+:where(input, textarea)[data-readonly] {
+  caret-color: transparent;
+}
+
+[kp-field][data-readonly] :where(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-list], [kp-lookup-trigger]) {
+  border-style: dashed;
+  border-color: var(--kp-color-outline);
+  background: var(--kp-color-surface-variant);
+}
+
+[data-readonly] :where(input[type='checkbox'], input[type='radio']),
+:where(input[type='checkbox'], input[type='radio'])[data-readonly] {
+  opacity: 0.75;
+}
+
+:where([kp-field] [kp-hint], [kp-field] [kp-error]) {
+  font-size: var(--kp-font-size-xs);
+}
+
+:where([kp-field] [kp-hint]) {
+  color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-field] [kp-error]) {
+  color: var(--kp-color-danger);
+}
+
+:where([kp-field] [kp-error]:empty) {
+  display: none;
+}
+
+:where([kp-field][data-invalid] :is(input:not([type='range'], [data-kp-bare]), select, textarea)) {
+  border-color: var(--kp-color-danger);
+}
+
+:where([kp-field][data-invalid] :is(input:not([type='range'], [data-kp-bare]), select, textarea):focus-visible) {
+  outline-color: color-mix(in srgb, var(--kp-color-danger) 40%, transparent);
+}
+
+/*
+ * Prefix and suffix: text or buttons inside the control's box (kp-prefix / kp-suffix on a child, or as text on the
+ * control, which the behavior turns into a span). The behavior marks the field data-adorned and sets the room each
+ * side needs; the field becomes a three-column grid whose middle row holds the control and its pieces.
+ */
+:where([kp-field]) {
+  --_kp-control-row: 1;
+}
+
+:where([kp-field]:has(> label)) {
+  --_kp-control-row: 2;
+}
+
+:where([kp-field][data-adorned]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* A field stretched by a taller neighbor in its row keeps its rows packed at the top, like a plain field. */
+  align-content: start;
+}
+
+:where([kp-field][data-adorned] > :not([kp-busy-ring])) {
+  grid-column: 1 / -1;
+}
+
+:where([kp-field][data-adorned] > :is(input, select:not([data-kp-enhanced]), textarea, [kp-lookup-trigger])) {
+  grid-row: var(--_kp-control-row);
+  /* The value starts a small gap past the pieces (the usual padding where there are none). */
+  padding-inline-start: calc(var(--_kp-prefix-size, calc(var(--kp-space-3) - var(--kp-space-1))) + var(--kp-space-1));
+  padding-inline-end: calc(var(--_kp-suffix-size, calc(var(--kp-space-3) - var(--kp-space-1))) + var(--kp-space-1));
+}
+
+:where([kp-field] > :is([kp-prefix], [kp-suffix]):not(input, select, textarea)) {
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  grid-row: var(--_kp-control-row);
+  align-self: center;
+  margin-inline: var(--kp-space-1);
+  color: var(--kp-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+:where([kp-field] > [kp-prefix]:not(input, select, textarea)) {
+  grid-column: 1;
+}
+
+:where([kp-field] > [kp-suffix]:not(input, select, textarea)) {
+  grid-column: 3;
+}
+
+/* Text pieces start where a value would (margin + padding = the control's padding) and end at their text. */
+:where([kp-field] > span:is([kp-prefix], [kp-suffix])) {
+  padding-inline: calc(var(--kp-space-3) - var(--kp-space-1)) 0;
+  font-size: var(--kp-font-size-sm);
+  pointer-events: none; /* a click on the text reaches the control under it */
+}
+
+/* A plain button piece: a square icon button that fits inside the box. */
+:where([kp-field] > button:is([kp-prefix], [kp-suffix]):not([kp-button])) {
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: calc(var(--kp-control-height) - var(--kp-space-2));
+  block-size: calc(var(--kp-control-height) - var(--kp-space-2));
+  padding-inline: var(--kp-space-1);
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where([kp-field] > button:is([kp-prefix], [kp-suffix]):not([kp-button]):hover:not(:disabled)) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-field] > button:is([kp-prefix], [kp-suffix]):not([kp-button]):focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-field]:has(> :is(input, select, textarea):disabled) > :is([kp-prefix], [kp-suffix]):not(input, select, textarea)) {
+  opacity: var(--kp-state-disabled-opacity);
+}
+
+/*
+ * The hint and the error as a bubble above the control (the default; hint-display="inline" and error-display="inline"
+ * keep them as lines under it), so a message appearing never moves the form. The field behavior shows the bubble while
+ * the pointer is over the field and while the control has focus: the error when there is one, otherwise the hint.
+ */
+:where([kp-field][data-hint-bubble] > [kp-hint], [kp-field][data-error-bubble] > [kp-error]) {
+  position: fixed;
+  inset: auto;
+  z-index: 1200; /* only used when the Popover API (top layer) is missing */
+  box-sizing: border-box;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: var(--kp-space-1) var(--kp-space-2);
+  overflow: visible;
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-on-surface);
+  color: var(--kp-color-surface);
+  font-size: var(--kp-font-size-xs);
+  line-height: 1.4;
+  pointer-events: none; /* never in the way of the control or the pointer */
+  animation: kp-tooltip-in var(--kp-motion-fast);
+}
+
+:where([kp-field][data-hint-bubble] > [kp-hint]:not(:popover-open), [kp-field][data-error-bubble] > [kp-error]:not(:popover-open)) {
+  display: none;
+}
+
+:where([kp-field][data-hint-bubble] > [kp-hint][hidden], [kp-field][data-error-bubble] > [kp-error][hidden]) {
+  display: none;
+}
+
+/* The error bubble is in the danger color, so it reads as a problem and not as help. */
+:where([kp-field][data-error-bubble] > [kp-error]) {
+  background: var(--kp-color-danger);
+  color: var(--kp-color-on-danger);
+}

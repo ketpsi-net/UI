@@ -1,0 +1,68 @@
+<!-- A form as its author writes it: markup only, with its rules and web API calls in data-* attributes. -->
+<form kp-form kp-form-module="invoice" data-submit-url="/api/demo/invoices" class="invoice" aria-label="سند دریافت و پرداخت">
+  <div kp-grid gap="md">
+    <div kp-field span="12" span-md="4">
+      <label for="invoice-kind">نوع سند</label>
+      <select id="invoice-kind" name="kind">
+        <option value="receipt">دریافت</option>
+        <option value="payment">پرداخت</option>
+      </select>
+    </div>
+    <!-- Only for payments: hidden, disabled and left out of the value otherwise. -->
+    <div kp-field span="12" span-md="8" data-show-if="kind == 'payment'">
+      <label for="invoice-payee">ذینفع</label>
+      <input id="invoice-payee" type="text" name="payee" required />
+    </div>
+
+    <!-- Changing the currency asks the server for its rate and writes it into two fields. -->
+    <div kp-field span="12" span-md="4">
+      <label for="invoice-currency">ارز</label>
+      <select
+        id="invoice-currency"
+        name="currency"
+        data-action="kp.request"
+        data-url="/api/demo/rates/{currency}"
+        data-set="rate = response.rate; rateDate = response.date"
+        data-error="نرخ ارز دریافت نشد"
+      >
+        <option value="IRR">ریال</option>
+        <option value="USD">دلار</option>
+        <option value="EUR">یورو</option>
+      </select>
+    </div>
+    <div kp-field span="6" span-md="4">
+      <label for="invoice-rate">نرخ برابری</label>
+      <input id="invoice-rate" type="text" kp-number group-separator name="rate" value="1" data-enable-if="currency != 'IRR'" />
+    </div>
+    <div kp-field span="6" span-md="4">
+      <label for="invoice-rate-date">تاریخ نرخ</label>
+      <input id="invoice-rate-date" type="text" name="rateDate" readonly />
+    </div>
+
+    <!-- Computed: kept equal to their expressions as the other fields change. -->
+    <div kp-field span="12" span-md="4">
+      <label for="invoice-amount">مبلغ ارزی</label>
+      <input id="invoice-amount" type="text" kp-number group-separator precision="2" name="amount" required min="1" />
+    </div>
+    <div kp-field span="12" span-md="4">
+      <label for="invoice-amount-rial">مبلغ ریالی</label>
+      <input id="invoice-amount-rial" type="text" kp-number group-separator name="amountRial" data-compute="round(amount * rate)" readonly />
+    </div>
+    <div kp-field span="12" span-md="4">
+      <label for="invoice-fee">کارمزد (۰٫۲٪ پرداخت‌ها)</label>
+      <input id="invoice-fee" type="text" kp-number group-separator name="fee" data-compute="kind == 'payment' ? round(amountRial * 0.002) : 0" readonly />
+    </div>
+
+    <!-- A rule from form.ts: a note is needed above a billion rials. -->
+    <div kp-field span="12">
+      <label for="invoice-note">شرح</label>
+      <textarea id="invoice-note" name="note" kp-autosize max-rows="4" data-validate="noteForLarge"></textarea>
+    </div>
+  </div>
+
+  <footer class="invoice-actions">
+    <button kp-button type="submit" data-success="سند ذخیره شد">ذخیره</button>
+    <button kp-button variant="outlined" type="button" data-action="fillSample">پر کردن نمونه</button>
+    <button kp-button variant="text" type="button" data-action="kp.reset">پاک کردن</button>
+  </footer>
+</form>

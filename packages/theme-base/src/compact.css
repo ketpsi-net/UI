@@ -1,0 +1,35 @@
+/*
+ * KetPsi.UI compact density: smaller controls, tighter spacing and smaller text for data-entry screens. Load it after
+ * any theme and put data-kp-density="compact" on <html> for the whole app, or on one element (a form, a dialog, a
+ * table) for just that part. Colors, corners and shadows stay the theme's.
+ */
+@layer kp.tokens, kp.components, kp.theme;
+
+@layer kp.theme {
+  :root[data-kp-density='compact'],
+  [data-kp-density='compact'] {
+    --kp-font-size-xs: 0.6875rem;
+    --kp-font-size-sm: 0.75rem;
+    --kp-font-size-md: 0.8125rem;
+    --kp-font-size-lg: 1rem;
+
+    --kp-space-1: 0.125rem;
+    --kp-space-2: 0.25rem;
+    --kp-space-3: 0.5rem;
+    --kp-space-4: 0.75rem;
+    --kp-space-5: 1rem;
+    --kp-space-6: 1.5rem;
+
+    --kp-control-height-sm: 1.5rem;
+    --kp-control-height: 1.75rem;
+    --kp-control-height-lg: 2.25rem;
+  }
+
+  /*
+   * Inside the page, text already got its size from the root's tokens: set it again for a compact part. Not on the
+   * root itself, where it would shrink the rem every size is measured in (the body picks up the token there).
+   */
+  [data-kp-density='compact']:not(:root) {
+    font-size: var(--kp-font-size-md);
+  }
+}

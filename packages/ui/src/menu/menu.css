@@ -1,0 +1,91 @@
+/* <menu kp-menu>: a floating list of actions, with nested submenus (`[data-kp-submenu]`, set by the behavior). */
+
+:where([kp-menu], [data-kp-submenu]) {
+  position: fixed;
+  inset: auto;
+  z-index: 1000; /* only used when the Popover API (top layer) is missing */
+  box-sizing: border-box;
+  min-inline-size: 10rem;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  max-block-size: calc(100dvh - 1rem);
+  margin: 0;
+  padding: var(--kp-space-1);
+  overflow-y: auto;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-2);
+  list-style: none;
+}
+
+:where([kp-menu][hidden], [data-kp-submenu][hidden]) {
+  display: none;
+}
+
+:where([kp-menu] > li, [data-kp-submenu] > li) {
+  display: block;
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem']) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height-sm);
+  padding-block: var(--kp-space-1);
+  padding-inline: var(--kp-space-3);
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem']:is(:hover, :focus, [aria-expanded='true'])) {
+  outline: none;
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem']:focus-visible) {
+  box-shadow: inset 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem']:is(:disabled, [aria-disabled='true'])) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem'][color='danger']) {
+  color: var(--kp-color-danger);
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='separator']) {
+  block-size: var(--kp-border-width);
+  margin-block: var(--kp-space-1);
+  border: none;
+  background: var(--kp-color-outline);
+}
+
+/* An item with a submenu: a chevron at the end, pointing the way the submenu opens. */
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem'][aria-haspopup='menu'])::after {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 0.4em;
+  block-size: 0.4em;
+  margin-inline-start: auto;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  rotate: 45deg;
+}
+
+:where(:is([kp-menu], [data-kp-submenu]) [role='menuitem'][aria-haspopup='menu']:dir(rtl))::after {
+  /* Point left, the way the submenu opens in RTL. */
+  rotate: 135deg;
+}

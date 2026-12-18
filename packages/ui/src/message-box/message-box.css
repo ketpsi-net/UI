@@ -1,0 +1,71 @@
+/* messageBox: a small alert dialog with an icon that follows the message type. */
+
+:where(dialog[kp-message-box]) {
+  --_tone: var(--kp-color-primary);
+  --_on-tone: var(--kp-color-on-primary);
+  --_glyph: 'i';
+}
+
+:where(dialog[kp-message-box='success']) { --_tone: var(--kp-color-success); --_on-tone: var(--kp-color-on-success); --_glyph: '\2713'; }
+:where(dialog[kp-message-box='warning']) { --_tone: var(--kp-color-warning); --_on-tone: var(--kp-color-on-warning); --_glyph: '!'; }
+:where(dialog[kp-message-box='danger']) { --_tone: var(--kp-color-danger); --_on-tone: var(--kp-color-on-danger); --_glyph: '!'; }
+:where(dialog[kp-message-box='question']) { --_glyph: '?'; }
+
+:where(dialog[kp-message-box] [kp-dialog-body]) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kp-space-3);
+}
+
+:where(dialog[kp-message-box] [kp-dialog-body])::before {
+  content: var(--_glyph) / '';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--_tone);
+  color: var(--_on-tone);
+  font-weight: var(--kp-font-weight-bold);
+}
+
+:where([kp-message-box-message]) {
+  margin: 0;
+  padding-block-start: 0.25rem;
+  white-space: pre-line;
+}
+
+/* confirmPopup: a question with Yes and No in a kp-overlay panel next to its anchor (see confirm-popup.ts). */
+
+:where([kp-confirm-popup]) {
+  --_tone: var(--kp-color-primary);
+  --_glyph: '?';
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+}
+
+:where([kp-confirm-popup='danger']) { --_tone: var(--kp-color-danger); --_glyph: '!'; }
+:where([kp-confirm-popup='warning']) { --_tone: var(--kp-color-warning); --_glyph: '!'; }
+:where([kp-confirm-popup='info']) { --_glyph: 'i'; }
+:where([kp-confirm-popup='success']) { --_tone: var(--kp-color-success); --_glyph: '\2713'; }
+
+:where([kp-confirm-popup-message]) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kp-space-2);
+  margin: 0 0 var(--kp-space-3);
+  white-space: pre-line;
+}
+
+:where([kp-confirm-popup-message])::before {
+  content: var(--_glyph) / '';
+  flex: none;
+  color: var(--_tone);
+  font-weight: var(--kp-font-weight-bold);
+}
+
+:where([kp-confirm-popup-actions]) {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--kp-space-2);
+}

@@ -1,0 +1,47 @@
+{
+  "name": "@ketpsi/ui-locale-fa",
+  "version": "0.1.0",
+  "description": "Persian (Iran) locale for KetPsi.UI: Persian texts, Persian digits, right to left, and the Persian (Jalali) calendar.",
+  "license": "MIT",
+  "author": "KetPsi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/KetPsi.UI.git",
+    "directory": "packages/locale-fa"
+  },
+  "homepage": "https://github.com/ketpsi-net/KetPsi.UI/tree/dev/packages/locale-fa#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/KetPsi.UI/issues"
+  },
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "locale",
+    "persian",
+    "jalali",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "dependencies": {
+    "@ketpsi/ui-core": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

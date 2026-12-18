@@ -1,0 +1,49 @@
+{
+  "name": "@ketpsi/ui-charts",
+  "version": "0.1.0",
+  "description": "Charts for KetPsi.UI: line, area, column, bar and donut charts and sparklines as kp-* attributes on native elements, following the theme, light and dark, the reading direction and the page's digits.",
+  "license": "MIT",
+  "author": "KetPsi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/KetPsi.UI.git",
+    "directory": "packages/charts"
+  },
+  "homepage": "https://github.com/ketpsi-net/KetPsi.UI/tree/dev/packages/charts#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/KetPsi.UI/issues"
+  },
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "charts",
+    "svg",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "dependencies": {
+    "@ketpsi/ui-core": "^0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

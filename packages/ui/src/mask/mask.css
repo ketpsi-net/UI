@@ -1,0 +1,14 @@
+/*
+ * <input kp-mask>: codes and grouped digits read left to right, but the field aligns to the page's reading side, like
+ * kp-number. An input with its own `dir` (a mask of right-to-left letters) keeps it.
+ */
+
+:where(input[kp-mask]:not([dir])) {
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(input[kp-mask]:not([dir]):dir(rtl)) {
+  text-align: right;
+}

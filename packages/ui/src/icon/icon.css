@@ -1,0 +1,32 @@
+/* <span kp-icon="name">: the registered SVG as a mask, painted in the text color. */
+
+:where([kp-icon]) {
+  display: inline-block;
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background-color: currentColor;
+  mask: var(--_icon) center / contain no-repeat;
+  vertical-align: -0.25em;
+}
+
+:where([kp-icon][size='sm']) {
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.125em;
+}
+
+:where([kp-icon][size='lg']) {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  vertical-align: -0.375em;
+}
+
+/* Not registered (yet): keep the space, draw nothing. */
+:where([kp-icon][data-missing]) {
+  background-color: transparent;
+}
+
+:where([kp-icon][data-mirror]:dir(rtl)) {
+  scale: -1 1;
+}

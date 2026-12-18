@@ -1,0 +1,295 @@
+/*
+ * <input type="file" kp-file>: the native input stays the focusable control, out of sight; the box after it is what
+ * shows: a choose button, a placeholder or the chosen files as chips, and the drop target.
+ */
+
+:where(input[kp-file][data-kp-enhanced]) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  min-block-size: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where([kp-file-box]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-space-1) var(--kp-space-2);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--kp-control-height);
+  padding-block: calc(var(--kp-space-1) - var(--kp-border-width));
+  padding-inline: var(--kp-space-1) var(--kp-space-3);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  cursor: pointer;
+  transition:
+    border-color var(--kp-motion-fast),
+    background-color var(--kp-motion-fast);
+}
+
+:where([kp-file-box]:hover:not([data-disabled])) {
+  border-color: var(--kp-color-on-surface-variant);
+}
+
+:where(input[kp-file]:focus-visible + [kp-file-box], [kp-file-box]:has(:focus-visible)) {
+  border-color: var(--kp-color-primary);
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-field][data-invalid] > [kp-file-box]) {
+  border-color: var(--kp-color-danger);
+}
+
+/* Files dragged over the box: it shows it will take them. */
+:where([kp-file-box][data-dragover]) {
+  border-style: dashed;
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary-container);
+}
+
+:where([kp-file-box][data-disabled]) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* The choose "button": a small tonal button at the start of the box (the whole box opens the dialog). */
+:where([kp-file-choose]) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--kp-space-1);
+  block-size: calc(var(--kp-control-height) - 2 * var(--kp-space-1));
+  padding-inline: var(--kp-space-2);
+  border-radius: calc(var(--kp-radius-control) - var(--kp-space-1) / 2);
+  background: var(--kp-color-primary-container);
+  color: var(--kp-color-on-primary-container);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-medium);
+  white-space: nowrap;
+}
+
+:where([kp-file-choose])::before {
+  content: '';
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 10l5-5 5 5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-file-box]:hover:not([data-disabled]) [kp-file-choose]) {
+  background: color-mix(in srgb, var(--kp-color-on-primary-container) var(--kp-state-hover), var(--kp-color-primary-container));
+}
+
+:where([kp-file-placeholder]) {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([kp-file-placeholder][hidden]) {
+  display: none;
+}
+
+:where([kp-file-list]) {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--kp-space-1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([kp-file-list]:empty) {
+  display: none;
+}
+
+/* A chosen file: thumbnail (with preview), name, size and remove button, like a lookup's chip. */
+:where([kp-file-item]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  padding-block: 0.125rem;
+  padding-inline: var(--kp-space-2) var(--kp-space-1);
+  border-radius: 999px;
+  background: var(--kp-color-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.4;
+  cursor: default;
+}
+
+:where([kp-file-item]:has([kp-file-thumbnail])) {
+  padding-inline-start: 0.125rem;
+}
+
+/* A file that breaks accept or max-size: in the danger container, so the user sees which one to remove. */
+:where([kp-file-item][data-invalid]) {
+  background: var(--kp-color-danger-container);
+  color: var(--kp-color-on-danger-container);
+}
+
+:where([kp-file-thumbnail]) {
+  flex: none;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+:where([kp-file-name]) {
+  min-inline-size: 0;
+  max-inline-size: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([kp-file-size]) {
+  flex: none;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-xs);
+}
+
+:where([kp-file-item][data-invalid] [kp-file-size]) {
+  color: inherit;
+}
+
+:where([kp-file-remove]) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+:where([kp-file-remove])::before {
+  content: '';
+  display: block;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-file-remove]:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-pressed), transparent);
+}
+
+:where([kp-file-remove]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-file-remove]:disabled) {
+  display: none;
+}
+
+/* ---- upload (`upload="name"`): progress, done, failed with retry ---- */
+
+/* The polite live region that announces a finished or failed upload: invisible, still read. */
+:where([kp-file-live]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:where([kp-file-box]) {
+  position: relative;
+}
+
+:where([kp-file-progress]) {
+  flex: none;
+  inline-size: 4.5rem;
+}
+
+/* An uploaded file: a small check in front of the name. */
+:where([kp-file-item][data-status='done'])::before {
+  content: '';
+  flex: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  background: var(--kp-color-success);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-file-item][data-status='done']:has([kp-file-thumbnail]))::before {
+  display: none;
+}
+
+:where([kp-file-error]) {
+  min-inline-size: 0;
+  max-inline-size: 14rem;
+  overflow: hidden;
+  font-size: var(--kp-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([kp-file-retry]) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+:where([kp-file-retry])::before {
+  content: '';
+  display: block;
+  inline-size: 0.8125rem;
+  block-size: 0.8125rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:where([kp-file-retry]:hover) {
+  background: color-mix(in srgb, currentColor var(--kp-state-pressed), transparent);
+}
+
+:where([kp-file-retry]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-file-retry]:disabled) {
+  display: none;
+}

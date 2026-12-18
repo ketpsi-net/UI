@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+.DS_Store
+
+# Made by scripts/package-files.mjs while packing
+packages/*/README.md
+packages/*/LICENSE
+.package-files

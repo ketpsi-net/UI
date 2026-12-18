@@ -1,0 +1,14 @@
+/*
+ * <input kp-time>: a time reads left to right (۱۴:۳۰), but the field aligns to the page's reading side, like
+ * kp-number and kp-mask.
+ */
+
+:where(input[kp-time]:not([dir])) {
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(input[kp-time]:not([dir]):dir(rtl)) {
+  text-align: right;
+}

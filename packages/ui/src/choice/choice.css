@@ -1,0 +1,189 @@
+/*
+ * CSS-only components on native inputs:
+ *   <input type="checkbox" kp-checkbox>   <input type="checkbox" kp-switch>   <input type="radio" kp-radio>
+ *   <fieldset kp-radio-group> / <fieldset kp-checkbox-group>  (orientation="horizontal" for a row)
+ * Wrap each input and its text in a <label>.
+ */
+
+:where(label:has(> :is([kp-checkbox], [kp-switch], [kp-radio]))) {
+  /*
+   * Inline layout, not flex: vertical-align: middle centers the box on the middle of the text's x-height, where the
+   * letters are. Flex would center it on the line box, which most fonts (Persian ones especially) fill unevenly, so
+   * the box looked a couple of pixels off the text.
+   */
+  display: inline-block;
+  align-content: center; /* the line in the middle of the label's minimum height */
+  min-block-size: var(--kp-control-height-sm);
+  cursor: pointer;
+}
+
+:where(label:has(> :is([kp-checkbox], [kp-switch], [kp-radio]):disabled)) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where(input:is([kp-checkbox], [kp-radio], [kp-switch])) {
+  appearance: none;
+  flex: none;
+  margin: 0;
+  margin-inline-end: var(--kp-space-2);
+  vertical-align: middle;
+  /* Sizes are in em: the box follows the label's text size (inputs don't inherit it by default). */
+  font-size: inherit;
+  border: 2px solid var(--kp-color-on-surface-variant);
+  background: var(--kp-color-surface);
+  cursor: inherit;
+  transition:
+    background-color var(--kp-motion-fast),
+    border-color var(--kp-motion-fast);
+}
+
+/*
+ * Arabic-script text (Persian, Arabic, Urdu…) sits on its baseline with little above the x-height, so its letters are
+ * lower than the x-height middle that vertical-align: middle uses: move the box down to them.
+ */
+:where(:is(:lang(fa), :lang(ar), :lang(ur), :lang(ps), :lang(ckb), :lang(ku)) input:is([kp-checkbox], [kp-radio], [kp-switch])) {
+  translate: 0 0.05em;
+}
+
+:where(input:is([kp-checkbox], [kp-radio], [kp-switch]):focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: var(--kp-focus-ring-offset);
+}
+
+:where(input:is([kp-checkbox], [kp-radio], [kp-switch]):user-invalid) {
+  border-color: var(--kp-color-danger);
+}
+
+/* Checkbox */
+:where(input[kp-checkbox]) {
+  display: inline-grid;
+  place-content: center;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border-radius: calc(var(--kp-radius-control) / 2);
+}
+
+:where(input[kp-checkbox])::before {
+  content: '';
+  inline-size: 0.625em;
+  block-size: 0.625em;
+  background: var(--kp-color-on-primary);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  scale: 0;
+  transition: scale var(--kp-motion-fast);
+}
+
+:where(input[kp-checkbox]:checked, input[kp-checkbox]:indeterminate) {
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary);
+}
+
+:where(input[kp-checkbox]:checked)::before {
+  scale: 1;
+}
+
+:where(input[kp-checkbox]:indeterminate)::before {
+  clip-path: inset(40% 0);
+  scale: 1;
+}
+
+/* Radio */
+:where(input[kp-radio]) {
+  display: inline-grid;
+  place-content: center;
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  border-radius: 50%;
+}
+
+:where(input[kp-radio])::before {
+  content: '';
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: 50%;
+  background: var(--kp-color-primary);
+  scale: 0;
+  transition: scale var(--kp-motion-fast);
+}
+
+:where(input[kp-radio]:checked) {
+  border-color: var(--kp-color-primary);
+}
+
+:where(input[kp-radio]:checked)::before {
+  scale: 1;
+}
+
+/* Switch: the thumb moves toward the inline end, so it follows RTL. */
+:where(input[kp-switch]) {
+  position: relative;
+  inline-size: 2.25em;
+  block-size: 1.25em;
+  border-radius: 999px;
+  background: var(--kp-color-surface-variant);
+}
+
+:where(input[kp-switch])::before {
+  content: '';
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-start: 2px;
+  inline-size: calc(1.25em - 8px);
+  border-radius: 50%;
+  background: var(--kp-color-on-surface-variant);
+  transition:
+    inset-inline-start var(--kp-motion-fast),
+    background-color var(--kp-motion-fast);
+}
+
+:where(input[kp-switch]:checked) {
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary);
+}
+
+:where(input[kp-switch]:checked)::before {
+  inset-inline-start: calc(100% - 1.25em + 6px);
+  background: var(--kp-color-on-primary);
+}
+
+/* Groups */
+:where(fieldset:is([kp-radio-group], [kp-checkbox-group])) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kp-space-1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(fieldset:is([kp-radio-group], [kp-checkbox-group])[orientation='horizontal']) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start; /* wrapped lines don't spread out when a grid row makes the group taller */
+  column-gap: var(--kp-space-4);
+}
+
+/* In a row of fields, the options stand where the controls next to them do: on a line as tall as a control. */
+:where(fieldset:is([kp-radio-group], [kp-checkbox-group])[orientation='horizontal'] > label) {
+  min-block-size: var(--kp-control-height);
+}
+
+/* Without a legend there is no label line: sit at the bottom, level with the neighbors' controls. */
+:where(fieldset:is([kp-radio-group], [kp-checkbox-group])[orientation='horizontal']:not(:has(> legend))) {
+  align-content: flex-end;
+}
+
+:where(fieldset:is([kp-radio-group], [kp-checkbox-group]) > legend) {
+  margin-block-end: var(--kp-space-1);
+  padding: 0;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+:where(fieldset:is([kp-radio-group], [kp-checkbox-group])[orientation='horizontal'] > :is(legend, [kp-hint], [kp-error])) {
+  flex-basis: 100%;
+}

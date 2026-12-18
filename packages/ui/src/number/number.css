@@ -1,0 +1,15 @@
+/*
+ * <input kp-number>: digits and the minus sign always read left to right, but the field aligns to the page's
+ * reading side: left in an LTR page, right in an RTL page. `:dir()` follows the HTML `dir` attribute, not the CSS
+ * `direction` set here, so it still sees the page direction.
+ */
+
+:where(input[kp-number]) {
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(input[kp-number]:dir(rtl)) {
+  text-align: right;
+}

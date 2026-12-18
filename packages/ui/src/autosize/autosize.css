@@ -1,0 +1,18 @@
+/* <textarea kp-autosize>: the height follows the text; `rows` is the minimum, `max-rows` the maximum. */
+
+:where(textarea[kp-autosize]) {
+  field-sizing: content;
+  resize: none;
+  overflow-y: auto;
+}
+
+/* `max-rows` lines of text plus the padding and borders (the field gives a textarea --kp-space-2 block padding). */
+:where(textarea[kp-autosize][max-rows]) {
+  max-block-size: calc(var(--_max-rows, 1) * 1lh + 2 * var(--kp-space-2) + 2 * var(--kp-border-width));
+}
+
+/* Script fallback: the script sets block-size and overflow itself. */
+:where(textarea[kp-autosize][data-kp-autosize-script]) {
+  field-sizing: fixed;
+  overflow-y: hidden;
+}

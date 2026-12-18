@@ -1,0 +1,57 @@
+# tree.ts / tree.css
+[Source (ts)](../../src/tree/tree.ts) · [Source (css)](../../src/tree/tree.css) · Package: @ketpsi/ui
+
+## Purpose
+`<ul kp-tree>` (`KpTree`): a tree view (ARIA tree) made of nested lists, for hierarchies such as an account chart. An `li` with a nested `ul` (or `ol`) is a branch; the `li`'s first element, or its text, is the label. `tree.css` also styles [kp-list](../list/list.md).
+
+```html
+<ul kp-tree aria-label="Accounts">
+  <li data-value="1" aria-expanded="true"><span>Assets</span>
+    <ul>
+      <li data-value="11">Cash</li>
+      <li data-value="12">Banks</li>
+    </ul>
+  </li>
+  <li data-value="2">Equity</li>
+</ul>
+```
+```ts
+tree.addEventListener('kp-tree-select', event => {
+  const { items, values } = (event as CustomEvent<{ items: HTMLElement[]; values: string[] }>).detail;
+});
+const behavior = getBehavior(tree, KpTree)!;
+behavior.expandAll();
+behavior.select(['12']); // opens its parents; fires no event
+```
+
+## How it works
+`attribute = 'kp-tree'`, `hosts = ['ul', 'ol']`, `observedAttributes = ['multiple']` (sets `aria-multiselectable`). Give it an `aria-label` or `aria-labelledby`.
+
+- `connected()`: `role="tree"`. A `MutationObserver` (children and subtree, paused while it rewrites attributes) keeps every `li` in order: `role="treeitem"`, `aria-level` (from nesting), `aria-selected` (`false` unless set), and for a branch `role="group"` on its nested list, `aria-expanded` (`false` unless set) and `hidden` on the group when closed. A leaf loses `aria-expanded`. One item has `tabindex="0"`: the selected one, else the first visible.
+- Reading: `items` (every item, open or not), `visibleItems` (all ancestors open), `selectedItems`, `values`, `multiple`. A value is `data-value`, else the item's own label text (without the nested group). Items of a nested `kp-tree` belong to that tree.
+- `expand(item, expanded = true)`: opens or closes a branch, hides or shows its group and fires `kp-tree-toggle` (`detail: { item, expanded }`, bubbling). When a closed branch held the focus, the focus moves to the branch. `expandAll(expanded = true)` does it for every branch.
+- `select(values)`: selects the items with those values (only the first unless `multiple`) and opens their parents. Fires no event.
+- Keyboard (one Tab stop, on visible items): Up and Down move; **the inline-end arrow** opens a closed branch, then moves to its first child; **the inline-start arrow** closes an open branch, then moves to the parent (right is the inline-end arrow in LTR and left in RTL). Home and End go to the first and last visible item. `*` opens every sibling branch. Enter selects the item (in a `multiple` tree Space toggles it, Enter selects only it). Typed letters jump to the next visible item whose label starts with them ([typeahead](../../../core/doc/dom/typeahead.md)).
+- Mouse: a click on an item selects it and, for a branch, also toggles it (a Ctrl/Cmd click on a branch only selects). In a `multiple` tree Ctrl/Cmd+click toggles the selection. A click inside a nested group belongs to the nested item.
+- An item with `aria-disabled="true"` cannot be selected; the code does not otherwise skip it when moving.
+- `kp-tree-select` (`detail: { items, values }`, bubbling) fires when the selection changed because of the user.
+
+### CSS
+Lists lose their bullets and padding; nested groups are indented (`--kp-space-5`, inline-start). The label row is the item's first element (or the leaf itself), at least `--kp-control-height-sm` high. A branch shows a chevron (CSS borders, rotated 45 degrees, mirrored in RTL, rotating when open) and leaves are aligned with the branch labels after the chevron. Hover, selected (`--kp-color-primary-container` with its text color) and focus-visible states, a dimmed disabled item. The `kp-list` rules (bordered surface, options with a check box in `multiple` lists and a radio mark in single-choice ones) are in the same file. In Arabic-script languages (`:lang(fa)`, `ar`, `ur`, `ps`, `ckb`, `ku`) the mark is moved down `0.2em`: centered on the line it sits above the letters, which are low in it. The lookup's multi-select list does the same ([lookup](../lookup/lookup.md)).
+
+## Decisions and why
+- **Nested lists, not a data model.** The tree is plain HTML the app renders; the behavior only adds roles and keys. The class comment gives the markup; there is no data API.
+- **The arrows follow the direction of the tree.** The code reads the computed `direction`, so "open" is the arrow that points to the inline end (class comment: "follows RTL").
+- **A click on a branch label selects and toggles.** The class comment states it.
+- **The `MutationObserver` is paused while the behavior rewrites attributes.** The code disconnects and reconnects it around the update; the reason is not stated (presumably its own changes would trigger it again).
+- **Selecting by value opens the parents**, so the selected item is visible.
+- **Type-ahead is the shared one** ([typeahead](../../../core/doc/dom/typeahead.md)).
+
+## Pitfalls
+- The label of a branch is its first element (or text before the nested list); put the text in a `span` when the item has other children.
+- The value of an item without `data-value` is its label text.
+- Type-ahead does not skip disabled items.
+- `select()` and `expand` called by code fire no select event (`expand` does fire `kp-tree-toggle`).
+
+## Related
+[list](../list/list.md) · [typeahead](../../../core/doc/dom/typeahead.md) · [menu](../menu/menu.md) · [styles](../styles.md) · [index](../index.md)

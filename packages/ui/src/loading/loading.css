@@ -1,0 +1,34 @@
+/* The overlay that kp-loading puts over its element. */
+
+:where([kp-loading-overlay]) {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-space-3);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--kp-color-surface) 70%, transparent);
+  color: var(--kp-color-primary);
+  font-size: var(--kp-font-size-sm);
+  animation: kp-loading-in var(--kp-motion-medium);
+}
+
+:where(body > [kp-loading-overlay]) {
+  position: fixed;
+  z-index: 1300;
+}
+
+:where([kp-loading-text]) {
+  color: var(--kp-color-on-surface);
+}
+
+@keyframes kp-loading-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-loading-overlay]) { animation: none; }
+}

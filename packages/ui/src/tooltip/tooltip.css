@@ -1,0 +1,125 @@
+/*
+ * The popup of kp-tooltip, placed by the behavior next to its element. The behavior copies the element's
+ * tooltip-color, tooltip-size and tooltip-arrow onto it as color, size and arrow, and sets --_tooltip-arrow to where
+ * the arrow points along the side facing the element.
+ */
+
+:where([kp-tooltip-popup]) {
+  --_tooltip-bg: var(--kp-color-on-surface);
+  --_tooltip-fg: var(--kp-color-surface);
+  position: fixed;
+  inset: auto;
+  z-index: 1200; /* only used when the Popover API (top layer) is missing */
+  box-sizing: border-box;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  margin: 0;
+  padding: var(--kp-space-1) var(--kp-space-2);
+  overflow: visible;
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: var(--_tooltip-bg);
+  color: var(--_tooltip-fg);
+  font-size: var(--kp-font-size-xs);
+  line-height: 1.4;
+  animation: kp-tooltip-in var(--kp-motion-fast);
+}
+
+:where([kp-tooltip-popup][hidden]) {
+  display: none;
+}
+
+/* Colors */
+:where([kp-tooltip-popup][color='light']) {
+  --_tooltip-bg: var(--kp-color-surface);
+  --_tooltip-fg: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where([kp-tooltip-popup][color='primary']) {
+  --_tooltip-bg: var(--kp-color-primary);
+  --_tooltip-fg: var(--kp-color-on-primary);
+}
+
+:where([kp-tooltip-popup][color='success']) {
+  --_tooltip-bg: var(--kp-color-success);
+  --_tooltip-fg: var(--kp-color-on-success);
+}
+
+:where([kp-tooltip-popup][color='warning']) {
+  --_tooltip-bg: var(--kp-color-warning);
+  --_tooltip-fg: var(--kp-color-on-warning);
+}
+
+:where([kp-tooltip-popup][color='danger']) {
+  --_tooltip-bg: var(--kp-color-danger);
+  --_tooltip-fg: var(--kp-color-on-danger);
+}
+
+/* Sizes */
+:where([kp-tooltip-popup][size='sm']) {
+  max-inline-size: min(14rem, calc(100vw - 1rem));
+  padding: 0.125rem var(--kp-space-1);
+}
+
+:where([kp-tooltip-popup][size='lg']) {
+  max-inline-size: min(28rem, calc(100vw - 1rem));
+  padding: var(--kp-space-2) var(--kp-space-3);
+  font-size: var(--kp-font-size-sm);
+  line-height: 1.5;
+}
+
+/* Rich content: keep its blocks tight. */
+:where([kp-tooltip-popup][data-rich] :is(p, ul, ol)) {
+  margin: 0;
+}
+
+:where([kp-tooltip-popup][data-rich] :is(ul, ol)) {
+  padding-inline-start: 1.25em;
+}
+
+:where([kp-tooltip-popup][data-rich] > * + *) {
+  margin-block-start: var(--kp-space-1);
+}
+
+/* The arrow: a turned square half under the popup, on the side facing the element. */
+:where([kp-tooltip-popup]:not([arrow='none'])[data-placement])::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inline-size: 8px;
+  block-size: 8px;
+  background: inherit;
+  rotate: 45deg;
+}
+
+:where([kp-tooltip-popup]:not([arrow='none'])[data-placement='top'])::before {
+  top: 100%;
+  left: var(--_tooltip-arrow, 50%);
+  translate: -50% -50%;
+}
+
+:where([kp-tooltip-popup]:not([arrow='none'])[data-placement='bottom'])::before {
+  bottom: 100%;
+  left: var(--_tooltip-arrow, 50%);
+  translate: -50% 50%;
+}
+
+:where([kp-tooltip-popup]:not([arrow='none'])[data-placement='left'])::before {
+  left: 100%;
+  top: var(--_tooltip-arrow, 50%);
+  translate: -50% -50%;
+}
+
+:where([kp-tooltip-popup]:not([arrow='none'])[data-placement='right'])::before {
+  right: 100%;
+  top: var(--_tooltip-arrow, 50%);
+  translate: 50% -50%;
+}
+
+@keyframes kp-tooltip-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-tooltip-popup]) { animation: none; }
+}

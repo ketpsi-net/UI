@@ -1,0 +1,51 @@
+/*
+ * <span kp-badge>: a small count or status label. CSS only.
+ * color: primary (default), neutral, success, warning, danger. variant="soft": the color's container with its text
+ * color, for a status label that shouldn't shout. `dot`: a small dot with no text (give it an aria-label or put the
+ * meaning in nearby text).
+ */
+
+:where([kp-badge]) {
+  --_bg: var(--kp-color-primary);
+  --_fg: var(--kp-color-on-primary);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  padding-inline: var(--kp-space-1);
+  border-radius: 999px;
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--kp-font-size-xs);
+  font-weight: var(--kp-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+:where([kp-badge][color='neutral']) { --_bg: var(--kp-color-neutral); --_fg: var(--kp-color-on-neutral); }
+:where([kp-badge][color='success']) { --_bg: var(--kp-color-success); --_fg: var(--kp-color-on-success); }
+:where([kp-badge][color='warning']) { --_bg: var(--kp-color-warning); --_fg: var(--kp-color-on-warning); }
+:where([kp-badge][color='danger']) { --_bg: var(--kp-color-danger); --_fg: var(--kp-color-on-danger); }
+
+:where([kp-badge][variant='soft']) { --_bg: var(--kp-color-primary-container); --_fg: var(--kp-color-on-primary-container); }
+:where([kp-badge][variant='soft'][color='neutral']) { --_bg: var(--kp-color-neutral-container); --_fg: var(--kp-color-on-neutral-container); }
+:where([kp-badge][variant='soft'][color='success']) { --_bg: var(--kp-color-success-container); --_fg: var(--kp-color-on-success-container); }
+:where([kp-badge][variant='soft'][color='warning']) { --_bg: var(--kp-color-warning-container); --_fg: var(--kp-color-on-warning-container); }
+:where([kp-badge][variant='soft'][color='danger']) { --_bg: var(--kp-color-danger-container); --_fg: var(--kp-color-on-danger-container); }
+
+:where([kp-badge][dot]) {
+  min-inline-size: 0;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  padding: 0;
+}
+
+/* The `display` above would otherwise beat the browser's [hidden] rule. */
+:where([kp-badge][hidden]) {
+  display: none;
+}

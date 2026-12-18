@@ -1,0 +1,43 @@
+{
+  "name": "@ketpsi/ui-core",
+  "version": "0.1.0",
+  "description": "Core of KetPsi.UI: attribute behavior registry, plugin API, locale and text helpers. No framework dependency.",
+  "license": "MIT",
+  "author": "KetPsi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/KetPsi.UI.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/ketpsi-net/KetPsi.UI/tree/dev/packages/core#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/KetPsi.UI/issues"
+  },
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "components",
+    "rtl",
+    "persian"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

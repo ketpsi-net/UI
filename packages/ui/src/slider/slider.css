@@ -1,0 +1,153 @@
+/*
+ * <input type="range" kp-slider>: the behavior sets --_slider-fill (how far the value is, as a percentage) and
+ * --_slider-ticks (the number of steps, with [data-ticks]). Themes may change --_slider-thumb and --_slider-track.
+ */
+
+:where(input[type='range'][kp-slider]) {
+  --_slider-thumb: 1.125rem;
+  --_slider-track: 0.25rem;
+  --_slider-color: var(--kp-color-primary);
+  --_slider-rest: var(--kp-color-surface-variant);
+  --_slider-direction: to right;
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 6rem;
+  block-size: calc(var(--_slider-thumb) + 0.75rem);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+:where(input[type='range'][kp-slider]:dir(rtl)) {
+  --_slider-direction: to left;
+}
+
+:where(input[type='range'][kp-slider]:disabled) {
+  --_slider-color: var(--kp-color-neutral);
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Track: the filled part up to the value, then the rest. */
+:where(input[type='range'][kp-slider])::-webkit-slider-runnable-track {
+  block-size: var(--_slider-track);
+  border-radius: 999px;
+  background: linear-gradient(var(--_slider-direction), var(--_slider-color) var(--_slider-fill, 0%), var(--_slider-rest) 0);
+}
+
+:where(input[type='range'][kp-slider])::-moz-range-track {
+  block-size: var(--_slider-track);
+  border-radius: 999px;
+  background: var(--_slider-rest);
+}
+
+:where(input[type='range'][kp-slider])::-moz-range-progress {
+  block-size: var(--_slider-track);
+  border-radius: 999px;
+  background: var(--_slider-color);
+}
+
+/* Thumb */
+:where(input[type='range'][kp-slider])::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--_slider-thumb);
+  block-size: var(--_slider-thumb);
+  margin-block-start: calc((var(--_slider-track) - var(--_slider-thumb)) / 2);
+  border: 2px solid var(--kp-color-surface);
+  border-radius: 50%;
+  background: var(--_slider-color);
+  box-shadow: var(--kp-shadow-1);
+  transition: box-shadow var(--kp-motion-fast);
+}
+
+:where(input[type='range'][kp-slider])::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--_slider-thumb);
+  block-size: var(--_slider-thumb);
+  border: 2px solid var(--kp-color-surface);
+  border-radius: 50%;
+  background: var(--_slider-color);
+  box-shadow: var(--kp-shadow-1);
+  transition: box-shadow var(--kp-motion-fast);
+}
+
+:where(input[type='range'][kp-slider]:hover:not(:disabled))::-webkit-slider-thumb {
+  box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--_slider-color) var(--kp-state-hover), transparent);
+}
+
+:where(input[type='range'][kp-slider]:hover:not(:disabled))::-moz-range-thumb {
+  box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--_slider-color) var(--kp-state-hover), transparent);
+}
+
+:where(input[type='range'][kp-slider]:active:not(:disabled))::-webkit-slider-thumb {
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--_slider-color) var(--kp-state-pressed), transparent);
+}
+
+:where(input[type='range'][kp-slider]:active:not(:disabled))::-moz-range-thumb {
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--_slider-color) var(--kp-state-pressed), transparent);
+}
+
+:where(input[type='range'][kp-slider]:focus-visible) {
+  outline: none;
+}
+
+:where(input[type='range'][kp-slider]:focus-visible)::-webkit-slider-thumb {
+  box-shadow: 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+:where(input[type='range'][kp-slider]:focus-visible)::-moz-range-thumb {
+  box-shadow: 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+/* Ticks: a mark at every step, under the track, from the thumb's first to its last position. */
+:where(input[type='range'][kp-slider][data-ticks]) {
+  block-size: calc(var(--_slider-thumb) + 1.25rem);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--kp-color-outline) 0 1px,
+    transparent 1px calc((100% - 1px) / var(--_slider-ticks))
+  );
+  background-position: calc(var(--_slider-thumb) / 2) 100%;
+  background-size: calc(100% - var(--_slider-thumb) + 1px) 0.375rem;
+  background-repeat: no-repeat;
+}
+
+/* The value bubble of show-value, placed over the thumb by the behavior. */
+:where([kp-slider-value]) {
+  position: absolute;
+  z-index: 3;
+  min-inline-size: 1.75rem;
+  box-sizing: border-box;
+  padding: 0.125rem var(--kp-space-2);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-on-surface);
+  color: var(--kp-color-surface);
+  font-size: var(--kp-font-size-xs);
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  translate: -50% calc(-100% - 0.125rem);
+  opacity: 0;
+  scale: 0.8;
+  transform-origin: 50% 100%;
+  transition:
+    opacity var(--kp-motion-fast),
+    scale var(--kp-motion-fast);
+}
+
+:where(input[kp-slider]:is(:hover, :active, :focus-visible):not(:disabled) + [kp-slider-value]) {
+  opacity: 1;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-slider-value]) {
+    transition: none;
+  }
+}

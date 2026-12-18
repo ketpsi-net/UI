@@ -1,0 +1,271 @@
+/* <input kp-date>, the calendar button after it, and the calendar popup. */
+
+:where(input[kp-date]) {
+  direction: ltr;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(input[kp-date]:dir(rtl)) {
+  text-align: right;
+}
+
+/*
+ * Room for the button, which sits at the end of the page's direction. The input is always left-to-right, so its own
+ * inline end is the right: use physical sides, or in a right-to-left page the room lands next to the value.
+ */
+:where(input[kp-date]:has(+ [kp-date-trigger])) {
+  padding-right: calc(var(--kp-control-height) - var(--kp-space-1));
+}
+
+:where(input[kp-date]:dir(rtl):has(+ [kp-date-trigger])) {
+  padding-right: var(--kp-space-3);
+  padding-left: calc(var(--kp-control-height) - var(--kp-space-1));
+}
+
+:where([kp-date-trigger]) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--kp-control-height) - var(--kp-space-2));
+  block-size: calc(var(--kp-control-height) - var(--kp-space-2));
+  margin-inline-start: calc(-1 * var(--kp-control-height) + var(--kp-space-1));
+  padding: 0;
+  border: none;
+  font-size: inherit; /* sizes from em-based tokens must match the input's */
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  color: var(--kp-color-on-surface-variant);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+/* In a kp-field the input fills the row, so the button is pulled up onto it. */
+:where([kp-field] > [kp-date-trigger]) {
+  align-self: flex-end;
+  margin-block-start: calc(-1 * (var(--kp-control-height) - var(--kp-space-2)) - var(--kp-space-1) - var(--kp-space-1));
+  margin-block-end: var(--kp-space-1);
+  margin-inline: 0 var(--kp-space-1);
+}
+
+/* A small calendar drawn with borders. */
+:where([kp-date-trigger])::before {
+  content: '';
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 0.95rem;
+  border: 2px solid currentColor;
+  border-block-start-width: 4px;
+  border-radius: 3px;
+}
+
+:where([kp-date-trigger]:hover:not(:disabled)) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-date-trigger]:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-date-trigger]:disabled) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-date-popup]) {
+  position: fixed;
+  inset: auto;
+  z-index: 1000; /* only used when the Popover API (top layer) is missing */
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--kp-space-3);
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-surface);
+  background: var(--kp-color-surface);
+  color: var(--kp-color-on-surface);
+  box-shadow: var(--kp-shadow-2);
+}
+
+:where([kp-date-popup][hidden]) {
+  display: none;
+}
+
+:where([kp-date-header]) {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-space-1);
+  margin-block-end: var(--kp-space-2);
+}
+
+:where([kp-date-title]) {
+  flex: 1;
+  font-weight: var(--kp-font-weight-bold);
+  text-align: center;
+}
+
+:where([kp-date-nav], [kp-date-grid] button) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--kp-radius-control);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* Arrows point the way time goes: in RTL "previous" points right. */
+:where([kp-date-nav])::before {
+  content: '';
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:where([kp-date-nav='1'])::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E"); }
+:where([kp-date-nav='-12'])::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 6l-6 6 6 6M18 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+:where([kp-date-nav='12'])::before { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+:where([kp-date-popup]:dir(rtl) [kp-date-nav]) { scale: -1 1; }
+
+
+:where([kp-date-nav]:hover, [kp-date-grid] button:hover:not([aria-disabled='true'])) {
+  background: color-mix(in srgb, currentColor var(--kp-state-hover), transparent);
+}
+
+:where([kp-date-nav]:focus-visible, [kp-date-grid] button:focus-visible) {
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-date-grid]) {
+  border-collapse: collapse;
+}
+
+:where([kp-date-grid] th) {
+  block-size: 2rem;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-xs);
+  font-weight: var(--kp-font-weight-medium);
+}
+
+:where([kp-date-grid] td) {
+  padding: 1px;
+  text-align: center;
+}
+
+:where([kp-date-grid] button[aria-current='date']) {
+  box-shadow: inset 0 0 0 1px var(--kp-color-primary);
+  color: var(--kp-color-primary);
+}
+
+:where([kp-date-grid] [aria-selected='true'] button) {
+  background: var(--kp-color-primary);
+  color: var(--kp-color-on-primary);
+}
+
+/* kp-date-range: the days between the two dates as a band, its two ends filled like the selected day. */
+:where([kp-date-grid] td[data-range]) {
+  background: color-mix(in srgb, var(--kp-color-primary) 14%, transparent);
+}
+
+:where([kp-date-grid] td[data-range='start'], [kp-date-grid] td[data-range='single']) {
+  border-start-start-radius: var(--kp-radius-control);
+  border-end-start-radius: var(--kp-radius-control);
+}
+
+:where([kp-date-grid] td[data-range='end'], [kp-date-grid] td[data-range='single']) {
+  border-start-end-radius: var(--kp-radius-control);
+  border-end-end-radius: var(--kp-radius-control);
+}
+
+:where([kp-date-grid] td:is([data-range='start'], [data-range='end'], [data-range='single']) button) {
+  background: var(--kp-color-primary);
+  color: var(--kp-color-on-primary);
+}
+
+/* kp-date-range's quick picks: a row after the inputs, across the whole width of a grid host. */
+:where([kp-date-range-presets]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kp-space-2);
+  grid-column: 1 / -1;
+}
+
+:where([kp-date-range-presets] button[aria-pressed='true']) {
+  border-color: var(--kp-color-primary);
+  background: color-mix(in srgb, var(--kp-color-primary) 14%, transparent);
+  color: var(--kp-color-primary);
+}
+
+:where([kp-date-grid] button[aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+  cursor: not-allowed;
+}
+
+:where([kp-date-footer]) {
+  display: flex;
+  justify-content: center;
+  margin-block-start: var(--kp-space-2);
+}
+
+/* With `time`: the time row under the grid, hour and minute (and second) fields, always written left to right. */
+:where([kp-date-time]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kp-space-2);
+  margin-block-start: var(--kp-space-2);
+  padding-block-start: var(--kp-space-2);
+  border-block-start: var(--kp-border-width) solid var(--kp-color-outline);
+}
+
+:where([kp-date-time][hidden], [kp-date-time-fields] [hidden], [kp-date-done][hidden]) {
+  display: none;
+}
+
+:where([kp-date-time-label]) {
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-sm);
+}
+
+:where([kp-date-time-fields]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+:where([kp-date-time-part]) {
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: var(--kp-border-width) solid var(--kp-color-outline);
+  border-radius: var(--kp-radius-control);
+  background: var(--kp-color-surface);
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+:where([kp-date-time-part]:hover) {
+  border-color: var(--kp-color-on-surface-variant);
+}
+
+:where([kp-date-time-part]:focus-visible) {
+  border-color: var(--kp-color-primary);
+  outline: var(--kp-focus-ring-width) solid var(--kp-color-focus-ring);
+  outline-offset: 0;
+}
+
+:where([kp-date-footer]:has([kp-date-done]:not([hidden]))) {
+  justify-content: space-between;
+}

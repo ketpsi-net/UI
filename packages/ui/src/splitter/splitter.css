@@ -1,0 +1,100 @@
+/*
+ * <div kp-splitter>: a grid whose tracks are the panes (in fr, set by the behavior as --_splitter-template) and the
+ * handles (auto). Themes may change --_splitter-handle (the handle's thickness).
+ */
+
+:where([kp-splitter]) {
+  --_splitter-handle: 0.5rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: var(--_splitter-template, none);
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+:where([kp-splitter][orientation='vertical']) {
+  grid-auto-flow: row;
+  grid-template-columns: none;
+  grid-template-rows: var(--_splitter-template, none);
+}
+
+/* A pane scrolls its own overflow. */
+:where([kp-splitter] > [data-kp-splitter-pane]) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+:where([kp-splitter] > [data-kp-splitter-pane][data-collapsed]) {
+  padding: 0;
+  border: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+:where([kp-splitter][data-dragging]) {
+  cursor: col-resize;
+  user-select: none;
+}
+
+:where([kp-splitter][orientation='vertical'][data-dragging]) {
+  cursor: row-resize;
+}
+
+:where([kp-splitter] > [kp-splitter-handle]) {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--_splitter-handle);
+  block-size: auto;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+:where([kp-splitter][orientation='vertical'] > [kp-splitter-handle]) {
+  inline-size: auto;
+  block-size: var(--_splitter-handle);
+  cursor: row-resize;
+}
+
+/* The visible line, centered in the handle. */
+:where([kp-splitter] > [kp-splitter-handle])::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(50% - 1px);
+  inline-size: 2px;
+  background: var(--kp-color-outline);
+  transition: background var(--kp-motion-fast);
+}
+
+:where([kp-splitter][orientation='vertical'] > [kp-splitter-handle])::before {
+  inset-block: calc(50% - 1px) auto;
+  inset-inline: 0;
+  inline-size: auto;
+  block-size: 2px;
+}
+
+:where([kp-splitter] > [kp-splitter-handle]:hover)::before,
+:where([kp-splitter][data-dragging] > [kp-splitter-handle]:focus)::before {
+  background: var(--kp-color-primary);
+}
+
+:where([kp-splitter] > [kp-splitter-handle]:focus-visible) {
+  box-shadow: 0 0 0 var(--kp-focus-ring-width) var(--kp-color-focus-ring);
+}
+
+:where([kp-splitter] > [kp-splitter-handle]:focus-visible)::before {
+  background: var(--kp-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([kp-splitter] > [kp-splitter-handle])::before {
+    transition: none;
+  }
+}
