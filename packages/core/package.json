@@ -38,6 +38,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

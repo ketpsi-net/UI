@@ -46,6 +46,7 @@
     "@ketpsi-net/ui": "^0.1.0"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

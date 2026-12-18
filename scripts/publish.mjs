@@ -6,6 +6,8 @@
 //
 // A package whose version is already on the registry is skipped, so a release that stopped halfway can be run again.
 // Needs `npm login` (or a token in .npmrc) with publish rights on the @ketpsi-net scope.
+// Every package's publishConfig.registry is the public npm registry, so a machine whose npm points at a mirror still
+// publishes there; sign in with `npm login --registry=https://registry.npmjs.org/`.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -26,7 +28,7 @@ const run = (command, cwd = root) => execSync(command, { cwd, stdio: 'inherit' }
 const versionOf = dir => JSON.parse(readFileSync(join(root, dir, 'package.json'), 'utf8')).version;
 const isPublished = (name, version) => {
   try {
-    const found = execSync(`npm view ${name}@${version} version`, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const found = execSync(`npm view ${name}@${version} version --registry=https://registry.npmjs.org/`, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
     return found.trim() === version;
   } catch {
     return false; // not on the registry (npm view fails for an unknown package)
