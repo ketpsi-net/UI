@@ -1,4 +1,4 @@
-import { defineBehavior, flushBehaviors } from '@ketpsi/ui-core';
+import { defineBehavior, flushBehaviors } from '@ketpsi-net/ui-core';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { KpOverlay } from '../overlay/overlay';
 import { confirmPopup } from './confirm-popup';

@@ -1,5 +1,5 @@
-import { getBehavior, KpBehavior, setCustomError } from '@ketpsi/ui-core';
-import { KpField, KpForm, markBusy, toast } from '@ketpsi/ui';
+import { getBehavior, KpBehavior, setCustomError } from '@ketpsi-net/ui-core';
+import { KpField, KpForm, markBusy, toast } from '@ketpsi-net/ui';
 import { compileAssignments, compileExpression, fillTemplate, type KpExpression } from './expression';
 import { getFormModule, onFormModuleRegistered, type KpFormAction, type KpFormContext, type KpFormModule } from './form-module';
 import { formRequest, KpRequestError, type KpFormRequest } from './request';

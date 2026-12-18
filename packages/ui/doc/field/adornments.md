@@ -1,5 +1,5 @@
 # adornments.ts (and the adornment part of field.css)
-[Source (ts)](../../src/field/adornments.ts) · [Source (css)](../../src/field/field.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/field/adornments.ts) · [Source (css)](../../src/field/field.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 Text or buttons shown inside a `kp-field`'s box, before or after the value: a currency unit after an amount, a "#" before a number, a "..." button that opens a picker. `FieldAdornments` is created by [field](field.md) for each field that is not a `<fieldset>`; it is not exported.

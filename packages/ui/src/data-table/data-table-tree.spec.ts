@@ -1,4 +1,4 @@
-import { defineBehavior, defineTable, en, flushBehaviors, getBehavior, registerTable, setLocale } from '@ketpsi/ui-core';
+import { defineBehavior, defineTable, en, flushBehaviors, getBehavior, registerTable, setLocale } from '@ketpsi-net/ui-core';
 import { KpDataTable } from './data-table';
 
 interface Account {

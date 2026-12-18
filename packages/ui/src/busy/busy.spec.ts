@@ -1,4 +1,4 @@
-import { defineBehavior, flushBehaviors } from '@ketpsi/ui-core';
+import { defineBehavior, flushBehaviors } from '@ketpsi-net/ui-core';
 import { KpBusy, markBusy, withBusy } from './busy';
 
 beforeAll(() => defineBehavior(KpBusy));

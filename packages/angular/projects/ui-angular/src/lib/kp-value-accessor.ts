@@ -1,7 +1,7 @@
 import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpDate, KpLookup, KpMask, KpNumber, KpTime } from '@ketpsi/ui';
-import { getBehavior, upgrade } from '@ketpsi/ui-core';
+import { KpDate, KpLookup, KpMask, KpNumber, KpTime } from '@ketpsi-net/ui';
+import { getBehavior, upgrade } from '@ketpsi-net/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to `kp-*` controls with typed values:

@@ -1,4 +1,4 @@
-import { formatText, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, setCustomError } from '@ketpsi/ui-core';
+import { formatText, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, setCustomError } from '@ketpsi-net/ui-core';
 
 let counter = 0;
 

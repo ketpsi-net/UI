@@ -1,8 +1,8 @@
 # styles.css
-[Source](../src/styles.css) · Package: @ketpsi/ui
+[Source](../src/styles.css) · Package: @ketpsi-net/ui
 
 ## Purpose
-The single stylesheet of the package (`@ketpsi/ui/styles.css`). It declares the cascade layer order, imports the default tokens ([tokens](tokens.md)) and each component's CSS into `kp.components`. Apps import it once; with no theme the components use the default tokens, and a theme ([theme](../../core/doc/themes/theme.md), or a theme's `theme.css`) overrides them.
+The single stylesheet of the package (`@ketpsi-net/ui/styles.css`). It declares the cascade layer order, imports the default tokens ([tokens](tokens.md)) and each component's CSS into `kp.components`. Apps import it once; with no theme the components use the default tokens, and a theme ([theme](../../core/doc/themes/theme.md), or a theme's `theme.css`) overrides them.
 
 ## How it works
 1. `@layer kp.tokens, kp.components, kp.theme;` fixes the order: default tokens first, then component structure, then the theme (so the theme wins).
@@ -10,9 +10,9 @@ The single stylesheet of the package (`@ketpsi/ui/styles.css`). It declares the 
 3. `@import url('./button/button.css') layer(kp.components);` and the same for `field/field.css`, `number/number.css`, `choice/choice.css` and `lookup/lookup.css`, then `dialog/dialog.css`, `message-box/message-box.css`, `toast/toast.css`, `tooltip/tooltip.css`, `spinner/spinner.css`, `progress/progress.css`, `alert/alert.css`, `badge/badge.css` and `loading/loading.css`, then (phase 4) `date/date.css`, `tabs/tabs.css`, `toolbar/toolbar.css`, `menu/menu.css`, `layout/layout.css` and `navigation/navigation.css` (in this order), then (phase 5) `data-table/data-table.css` and `tree/tree.css`. Phase 8 adds `icon/icon.css` (first, before `button`) and `autocomplete/autocomplete.css` (right after `lookup`). Phase 9 adds `busy/busy.css`, `grid/grid.css` and `slider/slider.css`, in that order, right after `icon` and before `button`. `file/file.css` comes right after `date/date.css`. `kp-form` has no CSS.
 
 ```css
-@import '@ketpsi/ui/styles.css';
+@import '@ketpsi-net/ui/styles.css';
 /* optional: a theme as a plain stylesheet; or KetPsiUI.theme = materialTheme in code */
-@import '@ketpsi/ui-theme-material/theme.css';
+@import '@ketpsi-net/ui-theme-material/theme.css';
 ```
 
 ## Decisions and why

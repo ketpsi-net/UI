@@ -1,12 +1,12 @@
 # theme.ts
-[Source](../../src/themes/theme.ts) · Package: @ketpsi/ui-core
+[Source](../../src/themes/theme.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
-Themes as plugins. `defineTheme` wraps a theme's CSS (and an optional script) in a `KpTheme`; `setTheme` makes one active at run time, so an app can switch looks without swapping `<link>` tags. Theme packages (`@ketpsi/ui-theme-material` and the others) export one each; an app can define its own.
+Themes as plugins. `defineTheme` wraps a theme's CSS (and an optional script) in a `KpTheme`; `setTheme` makes one active at run time, so an app can switch looks without swapping `<link>` tags. Theme packages (`@ketpsi-net/ui-theme-material` and the others) export one each; an app can define its own.
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { materialTheme } from '@ketpsi/ui-theme-material';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { materialTheme } from '@ketpsi-net/ui-theme-material';
 
 KetPsiUI.use(materialTheme); // registered, for pickers
 KetPsiUI.theme = materialTheme; // active; a string id or null also works

@@ -1,4 +1,4 @@
-import type { KpIconSet } from '@ketpsi/ui-core';
+import type { KpIconSet } from '@ketpsi-net/ui-core';
 
 /** Line icons on a 24×24 grid, 2px strokes with round ends. */
 const line = (shapes: string) =>

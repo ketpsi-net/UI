@@ -1,5 +1,5 @@
-import { defineBehavior, en, flushBehaviors, getBehavior, type KpLocale, setLocale, setPropertySilently } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { defineBehavior, en, flushBehaviors, getBehavior, type KpLocale, setLocale, setPropertySilently } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { KpField } from '../field/field';
 import { KpNumber } from './number';
 

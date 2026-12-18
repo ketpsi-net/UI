@@ -1,5 +1,5 @@
 # tree.ts
-[Source](../../src/authoring/tree.ts) · Package: @ketpsi/ui-forms
+[Source](../../src/authoring/tree.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 A form's markup as a plain tree a designer can edit: elements with their attributes in source order, text and comments, each with where it came from. It needs no DOM, so it works on a server too; [dom](dom.md) turns it into DOM for a canvas.

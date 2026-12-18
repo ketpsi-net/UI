@@ -1,5 +1,5 @@
-import { defineBehavior, en, flushBehaviors, getBehavior, getFormValue, setLocale, setPropertySilently } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { defineBehavior, en, flushBehaviors, getBehavior, getFormValue, setLocale, setPropertySilently } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { KpTime } from './time';
 
 beforeAll(() => defineBehavior(KpTime));

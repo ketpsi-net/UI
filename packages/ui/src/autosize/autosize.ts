@@ -1,4 +1,4 @@
-import { KpBehavior, observeProperty, onFormReset } from '@ketpsi/ui-core';
+import { KpBehavior, observeProperty, onFormReset } from '@ketpsi-net/ui-core';
 
 /**
  * `<textarea kp-autosize>`: the textarea's height follows its text.

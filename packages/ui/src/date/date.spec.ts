@@ -1,5 +1,5 @@
-import { dayFromIso, defineBehavior, en, flushBehaviors, getBehavior, type KpLocale, setLocale, setPropertySilently } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { dayFromIso, defineBehavior, en, flushBehaviors, getBehavior, type KpLocale, setLocale, setPropertySilently } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { KpDate } from './date';
 
 beforeAll(() => defineBehavior(KpDate));

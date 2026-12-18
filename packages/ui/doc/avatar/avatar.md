@@ -1,5 +1,5 @@
 # avatar.ts / avatar.css
-[Source](../../src/avatar/avatar.ts) · [Styles](../../src/avatar/avatar.css) · Package: @ketpsi/ui
+[Source](../../src/avatar/avatar.ts) · [Styles](../../src/avatar/avatar.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-avatar`: a person's or a company's picture in a circle, with initials when there is no picture (PrimeNG's `p-avatar`). Use it for user pictures, company logos and document thumbnails in table cells and detail pages.

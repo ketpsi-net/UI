@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { en, flushBehaviors, setLocale } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { en, flushBehaviors, setLocale } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { KpForms } from './kp-forms';
 import { provideKetPsiUi } from './provide-ketpsi-ui';
 

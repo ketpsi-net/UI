@@ -1,4 +1,4 @@
-import { createTypeahead, KpBehavior } from '@ketpsi/ui-core';
+import { createTypeahead, KpBehavior } from '@ketpsi-net/ui-core';
 
 /**
  * `<ul kp-tree>`: a tree view (ARIA tree) made of nested lists. An `li` with a nested `ul` is a branch; the `li`'s

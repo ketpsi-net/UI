@@ -1,4 +1,4 @@
-import { formatText, getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
+import { formatText, getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
 
 /** `detail` of `kp-splitter-resize`: the size of every pane in percent (they add up to 100) and which panes are collapsed. */
 export interface KpSplitterResizeDetail {

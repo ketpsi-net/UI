@@ -1,5 +1,5 @@
 # display.ts
-[Source](../../src/dates/display.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dates/display.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 Turns a date value from an API or a record into text for people: `formatDate` writes it in the locale's calendar and digits, `formatRelativeTime` says how long ago (or until) it is. It is what the Angular pipes `kpDate` and `kpRelativeTime` call ([kp-date-pipes](../../../angular/projects/ui-angular/doc/lib/kp-date-pipes.md)), and it can be used directly in any framework. `formatDay` and the other functions of [format](format.md) work on day numbers and write *input* text; this file starts from the values apps really hold (`Date`, epoch milliseconds, ISO text).

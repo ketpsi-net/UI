@@ -1,7 +1,7 @@
 import { Directive, ElementRef, forwardRef, inject, type OnDestroy } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpSegmented, type KpSegmentedValue } from '@ketpsi/ui';
-import { getBehavior, upgrade } from '@ketpsi/ui-core';
+import { KpSegmented, type KpSegmentedValue } from '@ketpsi-net/ui';
+import { getBehavior, upgrade } from '@ketpsi-net/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to a whole `kp-segmented` group, like PrimeNG's

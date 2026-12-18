@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { flushBehaviors } from '@ketpsi/ui-core';
+import { flushBehaviors } from '@ketpsi-net/ui-core';
 import { KpListValueAccessor } from './kp-list-value-accessor';
 import { provideKetPsiUi } from './provide-ketpsi-ui';
 

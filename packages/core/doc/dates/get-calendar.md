@@ -1,11 +1,11 @@
 # get-calendar.ts
-[Source](../../src/dates/get-calendar.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dates/get-calendar.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 The calendar registry: `registerCalendar(calendar)`, `getCalendar(id)`, `isCalendarId(value)` and `getCalendars()`. Core registers only `gregorian`; locale packages and apps add the others. All four are exported from the package index.
 
 ```ts
-import { getCalendar, isCalendarId } from '@ketpsi/ui-core';
+import { getCalendar, isCalendarId } from '@ketpsi-net/ui-core';
 
 const id = input.getAttribute('calendar');
 const calendar = getCalendar(isCalendarId(id) ? id : 'gregory');
@@ -20,12 +20,12 @@ const calendar = getCalendar(isCalendarId(id) ? id : 'gregory');
 - `kp-date` uses `isCalendarId` to read its `calendar` attribute ([date](../../../ui/doc/date/date.md)).
 
 ## Decisions and why
-- **A registry, not a fixed table.** Core is language-neutral: Persian and Hijri moved to [@ketpsi/ui-locale-fa](../../../locale-fa/doc/persian-calendar.md) and [@ketpsi/ui-locale-ar](../../../locale-ar/doc/hijri-calendar.md), and an app can add its own calendar. `KpCalendarId` is therefore a plain `string`.
+- **A registry, not a fixed table.** Core is language-neutral: Persian and Hijri moved to [@ketpsi-net/ui-locale-fa](../../../locale-fa/doc/persian-calendar.md) and [@ketpsi-net/ui-locale-ar](../../../locale-ar/doc/hijri-calendar.md), and an app can add its own calendar. `KpCalendarId` is therefore a plain `string`.
 - **A file of its own.** The registry needs `calendar.ts`, and calendar files import from `calendar.ts`; keeping `getCalendar` in `calendar.ts` would make them import each other.
 - **Unknown ids fall back to Gregorian,** so untyped JavaScript or a wrong locale value still gets a working calendar. Code that must tell a bad id apart checks it with `isCalendarId` first, as `kp-date` does for its attribute.
 
 ## Pitfalls
-- A calendar that nobody registered is unknown: `calendar="persian"` gives Gregorian dates until `@ketpsi/ui-locale-fa` is used (`KetPsiUI.use(fa)`, or `KetPsiUI.calendar(persian)`).
+- A calendar that nobody registered is unknown: `calendar="persian"` gives Gregorian dates until `@ketpsi-net/ui-locale-fa` is used (`KetPsiUI.use(fa)`, or `KetPsiUI.calendar(persian)`).
 - A misspelled id (`'persain'`) silently gives Gregorian dates. Check input you don't control with `isCalendarId`.
 
 ## Related

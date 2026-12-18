@@ -1,4 +1,4 @@
-import { formatDate, formatTime, getLocale, KpBehavior, toLocalDigits } from '@ketpsi/ui-core';
+import { formatDate, formatTime, getLocale, KpBehavior, toLocalDigits } from '@ketpsi-net/ui-core';
 
 /** Detail of `kp-design-select`: the element the user clicked or tabbed to on the surface (the deepest one). */
 export interface KpDesignSelectDetail {

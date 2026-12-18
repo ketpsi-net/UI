@@ -1,5 +1,5 @@
 # tags.ts / tags.css
-[Source](../../src/tags/tags.ts) · [Styles](../../src/tags/tags.css) · Package: @ketpsi/ui
+[Source](../../src/tags/tags.ts) · [Styles](../../src/tags/tags.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-tags` is a tag input: a `<select multiple>` shown as a field box of chips with a text box to type new ones. It replaces PrimeNG's `p-chips`, for values such as codes, labels or rule values.

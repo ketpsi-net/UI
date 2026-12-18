@@ -12,7 +12,7 @@ import {
   setPropertySilently,
   toLatinDigits,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { submitLatinDigits } from '../internal/latin-form-data';
 
 /** How `kp-number` writes and reads numbers. Every part is optional; unset parts come from the attributes. */

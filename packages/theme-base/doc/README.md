@@ -1,6 +1,6 @@
-# @ketpsi/ui-theme-base
+# @ketpsi-net/ui-theme-base
 
-[Source](../src/theme.css) · [Source (plugin)](../src/index.ts) · [Source (compact)](../src/compact.css) · Package: @ketpsi/ui-theme-base
+[Source](../src/theme.css) · [Source (plugin)](../src/index.ts) · [Source (compact)](../src/compact.css) · Package: @ketpsi-net/ui-theme-base
 
 The default theme: a CSS file that gives every `--kp-*` design token a value, for light and dark, and `baseTheme`, the same CSS as a theme plugin. It contains no component styles; components read only these tokens. The components already carry these values as their defaults ([tokens](../../ui/doc/tokens.md)), so the base theme is only needed to go back to the default look in a theme switcher, or when an app loads CSS only. Other themes ([Material](../../theme-material/doc/README.md), [Bootstrap](../../theme-bootstrap/doc/README.md), [Fluent](../../theme-fluent/doc/README.md)) provide the same tokens. The package also ships `compact.css`, a density overlay for any theme (see below).
 
@@ -8,14 +8,14 @@ The default theme: a CSS file that gives every `--kp-*` design token a value, fo
 As a plugin (CSS inlined, switchable at run time, see [theme](../../core/doc/themes/theme.md)):
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { baseTheme } from '@ketpsi/ui-theme-base';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { baseTheme } from '@ketpsi-net/ui-theme-base';
 
 KetPsiUI.use(baseTheme); // registered, for a theme picker
 KetPsiUI.theme = baseTheme; // active
 ```
 
-Or as a plain stylesheet: `import '@ketpsi/ui-theme-base/theme.css';`. Use one way, and one theme at a time.
+Or as a plain stylesheet: `import '@ketpsi-net/ui-theme-base/theme.css';`. Use one way, and one theme at a time.
 
 ## How it works
 Everything is inside `@layer kp.theme` (the order `kp.tokens, kp.components, kp.theme` is declared first in the file). `baseTheme` is `defineTheme({ id: 'base', label: 'Base', css })` with the file's text. Tokens are set on `:root`. `color-scheme: light dark` follows the OS, and colors use `light-dark(light, dark)`.
@@ -48,11 +48,11 @@ Scope to a region by setting tokens on any element: `.panel { --kp-color-surface
 - To switch at runtime, set the attribute from your own script; remove it to go back to the OS setting.
 
 ## Compact density
-`@ketpsi/ui-theme-base/compact.css` (`src/compact.css`) makes controls, spacing and text smaller for data-entry screens, on top of **any** theme. Load it after the theme and set `data-kp-density="compact"` on `<html>` for the whole app, or on any element (a form, a dialog, a table) for just that part.
+`@ketpsi-net/ui-theme-base/compact.css` (`src/compact.css`) makes controls, spacing and text smaller for data-entry screens, on top of **any** theme. Load it after the theme and set `data-kp-density="compact"` on `<html>` for the whole app, or on any element (a form, a dialog, a table) for just that part.
 
 ```ts
-import { materialTheme } from '@ketpsi/ui-theme-material';
-import '@ketpsi/ui-theme-base/compact.css';
+import { materialTheme } from '@ketpsi-net/ui-theme-material';
+import '@ketpsi-net/ui-theme-base/compact.css';
 
 KetPsiUI.theme = materialTheme;
 ```
@@ -90,4 +90,4 @@ How it works: inside `@layer kp.theme` (the layer order is declared first, like 
 - Vazirmatn is not bundled; load it yourself or the system font is used.
 
 ## Related
-[Material theme](../../theme-material/doc/README.md) · [Bootstrap theme](../../theme-bootstrap/doc/README.md) · [Fluent theme](../../theme-fluent/doc/README.md) · [@ketpsi/ui styles](../../ui/doc/styles.md) · [button](../../ui/doc/button/button.md) · [field](../../ui/doc/field/field.md) · Back to the [root README](../../../README.MD)
+[Material theme](../../theme-material/doc/README.md) · [Bootstrap theme](../../theme-bootstrap/doc/README.md) · [Fluent theme](../../theme-fluent/doc/README.md) · [@ketpsi-net/ui styles](../../ui/doc/styles.md) · [button](../../ui/doc/button/button.md) · [field](../../ui/doc/field/field.md) · Back to the [root README](../../../README.MD)

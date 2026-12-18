@@ -15,7 +15,7 @@ import {
   setPropertySilently,
   toLatinDigits,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { submitLatinDigits } from '../internal/latin-form-data';
 
 const DAY_SECONDS = 24 * 3600;

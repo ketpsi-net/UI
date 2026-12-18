@@ -1,4 +1,4 @@
-import { ensureId, formatText, getBehavior, getFormValue, getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
+import { ensureId, formatText, getBehavior, getFormValue, getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
 import { KpDataTable } from '../data-table/data-table';
 import { isEmptyValue, sameValue, writeValue } from './filter-values';
 

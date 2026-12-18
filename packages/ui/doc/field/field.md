@@ -1,5 +1,5 @@
 # field.ts / field.css
-[Source (ts)](../../src/field/field.ts) · [Source (css)](../../src/field/field.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/field/field.ts) · [Source (css)](../../src/field/field.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-field` wraps a label, one native control (`input`, `select` or `textarea`, or a `kp-list`) and optional hint and error text. It links them for assistive technology and shows a localized validation message after the user has interacted with the control or tried to submit the form. The control remains a native element, so the form, its validation and framework bindings work unchanged.

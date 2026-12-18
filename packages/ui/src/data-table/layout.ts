@@ -1,4 +1,4 @@
-import { columnId, type KpColumn } from '@ketpsi/ui-core';
+import { columnId, type KpColumn } from '@ketpsi-net/ui-core';
 
 /** A column of the definition with its id and the user's layout choices applied. */
 export interface LayoutColumn<T> {

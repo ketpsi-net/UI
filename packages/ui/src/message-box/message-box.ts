@@ -1,4 +1,4 @@
-import { ensureId, getLocale } from '@ketpsi/ui-core';
+import { ensureId, getLocale } from '@ketpsi-net/ui-core';
 import { openDialog, type KpDialogButton } from '../dialog/dialog';
 
 export type KpMessageType = 'info' | 'success' | 'warning' | 'danger' | 'question';

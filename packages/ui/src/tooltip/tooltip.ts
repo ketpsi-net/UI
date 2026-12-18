@@ -8,7 +8,7 @@ import {
   placeFloating,
   showPopover,
   type KpPlacement,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 
 const SHOW_DELAY = 400;
 const HIDE_DELAY = 100;

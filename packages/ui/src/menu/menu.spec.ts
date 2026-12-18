@@ -1,4 +1,4 @@
-import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi/ui-core';
+import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi-net/ui-core';
 import { KpMenu } from './menu';
 import { pointInTriangle } from './menu-tree';
 

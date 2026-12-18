@@ -27,7 +27,7 @@ import {
   setPropertySilently,
   toLatinDigits,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { submitLatinDigits } from '../internal/latin-form-data';
 import { DatePicker } from './date-picker';
 
@@ -95,7 +95,7 @@ export class KpDate extends KpBehavior<HTMLInputElement> implements KpFormValueP
     return value === 'seconds' ? 'seconds' : 'minutes';
   }
 
-  /** The day number of the value (see `@ketpsi/ui-core` dates), or `null`. */
+  /** The day number of the value (see `@ketpsi-net/ui-core` dates), or `null`. */
   get day(): number | null {
     return this.#day;
   }

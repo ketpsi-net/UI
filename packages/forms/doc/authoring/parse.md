@@ -1,5 +1,5 @@
 # parse.ts
-[Source](../../src/authoring/parse.ts) · Package: @ketpsi/ui-forms
+[Source](../../src/authoring/parse.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 Reads a form's HTML into a `KpHtmlNode` tree with line and column positions, without a DOM. What it cannot read is reported as an issue with its line, and the rest is still returned.

@@ -12,7 +12,7 @@ import {
   placeFloating,
   showPopover,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { markBusy } from '../busy/busy';
 
 /** At most this many suggestions are shown; typing more narrows them. */

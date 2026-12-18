@@ -1,5 +1,5 @@
 # fa.ts
-[Source](../src/fa.ts) · Package: @ketpsi/ui-locale-fa
+[Source](../src/fa.ts) · Package: @ketpsi-net/ui-locale-fa
 
 ## Purpose
 The Persian locale, as a plugin: `KetPsiUI.use(fa)` or `KetPsiUI.locale = fa`. Also exports `normalizePersian`, its search rule. The same data lived in the core (`fa`) before the core became language-neutral ([locale](../../core/doc/locale/locale.md)).

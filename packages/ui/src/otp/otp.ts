@@ -9,7 +9,7 @@ import {
   setPropertySilently,
   toLatinDigits,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 
 const ERROR_SOURCE = 'kp-otp';
 const DEFAULT_LENGTH = 6;

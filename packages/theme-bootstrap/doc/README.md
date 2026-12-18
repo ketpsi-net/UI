@@ -1,19 +1,19 @@
-# @ketpsi/ui-theme-bootstrap
+# @ketpsi-net/ui-theme-bootstrap
 
-[Source](../src/theme.css) · [Source (plugin)](../src/index.ts) · Package: @ketpsi/ui-theme-bootstrap
+[Source](../src/theme.css) · [Source (plugin)](../src/index.ts) · Package: @ketpsi-net/ui-theme-bootstrap
 
 A theme in the style of Bootstrap 5.3: every `--kp-*` token with Bootstrap values, for its light and dark color modes, plus a few refinements that tokens can't express. It is a theme plugin, `bootstrapTheme`, and also a plain stylesheet. Use one theme at a time. It doesn't need Bootstrap itself, but follows it when it is on the page (see below).
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { bootstrapTheme } from '@ketpsi/ui-theme-bootstrap';
-import '@ketpsi/ui/styles.css';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { bootstrapTheme } from '@ketpsi-net/ui-theme-bootstrap';
+import '@ketpsi-net/ui/styles.css';
 
 KetPsiUI.use(bootstrapTheme); // registered, for a theme picker
 KetPsiUI.theme = bootstrapTheme; // active
 ```
 
-Or, without the plugin: `import '@ketpsi/ui-theme-bootstrap/theme.css';` after `styles.css`. See [theme](../../core/doc/themes/theme.md).
+Or, without the plugin: `import '@ketpsi-net/ui-theme-bootstrap/theme.css';` after `styles.css`. See [theme](../../core/doc/themes/theme.md).
 
 ## How it works
 Like the [base theme](../../theme-base/doc/README.md): everything is in `@layer kp.theme` (the order `kp.tokens, kp.components, kp.theme` is declared first), the tokens are on `:root`, surface colors use `light-dark()`, and `data-kp-color-scheme="light|dark"` forces a scheme on any element. It defines exactly the same tokens as the base theme (a test checks this), so every component works with it.
@@ -51,4 +51,4 @@ Rules inside `@layer kp.theme`, all in `:where()`:
 - Overriding a token works as with the base theme (unlayered `:root { --kp-color-primary: … }`). Restyling something a refinement sets (button hover, focus glow) needs a rule of your own, unlayered or later in `kp.theme`.
 
 ## Related
-[Base theme](../../theme-base/doc/README.md) · [Material theme](../../theme-material/doc/README.md) · [Fluent theme](../../theme-fluent/doc/README.md) · [@ketpsi/ui styles](../../ui/doc/styles.md) · Back to the [root README](../../../README.MD)
+[Base theme](../../theme-base/doc/README.md) · [Material theme](../../theme-material/doc/README.md) · [Fluent theme](../../theme-fluent/doc/README.md) · [@ketpsi-net/ui styles](../../ui/doc/styles.md) · Back to the [root README](../../../README.MD)

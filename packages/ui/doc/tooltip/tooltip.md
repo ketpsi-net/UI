@@ -1,5 +1,5 @@
 # tooltip.ts / tooltip.css
-[Source (ts)](../../src/tooltip/tooltip.ts) · [Source (css)](../../src/tooltip/tooltip.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/tooltip/tooltip.ts) · [Source (css)](../../src/tooltip/tooltip.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-tooltip="text"` on any element shows a short text on hover and on keyboard focus. It can also show formatted content, in colors and sizes, with an arrow, and open on focus, click or from code.

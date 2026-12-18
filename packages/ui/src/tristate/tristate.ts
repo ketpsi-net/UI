@@ -1,4 +1,4 @@
-import { KpBehavior, onFormReset } from '@ketpsi/ui-core';
+import { KpBehavior, onFormReset } from '@ketpsi-net/ui-core';
 
 /** A tri-state checkbox's value: yes, no, or either (not set). */
 export type KpTriState = boolean | null;

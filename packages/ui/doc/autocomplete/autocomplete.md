@@ -1,5 +1,5 @@
 # autocomplete.ts / autocomplete.css
-[Source (ts)](../../src/autocomplete/autocomplete.ts) · [Source (css)](../../src/autocomplete/autocomplete.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/autocomplete/autocomplete.ts) · [Source (css)](../../src/autocomplete/autocomplete.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-autocomplete` is a text input that suggests items of a registered lookup ([lookup registry](../../../core/doc/lookups/lookup.md)) while the user types. Unlike [kp-lookup](../lookup/lookup.md), any text is allowed: choosing a suggestion only fills the text in. The input stays a native `<input>`, so forms and framework bindings see its text value.

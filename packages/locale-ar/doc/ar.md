@@ -1,5 +1,5 @@
 # ar.ts
-[Source](../src/ar.ts) · Package: @ketpsi/ui-locale-ar
+[Source](../src/ar.ts) · Package: @ketpsi-net/ui-locale-ar
 
 ## Purpose
 The Arabic locale, as a plugin: `KetPsiUI.use(ar)` or `KetPsiUI.locale = ar`. Also exports `normalizeArabic`, its search rule.

@@ -10,14 +10,14 @@ import {
   onLocaleChange,
   today,
   weekday,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { KpDate } from './date';
 
 /** The quick picks `kp-date-range` can show, in the order they are shown. */
 export const DATE_RANGE_PRESETS = ['today', 'week', 'month', 'last-month', 'year'] as const;
 export type KpDateRangePreset = (typeof DATE_RANGE_PRESETS)[number];
 
-/** A range of days, both ends included (day numbers, see `@ketpsi/ui-core` dates). */
+/** A range of days, both ends included (day numbers, see `@ketpsi-net/ui-core` dates). */
 export interface KpDayRange {
   readonly start: number;
   readonly end: number;

@@ -1,5 +1,5 @@
 # form-module.ts
-[Source](../src/form-module.ts) · Package: @ketpsi/ui-forms
+[Source](../src/form-module.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 The shape of a form's code (its `form.ts`), the context the code receives, and the registry that connects a module to the forms that name it.

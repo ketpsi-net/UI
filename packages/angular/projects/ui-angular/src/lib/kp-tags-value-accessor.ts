@@ -1,7 +1,7 @@
 import { DestroyRef, Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpTags } from '@ketpsi/ui';
-import { getBehavior, upgrade } from '@ketpsi/ui-core';
+import { KpTags } from '@ketpsi-net/ui';
+import { getBehavior, upgrade } from '@ketpsi-net/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to a `kp-tags` select as a `string[]`, like PrimeNG's

@@ -1,5 +1,5 @@
 # cells.ts
-[Source](../../src/data-table/cells.ts) · Package: @ketpsi/ui
+[Source](../../src/data-table/cells.ts) · Package: @ketpsi-net/ui
 
 ## Purpose
 Helpers of the [data table](data-table.md) for one cell: the text a cell shows, the value written to Excel, how a body cell is filled, and the editor input of an editable cell. Internal to the package.

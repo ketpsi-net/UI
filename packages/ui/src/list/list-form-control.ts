@@ -1,4 +1,4 @@
-import { ensureId, onFormReset } from '@ketpsi/ui-core';
+import { ensureId, onFormReset } from '@ketpsi-net/ui-core';
 import { isWindowedList, itemLabel, itemValue, leafItems } from './list-items';
 
 /** Attributes of the list that the stand-in select copies, and that are watched for changes. */

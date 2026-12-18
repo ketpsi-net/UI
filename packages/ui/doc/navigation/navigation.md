@@ -1,5 +1,5 @@
 # navigation.ts / navigation.css
-[Source (ts)](../../src/navigation/navigation.ts) · [Source (css)](../../src/navigation/navigation.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/navigation/navigation.ts) · [Source (css)](../../src/navigation/navigation.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 Three navigation components in one file: `KpBreadcrumb` (`<nav kp-breadcrumb>`), `KpPagination` (`<nav kp-pagination>`) and `KpStepper` (`<ol kp-stepper>`), plus the exported helper `pageList`.

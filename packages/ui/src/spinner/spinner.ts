@@ -1,4 +1,4 @@
-import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
+import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
 
 /**
  * `<span kp-spinner>`: an indeterminate busy indicator. It is announced as a progress bar named "Loading…"

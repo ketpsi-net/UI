@@ -1,4 +1,4 @@
-import { flushBehaviors, getIcon, KetPsiUI } from '@ketpsi/ui-core';
+import { flushBehaviors, getIcon, KetPsiUI } from '@ketpsi-net/ui-core';
 import { basicIcons } from './basic-icons';
 import { KpIcon } from './icon';
 

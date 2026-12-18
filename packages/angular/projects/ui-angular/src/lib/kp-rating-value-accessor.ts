@@ -1,7 +1,7 @@
 import { Directive, ElementRef, forwardRef, inject, type OnDestroy } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpRating } from '@ketpsi/ui';
-import { getBehavior, upgrade } from '@ketpsi/ui-core';
+import { KpRating } from '@ketpsi-net/ui';
+import { getBehavior, upgrade } from '@ketpsi-net/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to a whole `kp-rating` group. The control gets the chosen

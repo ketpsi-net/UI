@@ -1,5 +1,5 @@
-import { defineBehavior, defineTable, en, flushBehaviors, getBehavior, registerTable, setLocale } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { defineBehavior, defineTable, en, flushBehaviors, getBehavior, registerTable, setLocale } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { KpDataTable, type KpRowReorderDetail } from './data-table';
 
 interface Row {

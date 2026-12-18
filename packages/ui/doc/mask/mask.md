@@ -1,5 +1,5 @@
 # mask.ts / mask.css
-[Source (ts)](../../src/mask/mask.ts) · [Source (css)](../../src/mask/mask.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/mask/mask.ts) · [Source (css)](../../src/mask/mask.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `KpMask` (`<input kp-mask>`) makes an ordinary text input follow a pattern: a card number grouped as `1234 5678 …`, a code such as `ABC-1234`. It is an option on the text input, not a separate control. The library ships no masks; `kp-mask` holds the name of a mask the app registered ([mask registry](../../../core/doc/masks/mask.md)) or a pattern written in place.

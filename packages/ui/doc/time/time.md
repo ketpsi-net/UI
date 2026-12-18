@@ -1,5 +1,5 @@
 # time.ts / time.css
-[Source (ts)](../../src/time/time.ts) · [Source (css)](../../src/time/time.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/time/time.ts) · [Source (css)](../../src/time/time.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `<input type="text" kp-time>` (`KpTime`) is a time of day without a date, such as office hours, a cut-off time or a shift start. It is typed 24-hour (`14:30`) and shown in the digits of the page (`۱۴:۳۰` in Persian). The value is `HH:mm` (or `HH:mm:ss`) with Latin digits, like `<input type="time">`, so forms and servers never see Persian digits. For a date with a time use `kp-date time` ([date](../date/date.md)).

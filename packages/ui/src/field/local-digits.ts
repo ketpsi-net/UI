@@ -1,4 +1,4 @@
-import { digitsFor, LOCAL_DIGITS_ATTRIBUTE, observeProperty, onFormReset, onLocaleChange, setPropertySilently, toLocalDigits } from '@ketpsi/ui-core';
+import { digitsFor, LOCAL_DIGITS_ATTRIBUTE, observeProperty, onFormReset, onLocaleChange, setPropertySilently, toLocalDigits } from '@ketpsi-net/ui-core';
 import { submitLatinDigits } from '../internal/latin-form-data';
 
 /** Input types whose text is shown as typed; others (email, URL, password, number) keep their digits. */

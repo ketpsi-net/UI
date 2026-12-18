@@ -1,5 +1,5 @@
 # snippet.ts
-[Source](../../src/authoring/snippet.ts) · Package: @ketpsi/ui-forms
+[Source](../../src/authoring/snippet.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 Turns a catalog item's snippet into tree nodes ready to insert into a form, with a name and an id that are unique in that form.

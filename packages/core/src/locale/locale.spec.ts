@@ -1,6 +1,6 @@
 import { KetPsiUI } from '../plugins/ketpsi-ui';
 import { applyLocaleToDocument, defineLocale, digitsFor, en, findLocale, getLocale, getLocales, onLocaleChange, setLocale } from './locale';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 
 afterEach(() => setLocale(en));
 

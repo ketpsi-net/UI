@@ -1,4 +1,4 @@
-import { defineBehavior, defineLookup, defineTable, en, flushBehaviors, getBehavior, registerLookup, registerTable, setLocale, type KpCellEditor } from '@ketpsi/ui-core';
+import { defineBehavior, defineLookup, defineTable, en, flushBehaviors, getBehavior, registerLookup, registerTable, setLocale, type KpCellEditor } from '@ketpsi-net/ui-core';
 import { KpLookup } from '../lookup/lookup';
 import { KpMask } from '../mask/mask';
 import { KpTags } from '../tags/tags';

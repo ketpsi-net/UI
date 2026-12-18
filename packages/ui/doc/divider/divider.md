@@ -1,5 +1,5 @@
 # divider.css
-[Source (css)](../../src/divider/divider.css) · Package: @ketpsi/ui
+[Source (css)](../../src/divider/divider.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 CSS-only `kp-divider`: a line between parts of a page, with an optional label (PrimeNG's `p-divider`). It can separate two side-by-side panels (vertical) or open a "results" part (dotted, with a label). No behavior class; nothing to register.

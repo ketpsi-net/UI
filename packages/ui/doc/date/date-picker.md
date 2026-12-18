@@ -1,5 +1,5 @@
 # date-picker.ts / date.html
-[Source (ts)](../../src/date/date-picker.ts) · [Source (html)](../../src/date/date.html) · [Source (css)](../../src/date/date.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/date/date-picker.ts) · [Source (html)](../../src/date/date.html) · [Source (css)](../../src/date/date.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 The calendar popup of a [kp-date](date.md) input. The `DatePicker` class (not exported from the package) adds a calendar button after the input and a popup with a month grid. It is created and destroyed by `KpDate`.

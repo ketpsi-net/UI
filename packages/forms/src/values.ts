@@ -1,5 +1,5 @@
-import { getBehavior, getControlValue, getFormValue } from '@ketpsi/ui-core';
-import { KpDate, KpLookup, KpMask, KpNumber, KpTags, KpTime, KpTriStateCheckbox } from '@ketpsi/ui';
+import { getBehavior, getControlValue, getFormValue } from '@ketpsi-net/ui-core';
+import { KpDate, KpLookup, KpMask, KpNumber, KpTags, KpTime, KpTriStateCheckbox } from '@ketpsi-net/ui';
 
 type NamedControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 

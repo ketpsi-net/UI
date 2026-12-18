@@ -1,5 +1,5 @@
 # order-list.ts
-[Source](../../src/order-list/order-list.ts) · Package: @ketpsi/ui
+[Source](../../src/order-list/order-list.ts) · Package: @ketpsi-net/ui
 
 ## Purpose
 `<ol kp-order-list>` (`KpOrderList`): a list the user puts in order, such as payment gateways by priority. It replaces PrimeNG's `p-orderList`. Items can hold any content, their own buttons included.

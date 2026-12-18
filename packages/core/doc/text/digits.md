@@ -1,5 +1,5 @@
 # digits.ts
-[Source](../../src/text/digits.ts) · Package: @ketpsi/ui-core
+[Source](../../src/text/digits.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 Converts digits between numbering systems, for any decimal system the browser's `Intl` knows. Users type Persian (۰-۹), Arabic-Indic (٠-٩), Devanagari or other digits; the app needs Latin digits to parse them, and the locale's digits to display values. Used by [normalizeSearch](normalize-search.md), `kp-number`, `kp-date` and `formatText`.

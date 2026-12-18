@@ -16,7 +16,7 @@ import {
   onLookupRegistered,
   setPropertySilently,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { markBusy } from '../busy/busy';
 import { LookupPicker } from './lookup-picker';
 

@@ -1,5 +1,5 @@
 # busy.ts / busy.css
-[Source (ts)](../../src/busy/busy.ts) · [Source (css)](../../src/busy/busy.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/busy/busy.ts) · [Source (css)](../../src/busy/busy.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-busy` on any element draws a progress line around its border: a card, a button, an input, a select, a lookup trigger. An empty value runs a short segment around the element without end; a number from 0 to 100 fills the border that far. Unlike [kp-loading](../loading/loading.md), nothing is covered or blocked. `kp-lookup` and `kp-autocomplete` turn it on by themselves while they load, and while the app sets `loading` on them; so does a `loading` [kp-button](../button/button.md). `markBusy` and `withBusy` set it from code.

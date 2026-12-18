@@ -1,4 +1,4 @@
-import { getBehavior, getControlValue } from '@ketpsi/ui-core';
+import { getBehavior, getControlValue } from '@ketpsi-net/ui-core';
 import { KpDate } from '../date/date';
 import { KpLookup } from '../lookup/lookup';
 import { KpMask } from '../mask/mask';
@@ -47,7 +47,7 @@ const asText = (value: unknown): string => (value === null || value === undefine
  * a lookup shows its item and a number its grouping, then fires `input` and `change` as typing would. A value equal
  * to the field's does nothing. Returns whether a field of that name exists.
  *
- * The same approach as `writeValue` in `@ketpsi/ui-forms`, copied here because `ui` must not depend on it.
+ * The same approach as `writeValue` in `@ketpsi-net/ui-forms`, copied here because `ui` must not depend on it.
  */
 export function writeValue(form: HTMLFormElement, name: string, value: unknown): boolean {
   const controls = controlsNamed(form, name);

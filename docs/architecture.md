@@ -3,23 +3,23 @@
 How the core works and how components are built. Design rules and phases are in [roadmap](roadmap.md); the per-file details are in each package's `doc/` folder ([core](../packages/core/doc/README.md), [ui](../packages/ui/doc/README.md), [theme-base](../packages/theme-base/doc/README.md), [theme-material](../packages/theme-material/doc/README.md), [theme-bootstrap](../packages/theme-bootstrap/doc/README.md), [theme-fluent](../packages/theme-fluent/doc/README.md), [locale-fa](../packages/locale-fa/doc/README.md), [locale-ar](../packages/locale-ar/doc/README.md), [charts](../packages/charts/doc/README.md), [forms](../packages/forms/doc/README.md)).
 
 ## Big picture
-An app imports the components package, registers it once and writes plain HTML. A behavior class from `@ketpsi/ui` is attached to every native element that carries its `kp-*` attribute. The registry in `@ketpsi/ui-core` finds those elements and manages the behavior's life. CSS is separate: the components' stylesheet uses `--kp-*` tokens, which have default values, and a theme overrides them.
+An app imports the components package, registers it once and writes plain HTML. A behavior class from `@ketpsi-net/ui` is attached to every native element that carries its `kp-*` attribute. The registry in `@ketpsi-net/ui-core` finds those elements and manages the behavior's life. CSS is separate: the components' stylesheet uses `--kp-*` tokens, which have default values, and a theme overrides them.
 
 ## Packages and layering
-`@ketpsi/ui-core` depends on nothing and knows no language and no look. Everything else is a plugin on top of it:
+`@ketpsi-net/ui-core` depends on nothing and knows no language and no look. Everything else is a plugin on top of it:
 
 ```
-@ketpsi/ui-core            registry, plugins, locale and theme registries, Gregorian calendar, only the `en` locale
-  ^ @ketpsi/ui-locale-fa   fa locale + Persian calendar (a plugin)
-  ^ @ketpsi/ui-locale-ar   ar locale + Hijri calendar (a plugin)
-  ^ @ketpsi/ui-theme-*     base, material, bootstrap, fluent: a theme plugin + theme.css each
-  ^ @ketpsi/ui             components, styles.css (with default tokens)
-  ^ @ketpsi/ui-charts      optional charts and sparklines (a plugin; core only)
-  ^ @ketpsi/ui-forms       forms from HTML, CSS and TS (a plugin; core and ui)
-  ^ @ketpsi/ui-angular     adapter (imports locale-fa in its specs)
+@ketpsi-net/ui-core            registry, plugins, locale and theme registries, Gregorian calendar, only the `en` locale
+  ^ @ketpsi-net/ui-locale-fa   fa locale + Persian calendar (a plugin)
+  ^ @ketpsi-net/ui-locale-ar   ar locale + Hijri calendar (a plugin)
+  ^ @ketpsi-net/ui-theme-*     base, material, bootstrap, fluent: a theme plugin + theme.css each
+  ^ @ketpsi-net/ui             components, styles.css (with default tokens)
+  ^ @ketpsi-net/ui-charts      optional charts and sparklines (a plugin; core only)
+  ^ @ketpsi-net/ui-forms       forms from HTML, CSS and TS (a plugin; core and ui)
+  ^ @ketpsi-net/ui-angular     adapter (imports locale-fa in its specs)
 ```
 
-Locale and theme packages depend only on the core, never on `@ketpsi/ui` or each other (specs in several packages import `fa` as test code). An app picks the packages it needs, registers them with `KetPsiUI.use(...)` and makes one active with `KetPsiUI.locale` / `KetPsiUI.theme`.
+Locale and theme packages depend only on the core, never on `@ketpsi-net/ui` or each other (specs in several packages import `fa` as test code). An app picks the packages it needs, registers them with `KetPsiUI.use(...)` and makes one active with `KetPsiUI.locale` / `KetPsiUI.theme`.
 
 ```
 KetPsiUI.use(kpComponents) -> defineBehavior(KpButton, KpField)
@@ -48,7 +48,7 @@ Source: [registry](../packages/core/doc/behaviors/registry.md), [behavior](../pa
 ## Plugin API
 Source: [ketpsi-ui](../packages/core/doc/plugins/ketpsi-ui.md).
 
-`KetPsiUI.use({ name, install(ui) })` installs a plugin once per name. `install` receives the API and can call `ui.define(...behaviors)`, `ui.lookup(name, definition)`, `ui.calendar(calendar)` or set `ui.locale` / `ui.theme`. Locales (`defineLocale`) and themes (`defineTheme`) are plugins: `use` registers them, setting `KetPsiUI.locale` or `KetPsiUI.theme` makes one active. `@ketpsi/ui` is itself a plugin (`kpComponents`). Framework adapters and themes depend on the core; components never depend on them.
+`KetPsiUI.use({ name, install(ui) })` installs a plugin once per name. `install` receives the API and can call `ui.define(...behaviors)`, `ui.lookup(name, definition)`, `ui.calendar(calendar)` or set `ui.locale` / `ui.theme`. Locales (`defineLocale`) and themes (`defineTheme`) are plugins: `use` registers them, setting `KetPsiUI.locale` or `KetPsiUI.theme` makes one active. `@ketpsi-net/ui` is itself a plugin (`kpComponents`). Framework adapters and themes depend on the core; components never depend on them.
 
 ## Locale
 Source: [locale](../packages/core/doc/locale/locale.md).
@@ -69,7 +69,7 @@ With `multiple`, `kp-lookup` always uses the popup (chips on the button, a list 
 ## Icons
 Sources: [icons registry](../packages/core/doc/icons/icons.md), [kp-icon](../packages/ui/doc/icon/icon.md).
 
-`KetPsiUI.icons({ name: svg | { svg, mirror } })` stores each SVG as a CSS data URL in a registry in core. `<span kp-icon="name">` sets it as an inline custom property and draws it as a CSS mask over `currentColor`, so the DOM is unchanged and the icon takes the text color and size. Icons marked `mirror` flip in right-to-left text. Elements update when a set is registered later. `basicIcons` is a small optional set exported by `@ketpsi/ui`.
+`KetPsiUI.icons({ name: svg | { svg, mirror } })` stores each SVG as a CSS data URL in a registry in core. `<span kp-icon="name">` sets it as an inline custom property and draws it as a CSS mask over `currentColor`, so the DOM is unchanged and the icon takes the text color and size. Icons marked `mirror` flip in right-to-left text. Elements update when a set is registered later. `basicIcons` is a small optional set exported by `@ketpsi-net/ui`.
 
 ## Form values
 Sources: [form-value](../packages/core/doc/forms/form-value.md), [kp-form](../packages/ui/doc/form/form.md).
@@ -86,7 +86,7 @@ Sources: [floating](../packages/core/doc/dom/floating.md), [dialog](../packages/
 
 - **Top layer.** Popups (the lookup list, tooltips, the toast region) are `popover="manual"` elements shown with `showPopover(element)` from core. The helper falls back to the `hidden` attribute where the Popover API is missing, and showing again re-raises the element above anything shown since, such as a modal dialog. `placeFloating(anchor, floating, options)` positions them with fixed coordinates: it flips to the opposite side when there is no room, maps `start`/`end` through the anchor's direction (RTL-aware), clamps to the viewport and sets `data-placement`. Callers re-place on scroll and resize.
 - **Dialog on native `showModal`.** `<dialog kp-dialog>` only adds structure, size, backdrop-click and `persistent` rules and labels; the focus trap, inert page, Escape and focus return are the browser's. `openDialog()` builds one from options and returns `{ element, body, closed, close }`; `messageBox` and the Angular `KpModal` are built on it.
-- **Dates are day numbers, with no browser dependency.** Core keeps a date as an integer (the Julian Day Number), the same in every calendar, with Gregorian built in and a calendar registry (Persian comes with `@ketpsi/ui-locale-fa`, Hijri `islamic`, tabular and adjustable with `configureHijri`, with `@ketpsi/ui-locale-ar`), so `kp-date` can show Jalali or Hijri while its value is an ISO Gregorian string. Names come from the locale and nothing uses `Intl`, so every browser, device and WebView gives the same dates. Sources: [calendar](../packages/core/doc/dates/calendar.md), [persian-calendar](../packages/locale-fa/doc/persian-calendar.md), [hijri-calendar](../packages/locale-ar/doc/hijri-calendar.md), [format](../packages/core/doc/dates/format.md), [date](../packages/ui/doc/date/date.md).
+- **Dates are day numbers, with no browser dependency.** Core keeps a date as an integer (the Julian Day Number), the same in every calendar, with Gregorian built in and a calendar registry (Persian comes with `@ketpsi-net/ui-locale-fa`, Hijri `islamic`, tabular and adjustable with `configureHijri`, with `@ketpsi-net/ui-locale-ar`), so `kp-date` can show Jalali or Hijri while its value is an ISO Gregorian string. Names come from the locale and nothing uses `Intl`, so every browser, device and WebView gives the same dates. Sources: [calendar](../packages/core/doc/dates/calendar.md), [persian-calendar](../packages/locale-fa/doc/persian-calendar.md), [hijri-calendar](../packages/locale-ar/doc/hijri-calendar.md), [format](../packages/core/doc/dates/format.md), [date](../packages/ui/doc/date/date.md).
 - **Roving focus is a pure function.** `nextRovingIndex` decides the next item for tabs, toolbar and menu; each component moves the focus itself ([roving](../packages/core/doc/dom/roving.md)). Popups can anchor to a point with `pointAnchor` (the context menu, [menu](../packages/ui/doc/menu/menu.md)).
 - **Services define their own behavior.** `openDialog`, `toast` and `withLoading` call `ensureDefined(Behavior)`, so they work when the app did not install `kpComponents`.
 - **Toasts and modals.** The toast region is re-shown in the top layer on each toast, so toasts draw above a modal dialog, but the browser makes everything outside an open modal inert, toasts included. That cannot be changed from here.
@@ -102,12 +102,12 @@ Sources: [busy](../packages/ui/doc/busy/busy.md), [grid](../packages/ui/doc/grid
 ## Tables
 Sources: [table](../packages/core/doc/tables/table.md), [query](../packages/core/doc/tables/query.md), [xlsx](../packages/core/doc/tables/xlsx.md), [data-table](../packages/ui/doc/data-table/data-table.md).
 
-A table is described once, in a `KpTableDefinition` (columns and where rows come from), registered by name with `KetPsiUI.table(name, defineTable({...}))` and shown by `<table kp-data-table="name">`. With `load` the table filters, sorts, totals and pages all rows itself (core's `filterRows`, `sortRows`, `columnTotal`); with `query` it asks a server for one page at a time. The definition and the query functions are in core; the DOM is in `@ketpsi/ui`. Excel export is a hand-written `.xlsx` (no dependency). Type-ahead is one shared function, `createTypeahead`, used by the menu, `kp-list` and `kp-tree`.
+A table is described once, in a `KpTableDefinition` (columns and where rows come from), registered by name with `KetPsiUI.table(name, defineTable({...}))` and shown by `<table kp-data-table="name">`. With `load` the table filters, sorts, totals and pages all rows itself (core's `filterRows`, `sortRows`, `columnTotal`); with `query` it asks a server for one page at a time. The definition and the query functions are in core; the DOM is in `@ketpsi-net/ui`. Excel export is a hand-written `.xlsx` (no dependency). Type-ahead is one shared function, `createTypeahead`, used by the menu, `kp-list` and `kp-tree`.
 
 ## Angular workspace
 Sources: [adapter docs](../packages/angular/projects/ui-angular/doc/README.md).
 
-`@ketpsi/ui-angular` is built in `packages/angular`, a separate Angular CLI workspace, not a member of the root npm workspaces. Angular's compiler and `ng-packagr` need TypeScript 6.0 and the root uses TypeScript 7. The workspace links `@ketpsi/ui` and `@ketpsi/ui-core` with `file:` dependencies, so the root must be built first (`npm run build`, then `npm run build:angular` and `npm run test:angular`). The library has `provideKetPsiUi({ plugins, locale, applyLocaleToDocument, lookups })` (lookup factories run in the injection context) and `KpValueAccessor` for `kp-number`, `kp-date` and `kp-lookup`, `KpListValueAccessor` for `kp-list`, plus `KpToast`, `KpMessageBox` and `KpModal` (`KpModal.open(Component, options)` creates a standalone component in a dialog and destroys it when the dialog closes; named `KpModal` because `KpDialog` is the behavior class).
+`@ketpsi-net/ui-angular` is built in `packages/angular`, a separate Angular CLI workspace, not a member of the root npm workspaces. Angular's compiler and `ng-packagr` need TypeScript 6.0 and the root uses TypeScript 7. The workspace links `@ketpsi-net/ui` and `@ketpsi-net/ui-core` with `file:` dependencies, so the root must be built first (`npm run build`, then `npm run build:angular` and `npm run test:angular`). The library has `provideKetPsiUi({ plugins, locale, applyLocaleToDocument, lookups })` (lookup factories run in the injection context) and `KpValueAccessor` for `kp-number`, `kp-date` and `kp-lookup`, `KpListValueAccessor` for `kp-list`, plus `KpToast`, `KpMessageBox` and `KpModal` (`KpModal.open(Component, options)` creates a standalone component in a dialog and destroys it when the dialog closes; named `KpModal` because `KpDialog` is the behavior class).
 
 ## CSS layering
 Sources: [styles](../packages/ui/doc/styles.md), [tokens](../packages/ui/doc/tokens.md), [theme](../packages/core/doc/themes/theme.md), [theme-base](../packages/theme-base/doc/README.md).

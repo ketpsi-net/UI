@@ -1,7 +1,7 @@
 import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpTriStateCheckbox, type KpTriState } from '@ketpsi/ui';
-import { getBehavior, upgrade } from '@ketpsi/ui-core';
+import { KpTriStateCheckbox, type KpTriState } from '@ketpsi-net/ui';
+import { getBehavior, upgrade } from '@ketpsi-net/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to a `kp-tristate` checkbox as `true`, `false` or `null`

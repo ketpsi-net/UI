@@ -1,5 +1,5 @@
 # xlsx.ts
-[Source](../../src/tables/xlsx.ts) · Package: @ketpsi/ui-core
+[Source](../../src/tables/xlsx.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 `createXlsx(sheet)` builds an Excel `.xlsx` file as a `Blob` with no dependency, and `downloadBlob(blob, fileName)` saves it. The data table's "Export to Excel" uses both ([data-table](../../../ui/doc/data-table/data-table.md)).

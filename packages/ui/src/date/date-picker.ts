@@ -17,7 +17,7 @@ import {
   type KpCalendar,
   type KpTimePrecision,
   toLatinDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import template from './date.html?raw';
 
 /** What the picker needs from its `kp-date` input. */

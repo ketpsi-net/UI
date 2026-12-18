@@ -1,5 +1,5 @@
-import { defineBehavior, en, flushBehaviors, getBehavior, setLocale } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { defineBehavior, en, flushBehaviors, getBehavior, setLocale } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { defineChart, KpChart, registerChart } from './chart';
 import { niceTicks } from './format';
 import { KpSparkline } from './sparkline';

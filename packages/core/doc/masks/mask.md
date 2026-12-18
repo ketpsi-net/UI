@@ -1,5 +1,5 @@
 # mask.ts
-[Source](../../src/masks/mask.ts) · Package: @ketpsi/ui-core
+[Source](../../src/masks/mask.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 The registry and fitting logic behind `<input kp-mask>` ([mask](../../../ui/doc/mask/mask.md)). The library ships **no masks**: an app defines the ones it needs (a card number, a postal code, a product code) and registers them by name, or writes a pattern in place.

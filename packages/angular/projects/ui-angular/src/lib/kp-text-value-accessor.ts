@@ -1,6 +1,6 @@
 import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { type ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { LOCAL_DIGITS_ATTRIBUTE, toLatinDigits } from '@ketpsi/ui-core';
+import { LOCAL_DIGITS_ATTRIBUTE, toLatinDigits } from '@ketpsi-net/ui-core';
 
 /**
  * `ControlValueAccessor` for plain text inputs (`text`, `search`, `tel`, no type) and textareas bound with

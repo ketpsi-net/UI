@@ -1,5 +1,5 @@
 # flow.ts
-[Source](../src/flow.ts) · Package: @ketpsi/ui-flow
+[Source](../src/flow.ts) · Package: @ketpsi-net/ui-flow
 
 ## Purpose
 `kp-flow` on a `div` is a canvas for a flow diagram. The nodes are the app's own elements inside it; kp-flow places them, draws the connections between their ports, and handles panning, zooming, moving, connecting, selecting and deleting. It reports every change as an event and writes the result to a few attributes, so the app keeps the diagram as its own data.

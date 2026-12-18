@@ -1,4 +1,4 @@
-import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
+import { getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
 
 /** The attributes of the main button that the menu button copies, so both look like one control. */
 const MIRRORED = ['variant', 'color', 'size'] as const;

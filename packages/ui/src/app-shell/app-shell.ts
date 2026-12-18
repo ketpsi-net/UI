@@ -1,4 +1,4 @@
-import { ensureId, getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
+import { ensureId, getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
 
 /** `detail` of `kp-app-nav-drawer`. */
 export interface KpAppNavDrawerDetail {

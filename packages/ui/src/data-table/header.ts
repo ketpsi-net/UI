@@ -1,4 +1,4 @@
-import { ensureId } from '@ketpsi/ui-core';
+import { ensureId } from '@ketpsi-net/ui-core';
 
 const HEADING = 'h1, h2, h3, h4, h5, h6, [kp-data-table-header-title]';
 const FOCUSABLE = 'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])';

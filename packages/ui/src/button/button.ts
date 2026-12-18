@@ -1,4 +1,4 @@
-import { KpBehavior } from '@ketpsi/ui-core';
+import { KpBehavior } from '@ketpsi-net/ui-core';
 import { markBusy } from '../busy/busy';
 
 /**

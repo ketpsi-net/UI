@@ -1,5 +1,5 @@
 # lookup-tree.ts
-[Source](../../src/lookups/lookup-tree.ts) · Package: @ketpsi/ui-core
+[Source](../../src/lookups/lookup-tree.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 The pure functions behind a hierarchical lookup (an account chart, departments, categories): building the tree from the items a lookup loads, choosing the rows to show, and the check box rules of a multiple tree. `kp-lookup` ([lookup component](../../../ui/doc/lookup/lookup.md)) uses them; they have no DOM and can be used on their own.

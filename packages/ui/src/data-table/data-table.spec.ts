@@ -1,5 +1,5 @@
-import { defineBehavior, defineLookup, defineTable, en, flushBehaviors, getBehavior, registerLookup, registerTable, setLocale, type KpTableQuery } from '@ketpsi/ui-core';
-import { fa, normalizePersian } from '@ketpsi/ui-locale-fa';
+import { defineBehavior, defineLookup, defineTable, en, flushBehaviors, getBehavior, registerLookup, registerTable, setLocale, type KpTableQuery } from '@ketpsi-net/ui-core';
+import { fa, normalizePersian } from '@ketpsi-net/ui-locale-fa';
 import { KpDataTable, matchesShortcut } from './data-table';
 
 interface Cash {

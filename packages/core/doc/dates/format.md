@@ -1,5 +1,5 @@
 # format.ts
-[Source](../../src/dates/format.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dates/format.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 Reading and writing dates and times as text, plus the month and weekday names of the calendar popup. Works on the day numbers of [calendar](calendar.md) and on the active [locale](../locale/locale.md).

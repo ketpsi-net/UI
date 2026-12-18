@@ -1,7 +1,7 @@
 import { DestroyRef, Directive, ElementRef, inject, type DoCheck } from '@angular/core';
 import { NgControl, StatusChangeEvent, TouchedChangeEvent, type AbstractControl, type ValidationErrors } from '@angular/forms';
-import { KpField, listFormControl } from '@ketpsi/ui';
-import { formatText, getBehavior, getLocale, onLocaleChange, setCustomError, upgrade } from '@ketpsi/ui-core';
+import { KpField, listFormControl } from '@ketpsi-net/ui';
+import { formatText, getBehavior, getLocale, onLocaleChange, setCustomError, upgrade } from '@ketpsi-net/ui-core';
 import type { Subscription } from 'rxjs';
 
 type Validatable = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;

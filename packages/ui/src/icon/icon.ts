@@ -1,4 +1,4 @@
-import { getIcon, KpBehavior, onIconsRegistered } from '@ketpsi/ui-core';
+import { getIcon, KpBehavior, onIconsRegistered } from '@ketpsi-net/ui-core';
 
 /** Icon names already reported missing, so each is warned about once. */
 const warned = new Set<string>();

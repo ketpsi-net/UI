@@ -1,4 +1,4 @@
-import { defineBehavior, defineLookup, flushBehaviors, getBehavior, registerLookup, type KpLookupContext } from '@ketpsi/ui-core';
+import { defineBehavior, defineLookup, flushBehaviors, getBehavior, registerLookup, type KpLookupContext } from '@ketpsi-net/ui-core';
 import { KpAutocomplete } from './autocomplete';
 
 interface Bank {

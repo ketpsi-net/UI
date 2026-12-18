@@ -1,4 +1,4 @@
-import { ensureId, hidePopover, isAnchorInView, isPopoverOpen, KpBehavior, placeFloating, showPopover } from '@ketpsi/ui-core';
+import { ensureId, hidePopover, isAnchorInView, isPopoverOpen, KpBehavior, placeFloating, showPopover } from '@ketpsi-net/ui-core';
 
 const FOCUSABLE =
   'input:not([type="hidden"]):not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';

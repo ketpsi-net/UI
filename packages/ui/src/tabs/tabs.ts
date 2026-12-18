@@ -1,4 +1,4 @@
-import { ensureId, KpBehavior, nextRovingIndex } from '@ketpsi/ui-core';
+import { ensureId, KpBehavior, nextRovingIndex } from '@ketpsi-net/ui-core';
 
 /**
  * `<div kp-tabs>`: tabs over panels, with the ARIA tabs roles, roving focus and arrow keys (RTL-aware).

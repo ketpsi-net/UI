@@ -1,5 +1,5 @@
 # behavior.ts
-[Source](../../src/behaviors/behavior.ts) · Package: @ketpsi/ui-core
+[Source](../../src/behaviors/behavior.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 `KpBehavior` is the base class of every `kp-*` component. A behavior instance is attached to one native element that carries its attribute (`<button kp-button>`) and lives until the element leaves the document or loses the attribute. The file also holds the typing of a behavior class (`KpBehaviorType`, `KpAnyBehaviorType`) used by [the registry](registry.md), and `disposeBehavior`, which only the registry calls.

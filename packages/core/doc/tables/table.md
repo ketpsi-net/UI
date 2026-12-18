@@ -1,11 +1,11 @@
 # table.ts
-[Source](../../src/tables/table.ts) · Package: @ketpsi/ui-core
+[Source](../../src/tables/table.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 The **table definition**: one object per entity that says what its columns are and where its rows come from. It replaces the grid config, column, toolbar, shortcut and data-manager helpers of a screen in the old app ([roadmap](../../../../docs/roadmap.md)). The file has the types, `defineTable`, the registry (`registerTable`, `getTable`, `onTableRegistered`) and two helpers (`columnId`, `columnValue`). The component that shows a definition is `<table kp-data-table="name">` ([data-table](../../../ui/doc/data-table/data-table.md)).
 
 ```ts
-import { defineTable, KetPsiUI } from '@ketpsi/ui-core';
+import { defineTable, KetPsiUI } from '@ketpsi-net/ui-core';
 
 interface Cash { code: number; name: string; amount: number | null; active: boolean }
 
@@ -87,7 +87,7 @@ Filter operators (`KpFilterOperator`): `contains`, `startsWith`, `endsWith`, `eq
 Methods use method syntax so that definitions of different row types fit one registry.
 
 ### Cell editors: `KpCellEditor<T>`
-A column's `editor` gives its editable cell any control, such as a masked input, a lookup with server search, a date range or a tags input. The types are plain TypeScript, with no DOM structure and no framework; the library's `controlEditor(markup)` in `@ketpsi/ui` ([control-editor](../../../ui/doc/data-table/control-editor.md)) builds one from native markup with `kp-*` attributes.
+A column's `editor` gives its editable cell any control, such as a masked input, a lookup with server search, a date range or a tags input. The types are plain TypeScript, with no DOM structure and no framework; the library's `controlEditor(markup)` in `@ketpsi-net/ui` ([control-editor](../../../ui/doc/data-table/control-editor.md)) builds one from native markup with `kp-*` attributes.
 
 | Type | Members |
 |---|---|
@@ -122,7 +122,7 @@ What a shortcut or code can do with a table; `KpDataTable` implements it: `eleme
 - **Load mode and query mode are two members, not a flag.** `load` fetches everything and the table does the work; `query` leaves filtering, sorting, totals and paging to the server. The type tells which one a table uses ([data-table](../../../ui/doc/data-table/data-table.md)).
 - **A registry by name, like lookups.** Markup says `kp-data-table="cash"` and the app registers the definition anywhere, also later ([lookup](../lookups/lookup.md)).
 - **Methods in the definition use method syntax.** The source says so: definitions of different row types then share one registry. `KpAnyTable` uses `any` for the same reason (rows are both read and written by a definition); the file has an eslint exception for it.
-- **Cell editors are a factory in core and a markup helper in ui.** `KpCellEditor` only describes `{ element, value() }`, so core stays free of DOM structure and frameworks; `controlEditor` (which needs the library's behaviors) is in `@ketpsi/ui`.
+- **Cell editors are a factory in core and a markup helper in ui.** `KpCellEditor` only describes `{ element, value() }`, so core stays free of DOM structure and frameworks; `controlEditor` (which needs the library's behaviors) is in `@ketpsi-net/ui`.
 - **`reorder` is a definition option and the order is the row order.** The handle column is part of the grid, and the stored order is what `rows`, `changes.order` and the cancelable `kp-row-reorder` event report; sorted and server tables cannot own an order, so they refuse ([data-table](../../../ui/doc/data-table/data-table.md#row-reorder-reorder-true)).
 - **Dates are ISO strings in rows.** A value never depends on the display calendar ([date](../../../ui/doc/date/date.md)).
 - **`frozen` columns need a `width`.** The pinned columns are offset by the widths of those before them ([data-table](../../../ui/doc/data-table/data-table.md)).

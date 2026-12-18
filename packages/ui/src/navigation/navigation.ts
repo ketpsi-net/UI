@@ -1,4 +1,4 @@
-import { digitsFor, formatText, getLocale, KpBehavior, onLocaleChange, toLocalDigits } from '@ketpsi/ui-core';
+import { digitsFor, formatText, getLocale, KpBehavior, onLocaleChange, toLocalDigits } from '@ketpsi-net/ui-core';
 
 /**
  * `<nav kp-breadcrumb>` with an `<ol>` of links: gets a localized "Breadcrumb" label when it has none, and marks the

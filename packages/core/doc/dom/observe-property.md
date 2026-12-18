@@ -1,5 +1,5 @@
 # observe-property.ts
-[Source](../../src/dom/observe-property.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dom/observe-property.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 Lets a behavior react when code assigns `input.value = x`, `input.checked = x` or `option.selected = x`. Browsers fire no event for such an assignment, and frameworks (Angular's value accessors, form libraries) write values this way. `KpNumber`, `KpLookup` and `KpField` use it ([number](../../../ui/doc/number/number.md), [lookup](../../../ui/doc/lookup/lookup.md), [field](../../../ui/doc/field/field.md)).

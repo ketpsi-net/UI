@@ -1,4 +1,4 @@
-import { addMonths, dayFromIso, en, formatDay, formatDayForDisplay, getCalendar, isCalendarId, isoFromDay, monthName, parseDay, setLocale, weekdayNames } from '@ketpsi/ui-core';
+import { addMonths, dayFromIso, en, formatDay, formatDayForDisplay, getCalendar, isCalendarId, isoFromDay, monthName, parseDay, setLocale, weekdayNames } from '@ketpsi-net/ui-core';
 import { fa, normalizePersian } from './fa';
 import { persian } from './persian-calendar';
 

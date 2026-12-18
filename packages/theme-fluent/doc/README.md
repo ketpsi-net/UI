@@ -1,19 +1,19 @@
-# @ketpsi/ui-theme-fluent
+# @ketpsi-net/ui-theme-fluent
 
-[Source](../src/theme.css) · [Source (plugin)](../src/index.ts) · Package: @ketpsi/ui-theme-fluent
+[Source](../src/theme.css) · [Source (plugin)](../src/index.ts) · Package: @ketpsi-net/ui-theme-fluent
 
 A theme in the style of Fluent 2 (Microsoft): the communication-blue brand, neutral greys, Segoe UI at 14px, 4px controls and 8px surfaces, the 24/32/40px control sizes and Fluent's layered shadows. It is a theme plugin, `fluentTheme`, and also a plain stylesheet. Use one theme at a time.
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { fluentTheme } from '@ketpsi/ui-theme-fluent';
-import '@ketpsi/ui/styles.css';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { fluentTheme } from '@ketpsi-net/ui-theme-fluent';
+import '@ketpsi-net/ui/styles.css';
 
 KetPsiUI.use(fluentTheme); // registered, for a theme picker
 KetPsiUI.theme = fluentTheme; // active
 ```
 
-Or, without the plugin: `import '@ketpsi/ui-theme-fluent/theme.css';` after `styles.css`. See [theme](../../core/doc/themes/theme.md).
+Or, without the plugin: `import '@ketpsi-net/ui-theme-fluent/theme.css';` after `styles.css`. See [theme](../../core/doc/themes/theme.md).
 
 ## How it works
 Like the [base theme](../../theme-base/doc/README.md): everything is in `@layer kp.theme` (the order `kp.tokens, kp.components, kp.theme` is declared first), the tokens are on `:root`, colors use `light-dark()`, and `data-kp-color-scheme="light|dark"` forces a scheme on any element. It defines exactly the same tokens as the base theme (a test checks this), so every component works with it.
@@ -53,4 +53,4 @@ Rules inside `@layer kp.theme`, in `:where()`:
 - Overriding a token works as with the base theme (unlayered `:root { --kp-color-primary: … }`). Restyling something a refinement sets (button hover, field underline, card shadow) needs a rule of your own, unlayered or later in `kp.theme`.
 
 ## Related
-[Base theme](../../theme-base/doc/README.md) · [Material theme](../../theme-material/doc/README.md) · [Bootstrap theme](../../theme-bootstrap/doc/README.md) · [@ketpsi/ui styles](../../ui/doc/styles.md) · Back to the [root README](../../../README.MD)
+[Base theme](../../theme-base/doc/README.md) · [Material theme](../../theme-material/doc/README.md) · [Bootstrap theme](../../theme-bootstrap/doc/README.md) · [@ketpsi-net/ui styles](../../ui/doc/styles.md) · Back to the [root README](../../../README.MD)

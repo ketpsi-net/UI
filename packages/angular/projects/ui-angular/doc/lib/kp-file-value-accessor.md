@@ -1,5 +1,5 @@
 # kp-file-value-accessor.ts
-[Source](../../src/lib/kp-file-value-accessor.ts) · Package: @ketpsi/ui-angular
+[Source](../../src/lib/kp-file-value-accessor.ts) · Package: @ketpsi-net/ui-angular
 
 ## Purpose
 `KpFileValueAccessor` binds `formControlName`, `formControl` and `ngModel` to a `kp-file` input that uploads (`upload="name"`, [file](../../../../../ui/doc/file/file.md)). The control holds the file **references** the server returned: a `string` or `null`, and a `string[]` with `multiple`. It is a value accessor and a validator. It is **not** part of `KpForms` yet (add it to that array to get it with the rest).

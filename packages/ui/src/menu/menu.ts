@@ -7,7 +7,7 @@ import {
   pointAnchor,
   showPopover,
   type KpVirtualAnchor,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 import { isDisabled, itemsOf, KpMenuTree, levelOf, MENU_ITEMS, submenuOf } from './menu-tree';
 
 const ITEMS = MENU_ITEMS;

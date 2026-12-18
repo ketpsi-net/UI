@@ -1,4 +1,4 @@
-import { fa } from '@ketpsi/ui-locale-fa';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { en, setLocale } from '../locale/locale';
 import { formatDate, formatRelativeTime, readDate } from './display';
 

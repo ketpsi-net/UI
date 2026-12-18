@@ -1,5 +1,5 @@
 # choice.css
-[Source (css)](../../src/choice/choice.css) · Package: @ketpsi/ui
+[Source (css)](../../src/choice/choice.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 CSS-only components on native inputs: `kp-checkbox`, `kp-switch`, `kp-radio`, and the groups `kp-radio-group` and `kp-checkbox-group`. There is no behavior class, so nothing is registered; the styles come with [styles](../styles.md). The native input keeps its checked state, keyboard use, form value and framework binding.

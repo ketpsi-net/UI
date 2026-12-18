@@ -1,4 +1,4 @@
-import type { KpAnyBehaviorType, KpPlugin } from '@ketpsi/ui-core';
+import type { KpAnyBehaviorType, KpPlugin } from '@ketpsi-net/ui-core';
 import { KpAlert } from './alert/alert';
 import { KpAutocomplete } from './autocomplete/autocomplete';
 import { KpAvatar } from './avatar/avatar';
@@ -164,7 +164,7 @@ export const components: readonly KpAnyBehaviorType[] = [
 
 /** Plugin that defines every component: `KetPsiUI.use(kpComponents)`. */
 export const kpComponents: KpPlugin = {
-  name: '@ketpsi/ui',
+  name: '@ketpsi-net/ui',
   install: ui => {
     ui.define(...components);
   },

@@ -1,16 +1,16 @@
 import { DOCUMENT, inject, makeEnvironmentProviders, provideAppInitializer, type EnvironmentProviders } from '@angular/core';
-import { kpComponents } from '@ketpsi/ui';
-import { applyLocaleToDocument, KetPsiUI, setTheme, type KpAnyLookup, type KpLocale, type KpMaskDefinition, type KpPlugin, type KpTheme, type KpUploaderDefinition } from '@ketpsi/ui-core';
+import { kpComponents } from '@ketpsi-net/ui';
+import { applyLocaleToDocument, KetPsiUI, setTheme, type KpAnyLookup, type KpLocale, type KpMaskDefinition, type KpPlugin, type KpTheme, type KpUploaderDefinition } from '@ketpsi-net/ui-core';
 
 export interface KetPsiUiOptions {
   /**
    * Extra plugins: locales and themes to switch between (`fa`, `materialTheme`), icons, app components, … The
-   * `@ketpsi/ui` components are always installed.
+   * `@ketpsi-net/ui` components are always installed.
    */
   readonly plugins?: readonly KpPlugin[];
-  /** Active locale (texts, digits, direction, calendar), such as `fa` from `@ketpsi/ui-locale-fa`, or a registered code. */
+  /** Active locale (texts, digits, direction, calendar), such as `fa` from `@ketpsi-net/ui-locale-fa`, or a registered code. */
   readonly locale?: KpLocale | string;
-  /** Active theme, such as `materialTheme` from `@ketpsi/ui-theme-material`. Without one, the default tokens apply. */
+  /** Active theme, such as `materialTheme` from `@ketpsi-net/ui-theme-material`. Without one, the default tokens apply. */
   readonly theme?: KpTheme;
   /** Set `lang` and `dir` on `<html>` from the locale. Default `true` when a locale is given. */
   readonly applyLocaleToDocument?: boolean;

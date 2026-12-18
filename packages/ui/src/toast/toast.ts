@@ -1,4 +1,4 @@
-import { getBehavior, getLocale, KpBehavior, onLocaleChange, showPopover, upgrade } from '@ketpsi/ui-core';
+import { getBehavior, getLocale, KpBehavior, onLocaleChange, showPopover, upgrade } from '@ketpsi-net/ui-core';
 import { ensureDefined } from '../internal/ensure-defined';
 
 export type KpToastType = 'info' | 'success' | 'warning' | 'danger';

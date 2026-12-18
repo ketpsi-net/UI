@@ -1,4 +1,4 @@
-import { getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, setCustomError } from '@ketpsi/ui-core';
+import { getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, setCustomError } from '@ketpsi-net/ui-core';
 
 /** The value of a segmented group: the chosen value (radios), the chosen values (checkboxes), or on/off (one checkbox). */
 export type KpSegmentedValue = string | null | string[] | boolean;

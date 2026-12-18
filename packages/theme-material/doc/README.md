@@ -1,14 +1,14 @@
-# @ketpsi/ui-theme-material
+# @ketpsi-net/ui-theme-material
 
-Source: [theme.css](../src/theme.css), [index.ts](../src/index.ts), [ripple.ts](../src/ripple.ts) · Package: @ketpsi/ui-theme-material
+Source: [theme.css](../src/theme.css), [index.ts](../src/index.ts), [ripple.ts](../src/ripple.ts) · Package: @ketpsi-net/ui-theme-material
 
 A theme in the style of Material Design 3: every `--kp-*` token with Material values, for light and dark, plus a few refinements that tokens can't express. It is a theme plugin, `materialTheme`, and also a plain stylesheet. Use one theme at a time.
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { kpComponents } from '@ketpsi/ui';
-import { materialTheme } from '@ketpsi/ui-theme-material';
-import '@ketpsi/ui/styles.css';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { kpComponents } from '@ketpsi-net/ui';
+import { materialTheme } from '@ketpsi-net/ui-theme-material';
+import '@ketpsi-net/ui/styles.css';
 
 KetPsiUI.use(kpComponents).use(materialTheme); // registered, for a theme picker
 KetPsiUI.theme = materialTheme; // active; the press ripple runs while it is
@@ -18,7 +18,7 @@ KetPsiUI.theme = materialTheme; // active; the press ripple runs while it is
 
 In Angular: `provideKetPsiUi({ theme: materialTheme })`.
 
-Or as a plain stylesheet: `import '@ketpsi/ui-theme-material/theme.css';` after `styles.css`. Then the ripple needs the `materialRipple` plugin (`KetPsiUI.use(materialRipple)`), which stays exported. See [theme](../../core/doc/themes/theme.md).
+Or as a plain stylesheet: `import '@ketpsi-net/ui-theme-material/theme.css';` after `styles.css`. Then the ripple needs the `materialRipple` plugin (`KetPsiUI.use(materialRipple)`), which stays exported. See [theme](../../core/doc/themes/theme.md).
 
 ## How it works
 Like the [base theme](../../theme-base/doc/README.md): everything is in `@layer kp.theme` (the order `kp.tokens, kp.components, kp.theme` is declared first), the tokens are on `:root`, colors use `light-dark()`, and `data-kp-color-scheme="light|dark"` forces a scheme on any element. It defines exactly the same tokens as the base theme (a test checks this), so every component works with it.
@@ -80,4 +80,4 @@ With `prefers-reduced-motion: reduce` the popups and dialogs appear and disappea
 - Overriding a token works as with the base theme (unlayered `:root { --kp-color-primary: … }`). Restyling something a refinement sets (button radius, field focus) needs a rule of your own, unlayered or later in `kp.theme`.
 
 ## Related
-[Base theme](../../theme-base/doc/README.md) · [Bootstrap theme](../../theme-bootstrap/doc/README.md) · [Fluent theme](../../theme-fluent/doc/README.md) · [@ketpsi/ui styles](../../ui/doc/styles.md) · Back to the [root README](../../../README.MD)
+[Base theme](../../theme-base/doc/README.md) · [Bootstrap theme](../../theme-bootstrap/doc/README.md) · [Fluent theme](../../theme-fluent/doc/README.md) · [@ketpsi-net/ui styles](../../ui/doc/styles.md) · Back to the [root README](../../../README.MD)

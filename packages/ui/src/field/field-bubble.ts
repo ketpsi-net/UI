@@ -1,4 +1,4 @@
-import { hidePopover, isPopoverOpen, placeFloating, showPopover } from '@ketpsi/ui-core';
+import { hidePopover, isPopoverOpen, placeFloating, showPopover } from '@ketpsi-net/ui-core';
 
 const SHOW_DELAY = 300;
 

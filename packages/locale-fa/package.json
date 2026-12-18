@@ -1,5 +1,5 @@
 {
-  "name": "@ketpsi/ui-locale-fa",
+  "name": "@ketpsi-net/ui-locale-fa",
   "version": "0.1.0",
   "description": "Persian (Iran) locale for KetPsi.UI: Persian texts, Persian digits, right to left, and the Persian (Jalali) calendar.",
   "license": "MIT",
@@ -39,7 +39,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.1.0"
+    "@ketpsi-net/ui-core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

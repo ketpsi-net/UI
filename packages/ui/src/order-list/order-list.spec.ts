@@ -1,4 +1,4 @@
-import { flushBehaviors, getBehavior } from '@ketpsi/ui-core';
+import { flushBehaviors, getBehavior } from '@ketpsi-net/ui-core';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { ensureDefined } from '../internal/ensure-defined';
 import { KpOrderList, type KpReorderDetail } from './order-list';

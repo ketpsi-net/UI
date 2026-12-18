@@ -9,7 +9,7 @@ import {
   setCustomError,
   toLatinDigits,
   toLocalDigits,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 
 /** Detail of `kp-tag-add`: change `value` to normalize the tag, or cancel the event to refuse it. */
 export interface KpTagAddDetail {

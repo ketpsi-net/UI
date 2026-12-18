@@ -1,4 +1,4 @@
-# @ketpsi/ui-angular
+# @ketpsi-net/ui-angular
 
 Angular support for KetPsi.UI. KetPsi.UI components are attributes on native elements, so they already work in Angular templates; this package adds:
 
@@ -7,17 +7,17 @@ Angular support for KetPsi.UI. KetPsi.UI components are attributes on native ele
 - `KpListValueAccessor`: binds `formControlName`, `formControl` and `ngModel` to `<ul kp-list>`: a `string | null` for a single list, a `string[]` for `multiple`.
 - `KpFieldValidation`: shows the errors of Angular validators (`Validators.required`, `Validators.min`, your own) in `kp-field`. Import all three with `KpForms`.
 
-- `KpToast` and `KpMessageBox`: injectable wrappers of the `toast` and `messageBox` services of `@ketpsi/ui`.
+- `KpToast` and `KpMessageBox`: injectable wrappers of the `toast` and `messageBox` services of `@ketpsi-net/ui`.
 - `KpModal`: opens a standalone component in a modal dialog and returns its result.
 
-Peer dependencies: `@angular/core` and `@angular/forms` 22, `@ketpsi/ui` and `@ketpsi/ui-core`. Languages and themes are separate packages you add when you use them (`@ketpsi/ui-locale-fa`, `@ketpsi/ui-theme-material`, …).
+Peer dependencies: `@angular/core` and `@angular/forms` 22, `@ketpsi-net/ui` and `@ketpsi-net/ui-core`. Languages and themes are separate packages you add when you use them (`@ketpsi-net/ui-locale-fa`, `@ketpsi-net/ui-theme-material`, …).
 
 ## Setup
 
 Load the styles (for example in `angular.json` `styles`, or in `styles.css`). The components carry default tokens; pick a theme with the `theme` option below, or load a theme's `theme.css` here instead:
 
 ```css
-@import '@ketpsi/ui/styles.css';
+@import '@ketpsi-net/ui/styles.css';
 ```
 
 Register KetPsi.UI in `app.config.ts`:
@@ -26,10 +26,10 @@ Register KetPsi.UI in `app.config.ts`:
 import { inject, type ApplicationConfig } from '@angular/core';
 import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { defineLookup } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
-import { materialTheme } from '@ketpsi/ui-theme-material';
-import { provideKetPsiUi } from '@ketpsi/ui-angular';
+import { defineLookup } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
+import { materialTheme } from '@ketpsi-net/ui-theme-material';
+import { provideKetPsiUi } from '@ketpsi-net/ui-angular';
 
 interface Currency { code: number; name: string }
 
@@ -56,14 +56,14 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Options: `plugins` (extra `KpPlugin`s, such as locales and themes to switch between), `locale` (a locale or a registered code), `theme`, `applyLocaleToDocument`, `lookups`. The `@ketpsi/ui` components are always installed.
+Options: `plugins` (extra `KpPlugin`s, such as locales and themes to switch between), `locale` (a locale or a registered code), `theme`, `applyLocaleToDocument`, `lookups`. The `@ketpsi-net/ui` components are always installed.
 
 ## Use in a template
 
 ```ts
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { KpForms } from '@ketpsi/ui-angular';
+import { KpForms } from '@ketpsi-net/ui-angular';
 
 @Component({
   selector: 'section[app-cash-form]',
@@ -131,7 +131,7 @@ Built-in validators get the locale's messages; a custom validator's message is i
 
 ```ts
 import { Component, inject, input } from '@angular/core';
-import { injectDialogRef, KpMessageBox, KpModal, KpToast } from '@ketpsi/ui-angular';
+import { injectDialogRef, KpMessageBox, KpModal, KpToast } from '@ketpsi-net/ui-angular';
 
 @Component({ selector: 'cash-edit', template: `<button kp-button (click)="save()">Save</button>` })
 export class CashEdit {
@@ -161,11 +161,11 @@ export class CashList {
 
 ## Commands
 
-From the repository root (the Angular workspace links `@ketpsi/ui` and `@ketpsi/ui-core` from `packages/ui` and `packages/core`, so build the root first):
+From the repository root (the Angular workspace links `@ketpsi-net/ui` and `@ketpsi-net/ui-core` from `packages/ui` and `packages/core`, so build the root first):
 
 ```bash
 npm run build           # root packages
-npm run build:angular   # builds @ketpsi/ui-angular with ng-packagr
+npm run build:angular   # builds @ketpsi-net/ui-angular with ng-packagr
 npm run test:angular    # runs the library tests
 ```
 

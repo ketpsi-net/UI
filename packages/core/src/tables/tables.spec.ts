@@ -1,5 +1,5 @@
 import { en, setLocale } from '../locale/locale';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { columnTotal, filterRows, formatColumnNumber, parseFilter, sortRows, type KpQueryColumn } from './query';
 import { columnId, defineTable, getTable, registerTable, type KpCellEditor, type KpColumn } from './table';
 import { columnName, createXlsx } from './xlsx';

@@ -1,5 +1,5 @@
 # date-range.ts
-[Source](../../src/date/date-range.ts) · Package: @ketpsi/ui
+[Source](../../src/date/date-range.ts) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-date-range` ties two `kp-date` inputs ([date](date.md)) into a from–to pair: "از تاریخ … تا تاریخ" in report filters and searches. The end can't be before the start, both calendars show the range, picking the start moves on to the end, and optional quick picks fill both dates (today, this week, this month, last month, this year) in the calendar of the page.

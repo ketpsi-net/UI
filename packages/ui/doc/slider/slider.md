@@ -1,5 +1,5 @@
 # slider.ts / slider.css
-[Source (ts)](../../src/slider/slider.ts) · [Source (css)](../../src/slider/slider.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/slider/slider.ts) · [Source (css)](../../src/slider/slider.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `<input type="range" kp-slider>` is a themed slider. The input stays the native control, so keyboard use, forms, `min`, `max`, `step`, `disabled` and `value` work as usual. The behavior adds the filled track, an optional value bubble, tick marks and `<output>` support.

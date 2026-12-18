@@ -1,8 +1,8 @@
 # calendar.ts
-[Source](../../src/dates/calendar.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dates/calendar.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
-Date arithmetic on **day numbers**, with the Gregorian calendar built in and the `KpCalendar` shape other calendars implement. The Persian (Jalali) calendar is in [@ketpsi/ui-locale-fa](../../../locale-fa/doc/persian-calendar.md) and the Hijri one in [@ketpsi/ui-locale-ar](../../../locale-ar/doc/hijri-calendar.md); apps can add their own. It is the base of `kp-date` ([date](../../../ui/doc/date/date.md)) and the calendar popup ([date-picker](../../../ui/doc/date/date-picker.md)). Text parsing and formatting are in [format](format.md).
+Date arithmetic on **day numbers**, with the Gregorian calendar built in and the `KpCalendar` shape other calendars implement. The Persian (Jalali) calendar is in [@ketpsi-net/ui-locale-fa](../../../locale-fa/doc/persian-calendar.md) and the Hijri one in [@ketpsi-net/ui-locale-ar](../../../locale-ar/doc/hijri-calendar.md); apps can add their own. It is the base of `kp-date` ([date](../../../ui/doc/date/date.md)) and the calendar popup ([date-picker](../../../ui/doc/date/date-picker.md)). Text parsing and formatting are in [format](format.md).
 
 ```ts
 const day = gregorian.toDay({ year: 2024, month: 8, day: 2 }); // a number, or null when the date doesn't exist

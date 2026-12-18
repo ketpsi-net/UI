@@ -1,5 +1,5 @@
 # ids.ts
-[Source](../../src/dom/ids.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dom/ids.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 Helpers that components use to wire accessibility attributes (`for`, `aria-describedby`) between elements without requiring authors to write ids. Used by [KpField](../../../ui/doc/field/field.md).

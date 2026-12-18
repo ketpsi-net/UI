@@ -1,5 +1,5 @@
 # layout.css
-[Source (css)](../../src/layout/layout.css) · Package: @ketpsi/ui
+[Source (css)](../../src/layout/layout.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 CSS-only layout components with no behavior class: `kp-card` (with variants, an accent, media, clickable and collapsible forms), `fieldset[kp-fieldset]` and `details[kp-accordion]`. The 12-column `kp-grid` is documented in [grid](../grid/grid.md). Because they have no class, they are not in `components` ([index](../index.md)); only the stylesheet is loaded.

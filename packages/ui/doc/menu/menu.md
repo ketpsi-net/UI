@@ -1,5 +1,5 @@
 # menu.ts / menu.css
-[Source (ts)](../../src/menu/menu.ts) · [Source (css)](../../src/menu/menu.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/menu/menu.ts) · [Source (css)](../../src/menu/menu.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `KpMenu`: a popup menu of buttons or links, opened from a trigger button (`kp-menu-trigger`) or as the **context menu** (right click, Shift+F10, Menu key) of any element (`kp-context-menu`).

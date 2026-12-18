@@ -1,5 +1,5 @@
 # lookup.ts
-[Source](../../src/lookups/lookup.ts) · Package: @ketpsi/ui-core
+[Source](../../src/lookups/lookup.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 The lookup registry. A lookup describes where a list of items comes from and how to show it (currencies, banks, cash desks). An app registers it once under a name and every `<select kp-lookup="name">` and `<input kp-autocomplete="name">` uses it ([lookup component](../../../ui/doc/lookup/lookup.md)). It replaces the per-dropdown helper files of the old app ([roadmap](../../../../docs/roadmap.md)).

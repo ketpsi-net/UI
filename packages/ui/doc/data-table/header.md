@@ -1,5 +1,5 @@
 # header.ts
-[Source](../../src/data-table/header.ts) · Package: @ketpsi/ui
+[Source](../../src/data-table/header.ts) · Package: @ketpsi-net/ui
 
 ## Purpose
 `DataTableHeader`: the author's `[kp-data-table-header]` at the top of a [data table](data-table.md)'s frame. It holds a title, actions and an optional search panel, like PrimeNG's table `caption` template. Internal to the package; the table creates it when its frame has a header.

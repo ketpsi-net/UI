@@ -1,5 +1,5 @@
 # rating.ts / rating.css
-[Source](../../src/rating/rating.ts) · [Styles](../../src/rating/rating.css) · Package: @ketpsi/ui
+[Source](../../src/rating/rating.ts) · [Styles](../../src/rating/rating.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-rating` shows a row of stars over a native radio group: the chosen star and every star before it are filled, and hovering previews another value. It is for a score of 1 to `max`, in a form or as a read-only display.

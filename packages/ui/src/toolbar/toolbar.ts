@@ -1,4 +1,4 @@
-import { KpBehavior, nextRovingIndex } from '@ketpsi/ui-core';
+import { KpBehavior, nextRovingIndex } from '@ketpsi-net/ui-core';
 
 const ITEMS = 'button, a[href], [role="button"], [kp-lookup-trigger], input[type="checkbox"], input[type="radio"]';
 

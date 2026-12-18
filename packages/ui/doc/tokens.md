@@ -1,5 +1,5 @@
 # tokens.css
-[Source](../src/tokens.css) · Package: @ketpsi/ui
+[Source](../src/tokens.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 The default value of every `--kp-*` design token, for light and dark. It is imported by [styles](styles.md) into the first cascade layer, `kp.tokens`, so components look right when no theme is loaded.

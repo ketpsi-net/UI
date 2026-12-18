@@ -1,4 +1,4 @@
-import { formatText, getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
+import { formatText, getLocale, KpBehavior, onLocaleChange } from '@ketpsi-net/ui-core';
 import { layoutFlow, type KpLayoutOptions } from './layout';
 
 const SVG = 'http://www.w3.org/2000/svg';

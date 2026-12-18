@@ -1,4 +1,4 @@
-import type { KpPlugin } from '@ketpsi/ui-core';
+import type { KpPlugin } from '@ketpsi-net/ui-core';
 import { KpFlow } from './flow';
 
 export {
@@ -12,9 +12,9 @@ export {
 } from './flow';
 export { layoutFlow, type KpLayoutEdge, type KpLayoutNode, type KpLayoutOptions, type KpLayoutPoint } from './layout';
 
-/** Plugin that defines `kp-flow`: `KetPsiUI.use(kpFlow)`. Load `@ketpsi/ui-flow/styles.css` too. */
+/** Plugin that defines `kp-flow`: `KetPsiUI.use(kpFlow)`. Load `@ketpsi-net/ui-flow/styles.css` too. */
 export const kpFlow: KpPlugin = {
-  name: '@ketpsi/ui-flow',
+  name: '@ketpsi-net/ui-flow',
   install: ui => {
     ui.define(KpFlow);
   },

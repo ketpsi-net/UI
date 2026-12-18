@@ -1,6 +1,6 @@
-# @ketpsi/ui-forms
+# @ketpsi-net/ui-forms
 
-Forms for KetPsi.UI written as HTML, CSS and TS, as an optional package on top of [@ketpsi/ui-core](../../core/doc/README.md) and [@ketpsi/ui](../../ui/doc/README.md). A form is a folder:
+Forms for KetPsi.UI written as HTML, CSS and TS, as an optional package on top of [@ketpsi-net/ui-core](../../core/doc/README.md) and [@ketpsi-net/ui](../../ui/doc/README.md). A form is a folder:
 
 - `form.html`: the markup, with `kp-*` components and `data-*` attributes.
 - `form.css` (optional): the form's own styles, scoped to it (for example with `@scope`) and using `--kp-*` tokens.
@@ -9,8 +9,8 @@ Forms for KetPsi.UI written as HTML, CSS and TS, as an optional package on top o
 `<form kp-form-module="name">` runs the markup and the module registered with `registerFormModule(name, module)`. The plugin is `kpForms`. Most forms need no code: computed fields, conditions, rules and calls to a web API are written as attributes, in a small safe expression language that is parsed and never run as JavaScript.
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { kpForms, registerFormModule, defineFormModule, configureFormRequests } from '@ketpsi/ui-forms';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { kpForms, registerFormModule, defineFormModule, configureFormRequests } from '@ketpsi-net/ui-forms';
 
 KetPsiUI.use(kpForms);
 configureFormRequests({ baseUrl: 'https://host', headers: () => ({ Authorization: `Bearer ${token()}` }) });
@@ -56,10 +56,10 @@ When a request fails with an ASP.NET Core validation problem (`errors: { Name: [
 - Expression names cannot contain `-` (it is minus). A field called `due-date` cannot be read in an expression.
 
 ## Authoring tools
-`@ketpsi/ui-forms/authoring` is a second entry of the package, for a visual designer or a server that receives forms: it reads a form's HTML into a tree with line numbers, checks it (allowed markup, no scripts, formulas, actions, names), writes it back tidily, draws it on a canvas and offers a catalog of components. Apps that only show forms never load it. See the [authoring README](authoring/README.md).
+`@ketpsi-net/ui-forms/authoring` is a second entry of the package, for a visual designer or a server that receives forms: it reads a form's HTML into a tree with line numbers, checks it (allowed markup, no scripts, formulas, actions, names), writes it back tidily, draws it on a canvas and offers a catalog of components. Apps that only show forms never load it. See the [authoring README](authoring/README.md).
 
 ```ts
-import { checkFormHtml } from '@ketpsi/ui-forms/authoring';
+import { checkFormHtml } from '@ketpsi-net/ui-forms/authoring';
 if (!checkFormHtml(source, { actions: ['approve'] }).ok) throw new Error('Form refused');
 ```
 
@@ -67,7 +67,7 @@ if (!checkFormHtml(source, { actions: ['approve'] }).ok) throw new Error('Form r
 | Folder | Contents |
 |---|---|
 | `src` | `expression.ts`, `values.ts`, `request.ts`, `form-module.ts`, `form-runtime.ts`, `index.ts`, and specs for the expression language and the runtime |
-| `src/authoring` | The `@ketpsi/ui-forms/authoring` subpath: `tree.ts`, `parse.ts`, `issues.ts`, `check.ts`, `write.ts`, `dom.ts`, `snippet.ts`, `catalog.ts`, `describe.ts`, `edit.ts`, `mount.ts`, `manifest.ts`, `index.ts` and their specs |
+| `src/authoring` | The `@ketpsi-net/ui-forms/authoring` subpath: `tree.ts`, `parse.ts`, `issues.ts`, `check.ts`, `write.ts`, `dom.ts`, `snippet.ts`, `catalog.ts`, `describe.ts`, `edit.ts`, `mount.ts`, `manifest.ts`, `index.ts` and their specs |
 
 ## Files
 | Doc | Summary |
@@ -78,6 +78,6 @@ if (!checkFormHtml(source, { actions: ['approve'] }).ok) throw new Error('Form r
 | [request](request.md) | `configureFormRequests`, `formRequest`, `KpRequestError` |
 | [form-module](form-module.md) | `defineFormModule`, the context, actions and rules, the module registry |
 | [form-runtime](form-runtime.md) | `kp-form-module`: the attributes, the built-in actions, errors |
-| [authoring](authoring/README.md) | The `@ketpsi/ui-forms/authoring` subpath: parser, checker, writer, canvas helpers, catalog ([index](authoring/index.md), [tree](authoring/tree.md), [parse](authoring/parse.md), [issues](authoring/issues.md), [check](authoring/check.md), [write](authoring/write.md), [dom](authoring/dom.md), [snippet](authoring/snippet.md), [catalog](authoring/catalog.md), [describe](authoring/describe.md), [edit](authoring/edit.md), [mount](authoring/mount.md), [manifest](authoring/manifest.md)) |
+| [authoring](authoring/README.md) | The `@ketpsi-net/ui-forms/authoring` subpath: parser, checker, writer, canvas helpers, catalog ([index](authoring/index.md), [tree](authoring/tree.md), [parse](authoring/parse.md), [issues](authoring/issues.md), [check](authoring/check.md), [write](authoring/write.md), [dom](authoring/dom.md), [snippet](authoring/snippet.md), [catalog](authoring/catalog.md), [describe](authoring/describe.md), [edit](authoring/edit.md), [mount](authoring/mount.md), [manifest](authoring/manifest.md)) |
 
 Back to the [root README](../../../README.MD) · [Architecture](../../../docs/architecture.md).

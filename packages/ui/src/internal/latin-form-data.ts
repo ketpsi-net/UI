@@ -1,4 +1,4 @@
-import { toLatinDigits } from '@ketpsi/ui-core';
+import { toLatinDigits } from '@ketpsi-net/ui-core';
 
 /**
  * A control that shows local digits (Persian in a Persian page) still submits Latin digits: when its form builds the

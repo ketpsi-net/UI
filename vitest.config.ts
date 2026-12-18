@@ -6,19 +6,19 @@ const src = (pkg: string) => fileURLToPath(new URL(`./packages/${pkg}/src/index.
 export default defineConfig({
   resolve: {
     alias: {
-      '@ketpsi/ui-core': src('core'),
-      '@ketpsi/ui-locale-fa': src('locale-fa'),
-      '@ketpsi/ui-locale-ar': src('locale-ar'),
-      '@ketpsi/ui-theme-base': src('theme-base'),
-      '@ketpsi/ui-theme-bootstrap': src('theme-bootstrap'),
-      '@ketpsi/ui-theme-fluent': src('theme-fluent'),
-      '@ketpsi/ui-theme-material': src('theme-material'),
-      '@ketpsi/ui': src('ui'),
-      '@ketpsi/ui-charts': src('charts'),
-      '@ketpsi/ui-flow': src('flow'),
-      // Before @ketpsi/ui-forms, which would otherwise take its prefix.
-      '@ketpsi/ui-forms/authoring': fileURLToPath(new URL('packages/forms/src/authoring/index.ts', import.meta.url)),
-      '@ketpsi/ui-forms': src('forms'),
+      '@ketpsi-net/ui-core': src('core'),
+      '@ketpsi-net/ui-locale-fa': src('locale-fa'),
+      '@ketpsi-net/ui-locale-ar': src('locale-ar'),
+      '@ketpsi-net/ui-theme-base': src('theme-base'),
+      '@ketpsi-net/ui-theme-bootstrap': src('theme-bootstrap'),
+      '@ketpsi-net/ui-theme-fluent': src('theme-fluent'),
+      '@ketpsi-net/ui-theme-material': src('theme-material'),
+      '@ketpsi-net/ui': src('ui'),
+      '@ketpsi-net/ui-charts': src('charts'),
+      '@ketpsi-net/ui-flow': src('flow'),
+      // Before @ketpsi-net/ui-forms, which would otherwise take its prefix.
+      '@ketpsi-net/ui-forms/authoring': fileURLToPath(new URL('packages/forms/src/authoring/index.ts', import.meta.url)),
+      '@ketpsi-net/ui-forms': src('forms'),
     },
   },
   test: {

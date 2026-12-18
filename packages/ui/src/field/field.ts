@@ -1,4 +1,4 @@
-import { addIdReference, ensureId, formatText, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange } from '@ketpsi/ui-core';
+import { addIdReference, ensureId, formatText, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange } from '@ketpsi-net/ui-core';
 import { FieldBubble } from './field-bubble';
 import { FieldAdornments } from './adornments';
 import { showLocalDigits, showsLocalDigits } from './local-digits';

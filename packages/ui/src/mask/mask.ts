@@ -16,7 +16,7 @@ import {
   type KpFormValueProvider,
   type KpMaskDefinition,
   type KpMaskSlot,
-} from '@ketpsi/ui-core';
+} from '@ketpsi-net/ui-core';
 
 const ERROR_SOURCE = 'kp-mask';
 

@@ -1,10 +1,10 @@
-# @ketpsi/ui-angular
+# @ketpsi-net/ui-angular
 
-The Angular adapter of KetPsi.UI. `provideKetPsiUi()` installs the components, locale, theme and lookups for an Angular app, `KpValueAccessor` binds Angular forms to `kp-number`, `kp-date` and `kp-lookup` with typed values, `KpListValueAccessor` binds them to `kp-list`, `KpFieldValidation` shows Angular validator errors in `kp-field` (`KpForms` imports all three), and `KpToast`, `KpMessageBox` and `KpModal` give Angular code the feedback services (toast, message box, dialog with a component). It depends on [@ketpsi/ui-core](../../../../core/doc/README.md) and [@ketpsi/ui](../../../../ui/doc/README.md); they never depend on it.
+The Angular adapter of KetPsi.UI. `provideKetPsiUi()` installs the components, locale, theme and lookups for an Angular app, `KpValueAccessor` binds Angular forms to `kp-number`, `kp-date` and `kp-lookup` with typed values, `KpListValueAccessor` binds them to `kp-list`, `KpFieldValidation` shows Angular validator errors in `kp-field` (`KpForms` imports all three), and `KpToast`, `KpMessageBox` and `KpModal` give Angular code the feedback services (toast, message box, dialog with a component). It depends on [@ketpsi-net/ui-core](../../../../core/doc/README.md) and [@ketpsi-net/ui](../../../../ui/doc/README.md); they never depend on it.
 
 ## Rules
 - Follows the `angular` skill: attribute selectors, standalone, `inject()`, `provideAppInitializer`.
-- Only peer dependencies on `@angular/core`, `@angular/forms`, `@ketpsi/ui` and `@ketpsi/ui-core`; the only runtime dependency is `tslib`.
+- Only peer dependencies on `@angular/core`, `@angular/forms`, `@ketpsi-net/ui` and `@ketpsi-net/ui-core`; the only runtime dependency is `tslib`.
 - The adapter adds typed values and set-up; the controls stay native elements.
 
 ## Layout
@@ -37,7 +37,7 @@ The package lives in a separate Angular CLI workspace, `packages/angular`, which
 | [lib/kp-modal](lib/kp-modal.md) | `KpModal.open(Component, options)`, `injectDialogRef`, `KP_DIALOG_REF` |
 
 ## Decisions and why
-- **A separate Angular CLI workspace, not an npm workspace of the root.** Angular's compiler and `ng-packagr` require TypeScript 6.0, while the root uses TypeScript 7. The workspace links `@ketpsi/ui` and `@ketpsi/ui-core` with `file:` dependencies (`../ui`, `../core`), so the root must be built first (`npm run build`, then `npm run build:angular`).
+- **A separate Angular CLI workspace, not an npm workspace of the root.** Angular's compiler and `ng-packagr` require TypeScript 6.0, while the root uses TypeScript 7. The workspace links `@ketpsi-net/ui` and `@ketpsi-net/ui-core` with `file:` dependencies (`../ui`, `../core`), so the root must be built first (`npm run build`, then `npm run build:angular`).
 
 ## Commands
 From the repository root:

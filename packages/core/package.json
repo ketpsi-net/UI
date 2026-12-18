@@ -1,5 +1,5 @@
 {
-  "name": "@ketpsi/ui-core",
+  "name": "@ketpsi-net/ui-core",
   "version": "0.1.0",
   "description": "Core of KetPsi.UI: attribute behavior registry, plugin API, locale and text helpers. No framework dependency.",
   "license": "MIT",

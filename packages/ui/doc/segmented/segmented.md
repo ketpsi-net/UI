@@ -1,5 +1,5 @@
 # segmented.ts / segmented.css
-[Source](../../src/segmented/segmented.ts) · [Styles](../../src/segmented/segmented.css) · Package: @ketpsi/ui
+[Source](../../src/segmented/segmented.ts) · [Styles](../../src/segmented/segmented.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-segmented` shows the radios or checkboxes of a group as a row of joined buttons. It replaces PrimeNG's `p-selectButton` and `p-toggleButton`: a choice between a few options in a form, a view switch, or a list filter.

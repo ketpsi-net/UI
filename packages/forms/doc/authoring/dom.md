@@ -1,5 +1,5 @@
 # dom.ts
-[Source](../../src/authoring/dom.ts) · Package: @ketpsi/ui-forms
+[Source](../../src/authoring/dom.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 Turns a `KpHtmlNode` tree into DOM for a designer's canvas, and remembers which tree node each DOM element came from, so a click on the canvas selects the right node. This is the only authoring file that needs a DOM.

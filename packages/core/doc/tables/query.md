@@ -1,5 +1,5 @@
 # query.ts
-[Source](../../src/tables/query.ts) · Package: @ketpsi/ui-core
+[Source](../../src/tables/query.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 The pure functions behind a client-side table ([table](table.md), load mode): reading a filter text, filtering, sorting, computing totals and formatting numbers. `KpDataTable` calls them ([data-table](../../../ui/doc/data-table/data-table.md)); they have no DOM and can be used alone.

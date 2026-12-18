@@ -1,5 +1,5 @@
 # menu-tree.ts
-[Source (ts)](../../src/menu/menu-tree.ts) · Package: @ketpsi/ui
+[Source (ts)](../../src/menu/menu-tree.ts) · Package: @ketpsi-net/ui
 
 ## Purpose
 `KpMenuTree`: the logic of nested menus, shared by [kp-menu](menu.md) and [kp-menubar](../menubar/menubar.md). It marks up submenus, opens and places them, keeps the chain of open submenus, and handles the keys and the hover that open and close them. The owner keeps everything else (choosing an item, closing the root, outside clicks).

@@ -163,7 +163,7 @@ export interface KpText {
   readonly filterName: string;
   readonly save: string;
   readonly removeSavedFilter: string;
-  /** `kp-flow` (@ketpsi/ui-flow): its role description, zoom buttons, port handles and announcements. `{from}`, `{to}`, `{port}` and `{node}` are replaced with names. */
+  /** `kp-flow` (@ketpsi-net/ui-flow): its role description, zoom buttons, port handles and announcements. `{from}`, `{to}`, `{port}` and `{node}` are replaced with names. */
   readonly flowDiagram: string;
   readonly zoomIn: string;
   readonly zoomOut: string;
@@ -252,7 +252,7 @@ function intlDefaults(code: string): Pick<KpLocale, 'dir' | 'digits' | 'firstDay
  * Defines a locale, which is also a plugin: `KetPsiUI.use(locale)` registers it (and its calendars) for switching,
  * and `KetPsiUI.locale = locale` makes it active. Only `code` is required: direction, digits, first day of the week
  * and weekday names come from the browser's `Intl` for that code, the calendar defaults to Gregorian, and any text
- * not given is English. Packages such as `@ketpsi/ui-locale-fa` are built with it, and so can an app's own locale.
+ * not given is English. Packages such as `@ketpsi-net/ui-locale-fa` are built with it, and so can an app's own locale.
  *
  * ```ts
  * export const de = defineLocale({ code: 'de-DE', text: { ok: 'OK', cancel: 'Abbrechen', yes: 'Ja', no: 'Nein' } });

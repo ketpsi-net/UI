@@ -1,5 +1,5 @@
 # kp-date-pipes.ts
-[Source](../../src/lib/kp-date-pipes.ts) · Package: @ketpsi/ui-angular
+[Source](../../src/lib/kp-date-pipes.ts) · Package: @ketpsi-net/ui-angular
 
 ## Purpose
 Two pipes that show dates in the active KetPsi locale: `kpDate` writes the date in the locale's calendar and digits (`۱۴۰۳/۰۵/۱۲` in Persian), `kpRelativeTime` says how long ago it is (`۳ ساعت پیش`). They are thin wrappers over `formatDate` and `formatRelativeTime` of [display](../../../../../core/doc/dates/display.md), which has the accepted inputs and options. Angular's own `date` pipe cannot write Persian or Hijri calendars.

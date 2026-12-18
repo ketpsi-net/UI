@@ -1,4 +1,4 @@
-import { defineTheme, type KpTheme } from '@ketpsi/ui-core';
+import { defineTheme, type KpTheme } from '@ketpsi-net/ui-core';
 import { installRipple } from './ripple';
 import css from './theme.css?inline';
 

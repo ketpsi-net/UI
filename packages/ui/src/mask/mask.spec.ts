@@ -1,5 +1,5 @@
-import { defineBehavior, en, flushBehaviors, getBehavior, getControlValue, registerMask, setLocale } from '@ketpsi/ui-core';
-import { fa } from '@ketpsi/ui-locale-fa';
+import { defineBehavior, en, flushBehaviors, getBehavior, getControlValue, registerMask, setLocale } from '@ketpsi-net/ui-core';
+import { fa } from '@ketpsi-net/ui-locale-fa';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { KpField } from '../field/field';
 import { KpMask } from './mask';

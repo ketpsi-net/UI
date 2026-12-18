@@ -1,4 +1,4 @@
-import { en, flushBehaviors } from '@ketpsi/ui-core';
+import { en, flushBehaviors } from '@ketpsi-net/ui-core';
 import { toast } from './toast';
 
 beforeEach(() => vi.useFakeTimers());

@@ -1,5 +1,5 @@
 # format.ts
-[Source](../src/format.ts) · Package: @ketpsi/ui-charts
+[Source](../src/format.ts) · Package: @ketpsi-net/ui-charts
 
 ## Purpose
 Number and date formats in the locale's language and the element's digits, and round axis steps. The charts use them; an app can use them for the figures around a chart (a stat tile's value, a percent).

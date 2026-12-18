@@ -6,7 +6,7 @@
  * Official lunar dates (Iran's, for example) come from moon sighting and differ from any formula by a day or two.
  * `configureHijri` shifts the calculation by whole days and takes the officially announced first days of months.
  */
-import { dayFromIso, type KpCalendar, type KpDateParts } from '@ketpsi/ui-core';
+import { dayFromIso, type KpCalendar, type KpDateParts } from '@ketpsi-net/ui-core';
 
 /** Day number (Julian Day Number) of 1 Muharram 1 AH in the tabular calendar. */
 const EPOCH = 1948439;

@@ -1,5 +1,5 @@
 # form-runtime.ts
-[Source](../src/form-runtime.ts) · Package: @ketpsi/ui-forms
+[Source](../src/form-runtime.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 `KpFormRuntime` (`kp-form-module`, on `<form>`): runs a form from its markup and, when one is registered under the attribute's name, its code. It reacts to edits, keeps computed fields, conditions and rules up to date, runs actions and shows errors.

@@ -1,5 +1,5 @@
 # sparkline.ts
-[Source](../src/sparkline.ts) · Package: @ketpsi/ui-charts
+[Source](../src/sparkline.ts) · Package: @ketpsi-net/ui-charts
 
 ## Purpose
 `kp-sparkline`: the shape of a trend as a line as wide as its host, for a stat tile. It has no axes and no values (the tile's figure carries the number), so it is hidden from screen readers.

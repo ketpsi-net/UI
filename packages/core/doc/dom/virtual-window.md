@@ -1,5 +1,5 @@
 # virtual-window.ts
-[Source](../../src/dom/virtual-window.ts) · Package: @ketpsi/ui-core
+[Source](../../src/dom/virtual-window.ts) · Package: @ketpsi-net/ui-core
 
 ## Purpose
 `KpVirtualWindow` renders only the rows near the viewport of a long list (windowing, "virtual scrolling"), so thousands of rows stay fast. Used by [kp-list](../../../ui/doc/list/list.md), the popup of [kp-lookup](../../../ui/doc/lookup/lookup.md) and [kp-data-table](../../../ui/doc/data-table/data-table.md).

@@ -1,5 +1,5 @@
 # kp-rating-value-accessor.ts
-[Source](../../src/lib/kp-rating-value-accessor.ts) · Package: @ketpsi/ui-angular
+[Source](../../src/lib/kp-rating-value-accessor.ts) · Package: @ketpsi-net/ui-angular
 
 ## Purpose
 `KpRatingValueAccessor` binds `formControlName`, `formControl` and `ngModel` to a whole `kp-rating` group ([rating](../../../../../ui/doc/rating/rating.md)). The control gets the chosen star as a `number`, or `null` when the rating is cleared. Part of `KpForms`.

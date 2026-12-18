@@ -1,5 +1,5 @@
 {
-  "name": "@ketpsi/ui-theme-bootstrap",
+  "name": "@ketpsi-net/ui-theme-bootstrap",
   "version": "0.1.0",
   "description": "KetPsi.UI Bootstrap theme: the --kp-* design tokens with Bootstrap values, light and dark.",
   "license": "MIT",
@@ -41,7 +41,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.1.0"
+    "@ketpsi-net/ui-core": "^0.1.0"
   },
   "publishConfig": {
     "access": "public"

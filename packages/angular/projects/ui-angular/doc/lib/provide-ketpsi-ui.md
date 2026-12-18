@@ -1,12 +1,12 @@
 # provide-ketpsi-ui.ts
-[Source](../../src/lib/provide-ketpsi-ui.ts) · Package: @ketpsi/ui-angular
+[Source](../../src/lib/provide-ketpsi-ui.ts) · Package: @ketpsi-net/ui-angular
 
 ## Purpose
 Installs KetPsi.UI in an Angular app from `app.config.ts`: the components, extra plugins (locales and themes to switch between), the locale, the theme and the lookups. Without it the app would call `KetPsiUI.use(...)` by hand and could not use Angular services (such as `HttpClient`) inside lookups.
 
 ```ts
-import { fa } from '@ketpsi/ui-locale-fa';
-import { materialTheme } from '@ketpsi/ui-theme-material';
+import { fa } from '@ketpsi-net/ui-locale-fa';
+import { materialTheme } from '@ketpsi-net/ui-theme-material';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -43,7 +43,7 @@ export const appConfig: ApplicationConfig = {
 ## Decisions and why
 - **Lookups are factories, run in the injection context.** A lookup usually loads from an API; a factory can `inject(HttpClient)` (or any service) and close over it, which a plain object could not.
 - **The factory runs inside an app initializer.** Registration happens at start-up, before the first render in the usual case, and the registry replaces a name that is registered again, so tests that create the app repeatedly work ([lookup](../../../../../core/doc/lookups/lookup.md)).
-- **The `@ketpsi/ui` components are always installed.** An Angular app that uses this package wants the components; extra plugins are added to them.
+- **The `@ketpsi-net/ui` components are always installed.** An Angular app that uses this package wants the components; extra plugins are added to them.
 - **Locales and themes are plain plugins, so they go in `plugins` too.** List `fa`, `ar` or several themes there to register them for a language or theme picker; `locale` and `theme` choose the active ones.
 - **The theme is applied to the injected `DOCUMENT`,** like `lang` and `dir`, so it also works for server rendering.
 - **`lang` and `dir` are applied by default with a locale.** The locale already says the direction; the option exists for apps that manage the document themselves. It uses the injected `DOCUMENT`, which also works for server rendering.

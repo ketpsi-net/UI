@@ -1,11 +1,11 @@
-// Builds, tests and publishes every @ketpsi package to npm, in dependency order.
+// Builds, tests and publishes every @ketpsi-net package to npm, in dependency order.
 //
 //   npm run release                  publish the current versions
 //   npm run release -- --dry-run     build, test and show each tarball; publish nothing
 //   npm run release -- --tag next    publish under a dist-tag other than "latest" (use it for prereleases)
 //
 // A package whose version is already on the registry is skipped, so a release that stopped halfway can be run again.
-// Needs `npm login` (or a token in .npmrc) with publish rights on the @ketpsi scope.
+// Needs `npm login` (or a token in .npmrc) with publish rights on the @ketpsi-net scope.
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';

@@ -1,5 +1,5 @@
 # write.ts
-[Source](../../src/authoring/write.ts) · Package: @ketpsi/ui-forms
+[Source](../../src/authoring/write.ts) · Package: @ketpsi-net/ui-forms
 
 ## Purpose
 Writes a `KpHtmlNode` tree back as tidy HTML, so a designer's save is readable and a person and the designer can take turns editing `form.html`.

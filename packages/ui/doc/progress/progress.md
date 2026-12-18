@@ -1,5 +1,5 @@
 # progress.css
-[Source (css)](../../src/progress/progress.css) · Package: @ketpsi/ui
+[Source (css)](../../src/progress/progress.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 CSS-only `<progress kp-progress>`: the native progress bar, styled. There is no behavior class and nothing to register.

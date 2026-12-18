@@ -1,5 +1,5 @@
 # tristate.ts
-[Source](../../src/tristate/tristate.ts) · Package: @ketpsi/ui
+[Source](../../src/tristate/tristate.ts) · Package: @ketpsi-net/ui
 
 ## Purpose
 `kp-tristate`: a checkbox with a third state, for yes / no / either filters (PrimeNG's `p-triStateCheckbox`). Search forms use it for filters such as "has changes" or "has attachments".

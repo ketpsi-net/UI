@@ -1,10 +1,10 @@
-# @ketpsi/ui-locale-ar
+# @ketpsi-net/ui-locale-ar
 
-Arabic for KetPsi.UI: the `ar` locale and the Hijri (lunar) calendar. It is a plugin on top of [@ketpsi/ui-core](../../core/doc/README.md); the core ships only `en`. Its only runtime dependency is the core.
+Arabic for KetPsi.UI: the `ar` locale and the Hijri (lunar) calendar. It is a plugin on top of [@ketpsi-net/ui-core](../../core/doc/README.md); the core ships only `en`. Its only runtime dependency is the core.
 
 ```ts
-import { KetPsiUI } from '@ketpsi/ui-core';
-import { ar } from '@ketpsi/ui-locale-ar';
+import { KetPsiUI } from '@ketpsi-net/ui-core';
+import { ar } from '@ketpsi-net/ui-locale-ar';
 
 KetPsiUI.use(ar);
 KetPsiUI.locale = ar;

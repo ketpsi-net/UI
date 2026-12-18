@@ -1,5 +1,5 @@
 # tree.ts / tree.css
-[Source (ts)](../../src/tree/tree.ts) · [Source (css)](../../src/tree/tree.css) · Package: @ketpsi/ui
+[Source (ts)](../../src/tree/tree.ts) · [Source (css)](../../src/tree/tree.css) · Package: @ketpsi-net/ui
 
 ## Purpose
 `<ul kp-tree>` (`KpTree`): a tree view (ARIA tree) made of nested lists, for hierarchies such as an account chart. An `li` with a nested `ul` (or `ol`) is a branch; the `li`'s first element, or its text, is the label. `tree.css` also styles [kp-list](../list/list.md).

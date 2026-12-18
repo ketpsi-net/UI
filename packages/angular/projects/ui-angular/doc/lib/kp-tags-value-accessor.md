@@ -1,5 +1,5 @@
 # kp-tags-value-accessor.ts
-[Source](../../src/lib/kp-tags-value-accessor.ts) · Package: @ketpsi/ui-angular
+[Source](../../src/lib/kp-tags-value-accessor.ts) · Package: @ketpsi-net/ui-angular
 
 ## Purpose
 `KpTagsValueAccessor` binds `formControlName`, `formControl` and `ngModel` to a `kp-tags` select ([tags](../../../../../ui/doc/tags/tags.md)) as a `string[]`, the way PrimeNG's `p-chips` is bound. Part of `KpForms`.
