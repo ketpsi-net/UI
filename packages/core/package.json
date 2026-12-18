@@ -6,12 +6,12 @@
   "author": "KetPsi",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ketpsi-net/KetPsi.UI.git",
+    "url": "git+https://github.com/ketpsi-net/UI.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/ketpsi-net/KetPsi.UI/tree/dev/packages/core#readme",
+  "homepage": "https://github.com/ketpsi-net/UI/tree/dev/packages/core#readme",
   "bugs": {
-    "url": "https://github.com/ketpsi-net/KetPsi.UI/issues"
+    "url": "https://github.com/ketpsi-net/UI/issues"
   },
   "keywords": [
     "ketpsi",
