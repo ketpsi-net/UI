@@ -1209,7 +1209,8 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         if (column.id === treeColumn && place) this.#treeCell(td, place.level, place.expandable && tree!.hasChildren(row), place.expanded);
         td.style.textAlign = alignOf(column.column);
         // A date and its time read left to right as one run; on an RTL page the space between them would flip the order.
-        if (column.column.type === 'date') td.style.direction = 'ltr';
+        // `dir`, not CSS `direction`, so the date editor and its calendar button (which follow `:dir()`) agree too.
+        if (column.column.type === 'date') td.dir = 'ltr';
         td.dataset['column'] = column.id;
         if (canEdit) td.setAttribute('aria-readonly', 'false');
         else if (editable) td.setAttribute('aria-readonly', 'true');
