@@ -1208,6 +1208,8 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         if (rolledUp) td.setAttribute('data-rollup', '');
         if (column.id === treeColumn && place) this.#treeCell(td, place.level, place.expandable && tree!.hasChildren(row), place.expanded);
         td.style.textAlign = alignOf(column.column);
+        // A date and its time read left to right as one run; on an RTL page the space between them would flip the order.
+        if (column.column.type === 'date') td.style.direction = 'ltr';
         td.dataset['column'] = column.id;
         if (canEdit) td.setAttribute('aria-readonly', 'false');
         else if (editable) td.setAttribute('aria-readonly', 'true');
@@ -2444,9 +2446,16 @@ function focusFirst(element: HTMLElement): void {
   (element.matches(selector) ? element : (element.querySelector<HTMLElement>(selector) ?? element)).focus();
 }
 
+/**
+ * The column's `text-align`. A date reads left to right in every language (۱۴۰۳/۰۵/۱۲), so a date column lines up on the
+ * left on RTL pages too, like the kp-date input; numbers sit at the end of the line.
+ */
 function alignOf<T>(column: KpColumn<T>): string {
-  const align = column.align ?? (column.type === 'number' ? 'end' : column.type === 'boolean' ? 'center' : 'start');
-  return align;
+  if (column.align) return column.align;
+  if (column.type === 'number') return 'end';
+  if (column.type === 'boolean') return 'center';
+  if (column.type === 'date') return 'left';
+  return 'start';
 }
 
 function sameValue(left: unknown, right: unknown): boolean {

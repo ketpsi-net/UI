@@ -39,7 +39,7 @@ The value comes from `field` (a key of the row), or from `value(row)` for a comp
 | `number` | `{ precision?, grouping? }`: digits after the decimal mark (default: as many as the value has), thousands grouping (default `true`) |
 | `format(value, row)` | Text for the cell instead of the default for the type |
 | `width` | CSS pixels; without it the browser sizes the column |
-| `align` | `start`, `center`, `end`; default `end` for numbers, `center` for booleans, `start` otherwise |
+| `align` | `start`, `center`, `end`; default `end` for numbers, `center` for booleans, left for dates (in every language, as a date reads left to right), `start` otherwise |
 | `sortable` | Default `true` |
 | `filter` | A `KpFilterOperator`, or `false` for no filter box. Default `contains` for text and lookups, `equal` for the other types |
 | `hidden` | Starts hidden; the column chooser can show it |
