@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-theme-material",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "KetPsi.UI Material theme: the --kp-* design tokens with Material values, light and dark, Material motion and an optional press ripple.",
   "license": "MIT",
   "author": "KetPsi",
@@ -41,7 +41,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.1.0"
+    "@ketpsi/ui-core": "^0.1.1"
   },
   "publishConfig": {
     "access": "public",

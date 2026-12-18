@@ -1,5 +1,12 @@
 # KetPsi.UI — Release Notes
 
+## 0.1.1
+
+- Number inputs sit at the end of the line, like number columns in `kp-data-table`: on the left in Persian and Arabic, with room kept for a suffix.
+- Date, time and mask inputs, and date columns in `kp-data-table` (also while editing), read left to right and line up on the left in every language.
+- A double click on an editable `kp-data-table` cell starts editing it, like Enter and F2.
+- The packages are published from GitHub Actions with npm trusted publishing and provenance; `@ketpsi/ui-angular` no longer ships a stray `.package-files` file.
+
 ## 0.1.0
 
 First public release. Every component is a `kp-*` attribute on a native HTML element, with no framework dependency.
