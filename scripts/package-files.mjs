@@ -8,7 +8,9 @@
 // doc/ when it is not packageDir (the Angular build output); doc/ is then copied in too. A README.md or LICENSE the
 // package already has is kept. Relative links in doc/README.md are rewritten to work from the package root; links to
 // files outside the package become plain text, because those files are not in the tarball.
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,7 +18,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const [command, packageArg = '.', sourceArg] = process.argv.slice(2);
 const packageDir = resolve(packageArg);
 const sourceDir = resolve(sourceArg ?? packageDir);
-const record = join(packageDir, '.package-files');
+// The list of added files lives outside the package, so it can never end up in the tarball (a folder without a
+// `files` field, like the Angular build output, would pack it).
+const record = join(tmpdir(), 'ketpsi-package-files', `${createHash('sha256').update(packageDir).digest('hex').slice(0, 16)}.txt`);
 
 if (command === 'add') {
   const added = [];
@@ -34,6 +38,7 @@ if (command === 'add') {
     cpSync(join(sourceDir, 'doc'), join(packageDir, 'doc'), { recursive: true });
     added.push('doc');
   }
+  mkdirSync(dirname(record), { recursive: true });
   writeFileSync(record, added.join('\n'));
 } else if (command === 'remove') {
   if (existsSync(record)) {
