@@ -22,7 +22,7 @@ Hosts: `input`. Attribute: `kp-mask`, also watching `transform`.
 5. **Value:** `formValue` (read by `getFormValue` and Angular) and the submitted `FormData` entry are the typed characters with Latin digits; with `keepLiterals` they keep the literals. `setValue(text)` sets it from code.
 6. **Errors:** through `setCustomError(input, 'kp-mask', …)`: an empty input has none (leave that to `required`); an unfinished value gets the locale's `maskIncomplete`; a finished one gets the mask's `validate` result (`false` gives the locale's `invalid`). `kp-field` shows the message.
 
-The CSS makes a masked input read left to right (like `kp-number`) while aligning to the page's side; an input with its own `dir` keeps it.
+The CSS makes a masked input read left to right and line up on the left in every language, on RTL pages too (like `kp-date` and `kp-time`); an input with its own `dir` keeps it.
 
 `complete` tells whether every place is filled; `definition` is the mask in use.
 

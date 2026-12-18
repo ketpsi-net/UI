@@ -1,13 +1,12 @@
-/* <input kp-date>, the calendar button after it, and the calendar popup. */
+/*
+ * <input kp-date>, the calendar button after it, and the calendar popup. A date reads left to right in every language
+ * (۱۴۰۳/۰۵/۱۲), so the field also lines up on the left, on RTL pages too.
+ */
 
 :where(input[kp-date]) {
   direction: ltr;
   text-align: left;
   font-variant-numeric: tabular-nums;
-}
-
-:where(input[kp-date]:dir(rtl)) {
-  text-align: right;
 }
 
 /*

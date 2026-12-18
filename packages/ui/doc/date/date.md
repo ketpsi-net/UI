@@ -51,7 +51,7 @@ Validation (`#validate`) sets custom validity under the source `kp-date` ([custo
 Choosing a day in the popup writes the text, closes the popup and dispatches `input` and `change` (bubbling). With `time` the popup stays open after a day is picked and keeps the time; each change in its time fields writes the value and dispatches `input` and `change` too (a time set before a day applies to today). Its Now button picks the current day and time and closes it ([date-picker](date-picker.md)). `disconnected()` destroys the picker and clears the custom validity.
 
 ### CSS
-The input is `direction: ltr`, `text-align: left` (right in RTL) with tabular digits, and has room at its inline end for the calendar button (`[kp-date-trigger]`), which is pulled over the input, also inside a `kp-field`.
+The input is `direction: ltr` and `text-align: left` in every language (a date reads left to right, so it lines up on the left on RTL pages too) with tabular digits, and has room at its inline end for the calendar button (`[kp-date-trigger]`), which is pulled over the input, also inside a `kp-field`.
 
 ## Decisions and why
 - **The value is Gregorian ISO; Jalali and Hijri are display and typing only.** Stated in the source header: servers and forms never see Jalali.

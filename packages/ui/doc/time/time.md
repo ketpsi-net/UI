@@ -35,7 +35,7 @@ Members: `formValue` / `value` (`HH:mm`, `HH:mm:ss` or `null`), `seconds` (secon
 
 Validation uses `setCustomError(host, 'kp-time', …)`: `invalidTime` for text that isn't a time, then `min` and `max`. An empty field is left to `required`.
 
-CSS: the input reads left to right (`direction: ltr`, tabular digits) but lines up with the page's reading side, like `kp-number` and `kp-mask`. An input with its own `dir` keeps it.
+CSS: the input reads left to right (`direction: ltr`, tabular digits) and lines up on the left in every language, on RTL pages too, like `kp-date` and `kp-mask`. An input with its own `dir` keeps it.
 
 ## Decisions and why
 - **A text input, not `<input type="time">`.** The native time input shows the browser's own digits and 12/24-hour format, can't show Persian digits, and looks different in every browser.
