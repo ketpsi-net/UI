@@ -38,6 +38,25 @@ A UI component library in plain TypeScript, HTML and CSS with no framework depen
 
 ---
 
+## Install
+
+```sh
+npm install @ketpsi/ui-core @ketpsi/ui
+```
+
+Add the theme, locale, chart, flow, forms or Angular packages you use. They all share one version.
+
+### Behind an npm mirror
+
+If your npm reads from a private mirror (Nexus, Artifactory, Verdaccio) that doesn't carry the `@ketpsi` packages, fetch only that scope from the public registry. Add both lines to the project's `.npmrc`:
+
+```ini
+@ketpsi:registry=https://registry.npmjs.org/
+replace-registry-host=never
+```
+
+Without `replace-registry-host=never`, npm rewrites the npmjs.org download links in the lockfile to the mirror's address, and the install fails with 404.
+
 ## Quick start
 
 Register the components and load the styles. The components carry default `--kp-*` token values, so they look right with no theme:
