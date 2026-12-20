@@ -1,0 +1,187 @@
+/*
+ * Styles of @ketpsi/ui-code, in the same layers as @ketpsi/ui: tokens in kp.tokens (a theme can set them from
+ * kp.theme), the block in kp.components. Code always reads left to right, also on right-to-left pages.
+ * Syntax colours use ::highlight(), which only takes colours and decorations, so comments are not italic.
+ */
+@layer kp.tokens, kp.components, kp.theme;
+
+@layer kp.tokens {
+  :root {
+    --kp-code-background: var(--kp-color-surface-variant, light-dark(#f6f7f9, #1b1d21));
+    --kp-code-color: var(--kp-color-on-surface, light-dark(#24292f, #d4d7dd));
+    --kp-code-border-color: var(--kp-color-outline-variant, light-dark(#dde1e6, #30343a));
+    --kp-code-radius: var(--kp-radius-md, 8px);
+    --kp-code-font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --kp-code-font-size: 0.875rem;
+    --kp-code-line-height: 1.6;
+    --kp-code-padding-block: 0.75rem;
+    --kp-code-padding-inline: 1rem;
+    --kp-code-tab-size: 4;
+    --kp-code-gutter-color: light-dark(#656b73, #969ca4);
+
+    --kp-code-comment: light-dark(#626a73, #949ca6);
+    --kp-code-keyword: light-dark(#a626a4, #c87dde);
+    --kp-code-string: light-dark(#387435, #98c379);
+    --kp-code-number: light-dark(#8c6001, #d19a66);
+    --kp-code-constant: light-dark(#8c6001, #d19a66);
+    --kp-code-type: light-dark(#9c5b00, #e5c07b);
+    --kp-code-function: light-dark(#2f5fd0, #61afef);
+    --kp-code-tag: light-dark(#c4362a, #e47d85);
+    --kp-code-attribute: light-dark(#8c6001, #d19a66);
+    --kp-code-property: light-dark(#c4362a, #e47d85);
+    --kp-code-variable: light-dark(#c4362a, #e47d85);
+    --kp-code-regex: light-dark(#0e7490, #56b6c2);
+    --kp-code-meta: light-dark(#0e7490, #56b6c2);
+    --kp-code-operator: light-dark(#0e7490, #56b6c2);
+    --kp-code-punctuation: var(--kp-code-color);
+  }
+}
+
+@layer kp.components {
+  :where(pre[kp-code]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    margin: 0;
+    overflow: auto;
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
+    color: var(--kp-code-color);
+    background-color: var(--kp-code-background);
+    border: 1px solid var(--kp-code-border-color);
+    border-radius: var(--kp-code-radius);
+    font-family: var(--kp-code-font-family);
+    font-size: var(--kp-code-font-size);
+    line-height: var(--kp-code-line-height);
+    tab-size: var(--kp-code-tab-size);
+    /* Code shows what was typed: no `=>` drawn as an arrow. */
+    font-variant-ligatures: none;
+  }
+
+  :where(pre[kp-code][line-numbers]) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  :where(pre[kp-code] > code) {
+    grid-row: 1;
+    grid-column: -2;
+    display: block;
+    overflow-x: auto;
+    padding: var(--kp-code-padding-block) var(--kp-code-padding-inline);
+    font: inherit;
+    color: inherit;
+    background: none;
+    white-space: pre;
+  }
+
+  /* Wrapping would break the line numbers, so it only applies without them. */
+  :where(pre[kp-code][wrap]:not([line-numbers]) > code) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  :where(pre[kp-code] > [kp-code-gutter]) {
+    grid-row: 1;
+    grid-column: 1;
+    padding-block: var(--kp-code-padding-block);
+    padding-inline: var(--kp-code-padding-inline) calc(var(--kp-code-padding-inline) * 0.75);
+    color: var(--kp-code-gutter-color);
+    text-align: right;
+    white-space: pre;
+    user-select: none;
+    border-inline-end: 1px solid var(--kp-code-border-color);
+  }
+
+  :where(pre[kp-code] > [kp-code-copy]) {
+    grid-row: 1;
+    grid-column: -2;
+    justify-self: end;
+    align-self: start;
+    position: sticky;
+    top: 0;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    margin: 0.375rem;
+    padding: 0;
+    color: var(--kp-code-gutter-color);
+    background-color: var(--kp-code-background);
+    border: 1px solid var(--kp-code-border-color);
+    border-radius: calc(var(--kp-code-radius) * 0.75);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity var(--kp-motion-fast, 120ms) ease;
+  }
+
+  :where(pre[kp-code]:hover > [kp-code-copy], pre[kp-code] > [kp-code-copy]:focus-visible, pre[kp-code] > [kp-code-copy][data-copied]) {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    :where(pre[kp-code] > [kp-code-copy]) {
+      opacity: 1;
+    }
+  }
+
+  :where(pre[kp-code] > [kp-code-copy]:hover) {
+    color: var(--kp-code-color);
+  }
+
+  :where(pre[kp-code] > [kp-code-copy]:focus-visible) {
+    outline: 2px solid var(--kp-color-primary, light-dark(#1f6feb, #5a9bff));
+    outline-offset: 1px;
+  }
+
+  :where(pre[kp-code] > [kp-code-copy] svg) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    grid-area: 1 / 1;
+  }
+
+  :where(pre[kp-code] > [kp-code-copy]:not([data-copied]) [data-icon='copied']),
+  :where(pre[kp-code] > [kp-code-copy][data-copied] [data-icon='copy']) {
+    display: none;
+  }
+
+  :where(pre[kp-code] > [kp-code-copy][data-copied]) {
+    color: var(--kp-color-success, light-dark(#1a7f37, #3fb950));
+  }
+
+  :where(pre[kp-code] > [kp-code-status]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(pre[kp-code] > [kp-code-copy]) {
+      transition: none;
+    }
+  }
+}
+
+::highlight(kp-code-comment) { color: var(--kp-code-comment); }
+::highlight(kp-code-keyword) { color: var(--kp-code-keyword); }
+::highlight(kp-code-string) { color: var(--kp-code-string); }
+::highlight(kp-code-number) { color: var(--kp-code-number); }
+::highlight(kp-code-constant) { color: var(--kp-code-constant); }
+::highlight(kp-code-type) { color: var(--kp-code-type); }
+::highlight(kp-code-function) { color: var(--kp-code-function); }
+::highlight(kp-code-tag) { color: var(--kp-code-tag); }
+::highlight(kp-code-attribute) { color: var(--kp-code-attribute); }
+::highlight(kp-code-property) { color: var(--kp-code-property); }
+::highlight(kp-code-variable) { color: var(--kp-code-variable); }
+::highlight(kp-code-regex) { color: var(--kp-code-regex); }
+::highlight(kp-code-meta) { color: var(--kp-code-meta); }
+::highlight(kp-code-operator) { color: var(--kp-code-operator); }
+::highlight(kp-code-punctuation) { color: var(--kp-code-punctuation); }

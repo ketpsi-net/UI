@@ -13,6 +13,7 @@
     "packages/ui",
     "packages/charts",
     "packages/flow",
+    "packages/code",
     "packages/forms"
   ],
   "scripts": {

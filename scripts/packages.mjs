@@ -10,6 +10,7 @@ export const workspaces = [
   { name: '@ketpsi/ui', dir: 'packages/ui' },
   { name: '@ketpsi/ui-charts', dir: 'packages/charts' },
   { name: '@ketpsi/ui-flow', dir: 'packages/flow' },
+  { name: '@ketpsi/ui-code', dir: 'packages/code' },
   { name: '@ketpsi/ui-forms', dir: 'packages/forms' },
 ];
 

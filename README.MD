@@ -26,6 +26,7 @@ A UI component library in plain TypeScript, HTML and CSS with no framework depen
 | **[@ketpsi/ui](./packages/ui/doc/README.md)** | Available | Components (`kp-button`, `kp-field`, `kp-form`, `kp-number`, `kp-lookup` (also `multiple`), `kp-autocomplete`, `kp-icon`, `kp-prefix` / `kp-suffix` in `kp-field`, `kp-checkbox`, `kp-switch`, `kp-radio`, groups), the date and navigation components (`kp-date` with a calendar popup, `kp-tabs`, `kp-toolbar`, `kp-menu` and context menu, `kp-breadcrumb`, `kp-pagination`, `kp-stepper`, CSS-only `kp-card`, `kp-fieldset`, `kp-accordion`), the data components (`kp-data-table`, `kp-list`, `kp-tree`) and the feedback components (`kp-dialog` and `openDialog`, also as a drawer, `messageBox`, `kp-toast-region` and `toast`, `kp-tooltip`, `kp-spinner`, `kp-progress`, `kp-alert`, `kp-badge`, `kp-timeline`, `kp-divider`, `kp-avatar`, `kp-tristate`, `kp-overlay`, `kp-loading` and `withLoading`, CSS-only `kp-empty`), the application frame `kp-app-shell`, `kp-filter-bar` for lists, `kp-design` (design mode for a form builder's canvas), `kp-lookup` with `server-search`, and from phase 9 `kp-busy` (a progress ring, with `markBusy` and `withBusy`), `kp-slider`, `kp-range-slider`, `kp-time`, CSS-only `kp-grid`, richer `kp-card` (variants, accent, media, clickable, collapsible) and `kp-tooltip` (rich content, colors, triggers), with `styles.css` |
 | **[@ketpsi/ui-charts](./packages/charts/doc/README.md)** | Available | Optional charts: `kp-chart` (line, area, grouped and stacked columns and bars, donut, with legend, keyboard tooltip and a table view) and `kp-sparkline`, with eight color-blind-safe series colors for light and dark; following the theme, the reading direction and the page's digits |
 | **[@ketpsi/ui-flow](./packages/flow/doc/README.md)** | Available | Optional flow diagram canvas: `kp-flow` places the app's own node elements, draws connections between their ports, pans, zooms, moves, connects and deletes with mouse and keyboard, adds a step after an open port, inserts one into a connection, fans out to several nodes and into named inputs, shows a minimap and issues, and lays flows out in layers with no dependency; following the theme and the reading direction |
+| **[@ketpsi/ui-code](./packages/code/doc/README.md)** | Available | Optional code blocks: `pre[kp-code]` with syntax colours from its own small tokenizer (no other dependency), a copy button and line numbers; the code stays plain text, coloured with the CSS Custom Highlight API. Languages are separate entries: `@ketpsi/ui-code/web` (HTML, CSS, JavaScript, TypeScript), `/json` and `/csharp`; `defineLanguage` adds more |
 | **[@ketpsi/ui-forms](./packages/forms/doc/README.md)** | Available | Forms written as a folder of HTML, CSS and TS: `<form kp-form-module>` runs computed fields, conditions, rules and web API actions from `data-*` attributes with a safe expression language (never `eval`'d), and an optional `defineFormModule` module for the rest; server field errors show under their fields. The subpath `@ketpsi/ui-forms/authoring` has the parser, checker, writer, canvas helpers and component catalog for a visual designer or a server ([docs](./packages/forms/doc/authoring/README.md)) |
 | **[@ketpsi/ui-locale-fa](./packages/locale-fa/doc/README.md)** | Available | The Persian locale plugin (`fa`: fa-IR, rtl, Persian digits, Saturday first, Persian texts) and the Persian (Jalali) calendar |
 | **[@ketpsi/ui-locale-ar](./packages/locale-ar/doc/README.md)** | Available | The Arabic locale plugin (`ar`: rtl, Arabic-Indic digits, Saturday first, Arabic texts) and the Hijri (lunar) calendar with `configureHijri` |
@@ -44,7 +45,7 @@ A UI component library in plain TypeScript, HTML and CSS with no framework depen
 npm install @ketpsi/ui-core @ketpsi/ui
 ```
 
-Add the theme, locale, chart, flow, forms or Angular packages you use. They all share one version.
+Add the theme, locale, chart, flow, code, forms or Angular packages you use. They all share one version.
 
 ### Behind an npm mirror
 
@@ -159,7 +160,7 @@ Requirements: Node with npm, TypeScript 7 at the root (target and lib `ES2024`, 
 
 ## Publishing to npm
 
-Every package is published on its own under the `@ketpsi` scope: `@ketpsi/ui-core`, `@ketpsi/ui-locale-fa`, `@ketpsi/ui-locale-ar`, `@ketpsi/ui`, `@ketpsi/ui-charts`, `@ketpsi/ui-flow`, `@ketpsi/ui-forms`, `@ketpsi/ui-theme-base`, `-bootstrap`, `-fluent`, `-material` and `@ketpsi/ui-angular`. They share one version.
+Every package is published on its own under the `@ketpsi` scope: `@ketpsi/ui-core`, `@ketpsi/ui-locale-fa`, `@ketpsi/ui-locale-ar`, `@ketpsi/ui`, `@ketpsi/ui-charts`, `@ketpsi/ui-flow`, `@ketpsi/ui-code`, `@ketpsi/ui-forms`, `@ketpsi/ui-theme-base`, `-bootstrap`, `-fluent`, `-material` and `@ketpsi/ui-angular`. They share one version.
 
 ```bash
 npm login                          # once; needs publish rights on the @ketpsi scope
@@ -193,6 +194,7 @@ Version 0.1.0: every package above is built, tested and documented, and not yet 
 | [packages/ui/doc](./packages/ui/doc/README.md) | `@ketpsi/ui` components and styles |
 | [packages/charts/doc](./packages/charts/doc/README.md) | `@ketpsi/ui-charts`: charts and sparklines |
 | [packages/flow/doc](./packages/flow/doc/README.md) | `@ketpsi/ui-flow`: the flow diagram canvas |
+| [packages/code/doc](./packages/code/doc/README.md) | `@ketpsi/ui-code`: code blocks and the tokenizer |
 | [packages/forms/doc](./packages/forms/doc/README.md) | `@ketpsi/ui-forms`: forms from HTML, CSS and TS |
 | [packages/locale-fa/doc](./packages/locale-fa/doc/README.md) | `@ketpsi/ui-locale-fa`: the Persian locale and calendar |
 | [packages/locale-ar/doc](./packages/locale-ar/doc/README.md) | `@ketpsi/ui-locale-ar`: the Arabic locale and the Hijri calendar |

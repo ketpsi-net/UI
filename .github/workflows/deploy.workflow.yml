@@ -35,6 +35,7 @@ jobs:
         packages/ui
         packages/charts
         packages/flow
+        packages/code
         packages/forms
         packages/angular/dist/ui-angular | node scripts/package-files.mjs add packages/angular/dist/ui-angular packages/angular/projects/ui-angular
 

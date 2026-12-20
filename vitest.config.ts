@@ -16,6 +16,11 @@ export default defineConfig({
       '@ketpsi/ui': src('ui'),
       '@ketpsi/ui-charts': src('charts'),
       '@ketpsi/ui-flow': src('flow'),
+      // The subpaths before @ketpsi/ui-code, which would otherwise take their prefix.
+      '@ketpsi/ui-code/web': fileURLToPath(new URL('packages/code/src/web/index.ts', import.meta.url)),
+      '@ketpsi/ui-code/json': fileURLToPath(new URL('packages/code/src/json/index.ts', import.meta.url)),
+      '@ketpsi/ui-code/csharp': fileURLToPath(new URL('packages/code/src/csharp/index.ts', import.meta.url)),
+      '@ketpsi/ui-code': src('code'),
       // Before @ketpsi/ui-forms, which would otherwise take its prefix.
       '@ketpsi/ui-forms/authoring': fileURLToPath(new URL('packages/forms/src/authoring/index.ts', import.meta.url)),
       '@ketpsi/ui-forms': src('forms'),
