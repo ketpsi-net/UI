@@ -178,6 +178,9 @@ export interface KpText {
   /** The connection tools. */
   readonly flowInsert: string;
   readonly flowRemoveConnection: string;
+  /** `pre[kp-code]` (@ketpsi/ui-code): its copy button, and what it says once copied. */
+  readonly codeCopy: string;
+  readonly codeCopied: string;
 }
 
 export interface KpLocale {
@@ -409,6 +412,8 @@ const englishText: KpText = {
   flowAddAfter: 'Add a step after {port}',
   flowInsert: 'Insert a step',
   flowRemoveConnection: 'Remove the connection',
+  codeCopy: 'Copy code',
+  codeCopied: 'Copied',
 };
 
 export const en: KpLocale & KpPlugin = defineLocale({

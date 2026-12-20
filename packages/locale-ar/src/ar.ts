@@ -164,5 +164,7 @@ export const ar = defineLocale({
     flowAddAfter: 'إضافة خطوة بعد {port}',
     flowInsert: 'إدراج خطوة',
     flowRemoveConnection: 'إزالة الاتصال',
+    codeCopy: 'نسخ الرمز',
+    codeCopied: 'تم النسخ',
   },
 });

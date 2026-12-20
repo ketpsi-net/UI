@@ -159,5 +159,7 @@ export const fa = defineLocale({
     flowAddAfter: 'افزودن مرحله بعد از {port}',
     flowInsert: 'درج مرحله',
     flowRemoveConnection: 'حذف اتصال',
+    codeCopy: 'کپی کد',
+    codeCopied: 'کپی شد',
   },
 });
