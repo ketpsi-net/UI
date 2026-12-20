@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-code",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Code blocks for KetPsi.UI: pre[kp-code] shows code with a copy button, line numbers and syntax colours from its own small tokenizer, with no other dependencies. Languages come as separate entries: web (HTML, CSS, JavaScript, TypeScript), JSON and C#; defineLanguage adds more.",
   "license": "MIT",
   "author": "KetPsi",
@@ -55,7 +55,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.1.1"
+    "@ketpsi/ui-core": "^0.1.2"
   },
   "publishConfig": {
     "access": "public",

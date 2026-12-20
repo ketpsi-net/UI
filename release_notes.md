@@ -1,5 +1,11 @@
 # KetPsi.UI — Release Notes
 
+## 0.1.2
+
+- New package `@ketpsi/ui-code`: `pre[kp-code]` shows code with syntax colours, a copy button and line numbers, and always reads left to right. Its own small tokenizer colours the code with no other dependency, and the text stays plain (CSS Custom Highlight API). Languages are separate entries, so an app loads only what it shows: `@ketpsi/ui-code/web` (HTML, CSS, JavaScript, TypeScript), `/json` and `/csharp`; `defineLanguage` adds more.
+- `@ketpsi/ui-core`, `@ketpsi/ui-locale-fa` and `@ketpsi/ui-locale-ar`: the copy texts for code blocks.
+- The README explains installing behind a private npm mirror.
+
 ## 0.1.1
 
 - Number inputs sit at the end of the line, like number columns in `kp-data-table`: on the left in Persian and Arabic, with room kept for a suffix.

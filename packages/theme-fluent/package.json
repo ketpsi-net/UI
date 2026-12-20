@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-theme-fluent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "KetPsi.UI Fluent theme: the --kp-* design tokens with Fluent 2 (Microsoft) values, light and dark.",
   "license": "MIT",
   "author": "KetPsi",
@@ -41,7 +41,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.1.1"
+    "@ketpsi/ui-core": "^0.1.2"
   },
   "publishConfig": {
     "access": "public",
