@@ -57,11 +57,36 @@ export class KpField extends KpBehavior<HTMLElement> {
   }
 
   override connected(): void {
-    const found = this.host.querySelector<FieldControl | HTMLElement>('input, select, textarea, [kp-list]');
-    if (!found) {
-      console.warn('KetPsi.UI: [kp-field] needs an <input>, <select>, <textarea> or [kp-list] inside it.', this.host);
+    const found = this.#findControl();
+    if (found) {
+      this.#setUp(found);
       return;
     }
+    // Another behavior on the field may make the control right after this one starts (`<fieldset kp-field kp-rating>`
+    // makes its radios), or a framework may render it a moment later: set up once it is there.
+    const observer = new MutationObserver(() => {
+      const later = this.#findControl();
+      if (!later || this.#control) return;
+      observer.disconnect();
+      this.#setUp(later);
+    });
+    observer.observe(this.host, { childList: true, subtree: true });
+    this.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    queueMicrotask(() => {
+      if (this.#control || this.signal.aborted) return;
+      const later = this.#findControl();
+      if (later) {
+        observer.disconnect();
+        this.#setUp(later);
+      } else console.warn('KetPsi.UI: [kp-field] needs an <input>, <select>, <textarea> or [kp-list] inside it.', this.host);
+    });
+  }
+
+  #findControl(): FieldControl | HTMLElement | null {
+    return this.host.querySelector<FieldControl | HTMLElement>('input, select, textarea, [kp-list]');
+  }
+
+  #setUp(found: FieldControl | HTMLElement): void {
     // A list takes part through its stand-in select, made now if the list hasn't made it yet.
     const isControl = (element: Element): element is FieldControl =>
       element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement;

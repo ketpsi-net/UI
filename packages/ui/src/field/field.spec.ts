@@ -1,5 +1,6 @@
 import { defineBehavior, en, flushBehaviors, getBehavior, getFormValue, setLocale } from '@ketpsi/ui-core';
 import { fa } from '@ketpsi/ui-locale-fa';
+import { KpRating } from '../rating/rating';
 import { KpField } from './field';
 
 beforeAll(() => defineBehavior(KpField));
@@ -350,5 +351,35 @@ describe('kp-field digits', () => {
     expect(code!.value).toBe('AB-12');
     mail!.value = 'a1@b.c';
     expect(mail!.value).toBe('a1@b.c');
+  });
+});
+
+describe('kp-field with a control made after it starts', () => {
+  it('sets up when kp-rating on the same fieldset makes its radios, without a warning', async () => {
+    defineBehavior(KpRating); // defined after kp-field, so it starts after it on the same element
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    document.body.innerHTML = '<form><fieldset kp-field kp-rating name="score" max="5" required><legend>Score</legend></fieldset></form>';
+    flushBehaviors();
+    await Promise.resolve();
+    const host = document.querySelector<HTMLFieldSetElement>('fieldset')!;
+    const field = getBehavior(host, KpField)!;
+    expect(field.control).toBe(host.querySelector('input'));
+    expect(host.querySelector('[kp-error]')).not.toBeNull();
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('sets up when a framework renders the control later, and warns when none comes', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    document.body.innerHTML = '<div kp-field id="late"><label>Name</label></div><div kp-field id="none"><progress></progress></div>';
+    flushBehaviors();
+    await Promise.resolve();
+    expect(warn).toHaveBeenCalledTimes(2);
+    const late = document.getElementById('late')!;
+    late.append(Object.assign(document.createElement('input'), { required: true }));
+    await new Promise(resolve => setTimeout(resolve));
+    expect(getBehavior(late, KpField)!.control).toBe(late.querySelector('input'));
+    expect(late.querySelector('label')!.htmlFor).toBe(late.querySelector('input')!.id);
+    warn.mockRestore();
   });
 });
