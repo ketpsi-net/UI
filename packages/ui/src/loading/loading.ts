@@ -66,10 +66,13 @@ export class KpLoading extends KpBehavior<HTMLElement> {
 }
 
 const pending = new WeakMap<Element, number>();
+/** Elements whose `kp-loading` withLoading added, so only those lose it again. */
+const addedBy = new WeakSet<Element>();
 
 /**
  * Covers `target` (default: the whole window) with the loading overlay while `work` runs and returns its result.
- * Overlapping calls on the same element keep the overlay until the last one ends.
+ * Overlapping calls on the same element keep the overlay until the last one ends. A `kp-loading` the page had set
+ * itself stays when the work ends.
  *
  * ```ts
  * const saved = await withLoading(api.save(cashBox), form);
@@ -78,13 +81,19 @@ const pending = new WeakMap<Element, number>();
 export async function withLoading<T>(work: Promise<T> | (() => Promise<T>), target: HTMLElement = document.body, text = ''): Promise<T> {
   ensureDefined(KpLoading);
   pending.set(target, (pending.get(target) ?? 0) + 1);
-  if (!target.hasAttribute(KpLoading.attribute)) target.setAttribute(KpLoading.attribute, text);
+  if (!target.hasAttribute(KpLoading.attribute)) {
+    target.setAttribute(KpLoading.attribute, text);
+    addedBy.add(target);
+  }
   upgrade(target);
   try {
     return await (typeof work === 'function' ? work() : work);
   } finally {
     const left = (pending.get(target) ?? 1) - 1;
     pending.set(target, left);
-    if (left === 0) target.removeAttribute(KpLoading.attribute);
+    if (left === 0 && addedBy.has(target)) {
+      addedBy.delete(target);
+      target.removeAttribute(KpLoading.attribute);
+    }
   }
 }

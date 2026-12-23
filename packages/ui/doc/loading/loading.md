@@ -29,9 +29,9 @@ CSS: the overlay is absolutely positioned over the host (`inset: 0`, `z-index: 1
 
 ### `withLoading<T>(work, target = document.body, text = '')`
 1. `ensureDefined(KpLoading)` ([ensure-defined](../internal/ensure-defined.md)).
-2. Increments a per-element counter (`WeakMap`) and, if the target has no `kp-loading`, sets it to `text` and upgrades the element.
+2. Increments a per-element counter (`WeakMap`) and, if the target has no `kp-loading`, sets it to `text`, remembers that it did, and upgrades the element.
 3. Awaits `work` (a promise or a function returning one) and returns its result.
-4. In `finally`, decrements the counter; at 0 removes the attribute. So the overlay is removed also when the work throws.
+4. In `finally`, decrements the counter; at 0 removes the attribute if `withLoading` set it. So the overlay is removed also when the work throws, and a `kp-loading` the page had set itself stays.
 
 ## Decisions and why
 - **The overlay makes the host `inert` and `aria-busy`.** Keyboard and pointer input and assistive technology are blocked under the overlay, not only covered visually, so a user cannot submit twice or tab into a busy form.

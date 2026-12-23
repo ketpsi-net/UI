@@ -125,6 +125,12 @@ describe('kp-loading', () => {
     expect(section.hasAttribute('kp-loading')).toBe(false);
   });
 
+  it('withLoading leaves a kp-loading the page had set itself', async () => {
+    const section = render('<section kp-loading="Saving"></section>');
+    await expect(withLoading(async () => 1, section)).resolves.toBe(1);
+    expect(section.getAttribute('kp-loading')).toBe('Saving');
+  });
+
   it('withLoading removes the overlay when the work fails', async () => {
     const section = render('<section></section>');
     await expect(withLoading(Promise.reject(new Error('no')), section)).rejects.toThrow('no');
