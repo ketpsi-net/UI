@@ -1,5 +1,21 @@
 # KetPsi.UI — Release Notes
 
+## 0.3.0
+
+### New package
+
+- `@ketpsi/ui-react`: React 19 support. The components need no wrappers in React; the package adds what React can't do on its own:
+  - `useKpValue(value, setValue)` binds a control to React state with typed values: a number from `kp-number`, the item value from `kp-lookup`, an array from a multiple `kp-list` or `kp-tags`, `true`, `false` or `null` from `kp-tristate`.
+  - `useKpEvent(ref, type, handler)` listens to the components' custom events, such as `kp-page-change`. React 19 ignores `on…` props for them on native elements.
+  - `<DataTable table="name" />` puts `kp-data-table` in a wrapper React owns, so React can remove it.
+  - `openModal(<Content />, options)` and `useDialogRef()` open React content in a dialog and close it with a result.
+  
+  Write every `kp-*` attribute with a value in JSX (`kp-button=""`): React drops a bare one.
+
+### Features
+
+- `kp-list` and `kp-tree`: a `multiple` property (`list.multiple = true`) sets the `multiple` attribute, as on a native select. React writes `multiple` as a property, so it now works from JSX. `@ketpsi/ui-core` has the helper, `reflectBooleanAttribute`.
+
 ## 0.2.2
 
 ### Fixes
