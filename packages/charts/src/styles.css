@@ -87,6 +87,22 @@
     font-size: 0.6875rem;
   }
 
+  /*
+   * Its texts still read in the page's direction, so "۶۰ میلیارد" and "۳ آذر" keep their order in RTL. In an RTL
+   * text the anchor's start is its right end, so start and end swap to keep each label on the side it was placed.
+   */
+  :where([kp-chart-plot]:dir(rtl) > svg text) {
+    direction: rtl;
+  }
+
+  :where([kp-chart-plot]:dir(rtl) > svg text[text-anchor='start']) {
+    text-anchor: end;
+  }
+
+  :where([kp-chart-plot]:dir(rtl) > svg text[text-anchor='end']) {
+    text-anchor: start;
+  }
+
   :where([kp-chart-plot] > svg:focus-visible) {
     outline: 2px solid var(--kp-color-primary);
     outline-offset: 2px;

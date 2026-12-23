@@ -61,7 +61,7 @@ Or set the data in code, which wins over a registered name: `getBehavior(figure,
 
 ## Decisions and why
 - **SVG, not canvas**: it scales, prints, and takes the theme's CSS variables.
-- **Time runs in the reading direction.** The SVG lays out left to right and the chart mirrors its x itself in a right-to-left page, so labels and the tooltip stay in place.
+- **Time runs in the reading direction.** The SVG lays out left to right and the chart mirrors its x itself in a right-to-left page, so labels and the tooltip stay in place. Its texts (axis labels, category names, values) still read in the page's direction, so "۶۰ میلیارد" and "۳ آذر" keep their word order; in RTL the stylesheet swaps their `text-anchor` start and end to keep each one on its side.
 - **No second axis, no pie.** Two measures of different scale belong in two charts. A full pie hides the parts' sizes in angles alone; the donut keeps a hole for the total and shows the shares in the legend, and bars stay the better choice past five parts.
 - **Eight colors, then gray.** More hues would not stay apart, for color-blind readers above all; a ninth series should go into "other" or a second chart.
 
