@@ -62,4 +62,37 @@ describe('kp-busy', () => {
     markBusy(section)();
     expect(section.hasAttribute('kp-busy')).toBe(true);
   });
+
+  it('disables the element while busy and gives it back, leaving an element the page disabled alone', () => {
+    render('<div><article id="card" kp-busy>Card</article><button id="save" kp-busy>Save</button><button id="off" disabled kp-busy>Off</button><input id="search" kp-busy kp-busy-interactive></div>');
+    const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    expect(byId('card').inert).toBe(true);
+    expect(byId('card').hasAttribute('data-kp-busy-blocked')).toBe(true);
+    expect(byId<HTMLButtonElement>('save').disabled).toBe(true);
+    expect(byId<HTMLInputElement>('search').disabled).toBe(false);
+    for (const id of ['card', 'save', 'off', 'search']) byId(id).removeAttribute('kp-busy');
+    flushBehaviors();
+    expect(byId('card').inert).toBe(false);
+    expect(byId('card').hasAttribute('data-kp-busy-blocked')).toBe(false);
+    expect(byId<HTMLButtonElement>('save').disabled).toBe(false);
+    expect(byId<HTMLButtonElement>('off').disabled).toBe(true);
+  });
+
+  it('keeps the element usable when markBusy is asked to', () => {
+    render('<div><input></div>');
+    const input = document.querySelector('input')!;
+    const release = markBusy(input, { interactive: true });
+    flushBehaviors();
+    expect(input.hasAttribute('kp-busy-interactive')).toBe(true);
+    expect(input.disabled).toBe(false);
+    release();
+    flushBehaviors();
+    expect(input.hasAttribute('kp-busy-interactive')).toBe(false);
+    const block = markBusy(input);
+    flushBehaviors();
+    expect(input.disabled).toBe(true);
+    block();
+    flushBehaviors();
+    expect(input.disabled).toBe(false);
+  });
 });

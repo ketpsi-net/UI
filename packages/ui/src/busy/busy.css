@@ -65,3 +65,9 @@
     transition: none;
   }
 }
+
+/* An element kp-busy made inert looks disabled, after the same short delay as the ring so quick loads don't flash. */
+:where([data-kp-busy-blocked]) {
+  opacity: var(--kp-state-disabled-opacity);
+  transition: opacity 0.15s ease 0.15s;
+}

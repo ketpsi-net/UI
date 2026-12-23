@@ -142,7 +142,7 @@ export class KpAutocomplete extends KpBehavior<HTMLInputElement> {
   /** `loading` set by the app: the busy ring runs around the input, as on a loading kp-button. */
   #syncLoading(): void {
     const loading = this.host.hasAttribute('loading');
-    if (loading && !this.#releaseLoading) this.#releaseLoading = markBusy(this.host);
+    if (loading && !this.#releaseLoading) this.#releaseLoading = markBusy(this.host, { interactive: true });
     else if (!loading && this.#releaseLoading) {
       this.#releaseLoading();
       this.#releaseLoading = undefined;
@@ -266,7 +266,7 @@ export class KpAutocomplete extends KpBehavior<HTMLInputElement> {
         this.#loadController?.abort();
         const controller = new AbortController();
         this.#loadController = controller;
-        const release = markBusy(this.host);
+        const release = markBusy(this.host, { interactive: true });
         try {
           items = await definition.load(this.#params as never, { signal: controller.signal, query });
         } finally {

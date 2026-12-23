@@ -301,7 +301,7 @@ export class KpLookup extends KpBehavior<HTMLSelectElement> implements KpFormVal
   #syncLoading(): void {
     const loading = this.host.hasAttribute('loading');
     if (loading && !this.#releaseLoading) {
-      this.#releaseLoading = markBusy(this.host);
+      this.#releaseLoading = markBusy(this.host, { interactive: true });
       this.host.setAttribute('aria-busy', 'true');
     } else if (!loading && this.#releaseLoading) {
       this.#releaseLoading();
@@ -361,7 +361,7 @@ export class KpLookup extends KpBehavior<HTMLSelectElement> implements KpFormVal
 
     this.host.setAttribute('aria-busy', 'true');
     this.#loadingItems = true;
-    const release = markBusy(this.host);
+    const release = markBusy(this.host, { interactive: true });
     this.host.removeAttribute('data-load-failed');
     this.#picker?.setStatus('loading');
 
@@ -412,7 +412,7 @@ export class KpLookup extends KpBehavior<HTMLSelectElement> implements KpFormVal
     const controller = this.#startLoad();
     this.host.setAttribute('aria-busy', 'true');
     this.#loadingItems = true;
-    const release = markBusy(this.host);
+    const release = markBusy(this.host, { interactive: true });
     this.host.removeAttribute('data-load-failed');
     try {
       const items = await definition.load(this.#params as never, { signal: controller.signal, values: missing });

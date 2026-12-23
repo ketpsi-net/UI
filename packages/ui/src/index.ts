@@ -48,7 +48,7 @@ import { KpTree } from './tree/tree';
 
 export { KpAlert } from './alert/alert';
 export { KpAutocomplete } from './autocomplete/autocomplete';
-export { KpBusy, markBusy, withBusy } from './busy/busy';
+export { KpBusy, markBusy, withBusy, type KpBusyOptions } from './busy/busy';
 export { KpButton } from './button/button';
 export { KpDataTable, matchesShortcut, type KpCellChange, type KpRowReorderDetail, type KpRowStatus, type KpTableChanges } from './data-table/data-table';
 export { controlEditor, type KpControlEditorOptions } from './data-table/control-editor';

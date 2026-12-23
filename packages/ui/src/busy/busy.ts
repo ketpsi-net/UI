@@ -9,8 +9,10 @@ const GAP = 3;
  * an input, a select, a table. Empty runs a line around the element without end; a number from 0 to 100 fills the
  * border that far, starting at the top of the start side.
  *
- * Unlike `kp-loading`, nothing is covered or blocked: the element stays usable and readable. Add `disabled` yourself if
- * it should not be used meanwhile. The element gets `aria-busy="true"`.
+ * While busy the element can't be used: a form control (button, input, select, textarea, fieldset) is `disabled`, any
+ * other element `inert`, and both go back when the ring goes. Unlike `kp-loading` nothing is covered, so it stays
+ * readable. `kp-busy-interactive` on the element keeps it usable (a lookup still takes typing while it searches). The
+ * element gets `aria-busy="true"`.
  *
  * The ring is drawn next to the element, in its parent, so it also works on elements that can't hold children
  * (`input`, `select`, `img`). On an enhanced `kp-lookup` it goes around the visible button. `kp-lookup` and
@@ -32,6 +34,7 @@ export class KpBusy extends KpBehavior<HTMLElement> {
   #target!: HTMLElement;
   #madeRelative: HTMLElement | undefined;
   #setBusy = false;
+  #blocked: 'disabled' | 'inert' | undefined;
 
   override connected(): void {
     const host = this.host;
@@ -42,6 +45,7 @@ export class KpBusy extends KpBehavior<HTMLElement> {
       host.setAttribute('aria-busy', 'true');
       this.#setBusy = true;
     }
+    this.#block();
     if (!parent || target === document.body || target === document.documentElement) return;
 
     if (getComputedStyle(parent).position === 'static') {
@@ -76,6 +80,7 @@ export class KpBusy extends KpBehavior<HTMLElement> {
   }
 
   override disconnected(): void {
+    this.#unblock();
     this.#ring?.remove();
     if (this.#madeRelative) this.#madeRelative.style.position = '';
     if (this.#setBusy) this.host.removeAttribute('aria-busy');
@@ -87,6 +92,32 @@ export class KpBusy extends KpBehavior<HTMLElement> {
     if (text === '') return null;
     const value = Number(text);
     return Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
+  }
+
+  /** Disables the element meanwhile, unless it is `kp-busy-interactive` or already disabled; remembers what it did. */
+  #block(): void {
+    const host = this.host;
+    if (host.hasAttribute('kp-busy-interactive')) return;
+    if (isFormControl(host)) {
+      if (host.disabled) return;
+      host.disabled = true;
+      this.#blocked = 'disabled';
+    } else if (!host.inert) {
+      host.inert = true;
+      // `inert` doesn't show; the attribute gives it the disabled look (busy.css).
+      host.setAttribute('data-kp-busy-blocked', '');
+      this.#blocked = 'inert';
+    }
+  }
+
+  #unblock(): void {
+    const host = this.host;
+    if (this.#blocked === 'disabled' && isFormControl(host)) host.disabled = false;
+    else if (this.#blocked === 'inert') {
+      host.inert = false;
+      host.removeAttribute('data-kp-busy-blocked');
+    }
+    this.#blocked = undefined;
   }
 
   #render(): void {
@@ -131,6 +162,10 @@ function visibleBox(element: HTMLElement): HTMLElement {
   return element;
 }
 
+function isFormControl(element: HTMLElement): element is HTMLButtonElement | HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | HTMLFieldSetElement {
+  return element instanceof HTMLButtonElement || element instanceof HTMLInputElement || element instanceof HTMLSelectElement || element instanceof HTMLTextAreaElement || element instanceof HTMLFieldSetElement;
+}
+
 function rect(part: string): SVGRectElement {
   const shape = document.createElementNS(SVG, 'rect');
   shape.setAttribute('pathLength', '100');
@@ -139,16 +174,29 @@ function rect(part: string): SVGRectElement {
 }
 
 const owners = new WeakMap<Element, number>();
+/** Elements `markBusy` made `kp-busy-interactive`, so it removes that again. */
+const interactiveBy = new WeakMap<Element, boolean>();
+
+/** Options of `markBusy`. */
+export interface KpBusyOptions {
+  /** Keep the element usable meanwhile (sets `kp-busy-interactive` while busy). Default `false`: it is disabled. */
+  readonly interactive?: boolean;
+}
 
 /**
- * Shows the ring on `element` until the returned function is called. Calls may overlap; the ring stays until the
- * last one ends. Leaves a `kp-busy` the page set itself alone.
+ * Shows the ring on `element` until the returned function is called, and disables it meanwhile unless `interactive`.
+ * Calls may overlap; the ring stays until the last one ends. Leaves a `kp-busy` the page set itself alone.
  */
-export function markBusy(element: Element): () => void {
+export function markBusy(element: Element, options: KpBusyOptions = {}): () => void {
   const count = owners.get(element) ?? 0;
   if (count === 0 && element.hasAttribute(KpBusy.attribute)) return () => {};
   owners.set(element, count + 1);
-  if (count === 0) element.setAttribute(KpBusy.attribute, '');
+  if (count === 0) {
+    const madeInteractive = Boolean(options.interactive) && !element.hasAttribute('kp-busy-interactive');
+    if (madeInteractive) element.setAttribute('kp-busy-interactive', '');
+    interactiveBy.set(element, madeInteractive);
+    element.setAttribute(KpBusy.attribute, '');
+  }
   let done = false;
   return () => {
     if (done) return;
@@ -160,6 +208,8 @@ export function markBusy(element: Element): () => void {
     }
     owners.delete(element);
     element.removeAttribute(KpBusy.attribute);
+    if (interactiveBy.get(element)) element.removeAttribute('kp-busy-interactive');
+    interactiveBy.delete(element);
   };
 }
 
@@ -170,8 +220,8 @@ export function markBusy(element: Element): () => void {
  * const cashBoxes = await withBusy(api.cashBoxes(), card);
  * ```
  */
-export async function withBusy<T>(work: Promise<T> | (() => Promise<T>), element: Element): Promise<T> {
-  const release = markBusy(element);
+export async function withBusy<T>(work: Promise<T> | (() => Promise<T>), element: Element, options?: KpBusyOptions): Promise<T> {
+  const release = markBusy(element, options);
   try {
     return await (typeof work === 'function' ? work() : work);
   } finally {
