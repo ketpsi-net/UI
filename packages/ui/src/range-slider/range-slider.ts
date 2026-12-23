@@ -1,4 +1,5 @@
 import { digitsFor, getLocale, KpBehavior, observeProperty, onFormReset, onLocaleChange, toLocalDigits } from '@ketpsi/ui-core';
+import { formatValue, fractionAt, renderTickLabels, snapValue, trackX, type KpSliderTrack } from '../slider/scale';
 
 /** Ticks are drawn only up to this many steps; past it they would be a solid line. */
 const MAX_TICKS = 50;
@@ -13,6 +14,8 @@ const MAX_TICKS = 50;
  * - Pressing the track moves the nearer thumb there, and dragging carries on from it.
  * - `show-value`: a bubble over each thumb shows its value while the slider is hovered or a thumb is used.
  * - `ticks`: marks at every `step` (up to 50 steps).
+ * - `tick-labels`: the values under the track, at every step that fits (round steps when they don't all fit).
+ * - `hover-value`: a tooltip shows the value under the mouse while it moves over the slider, where a click would go.
  * - `disabled` on the host (or a disabled fieldset) disables both thumbs.
  *
  * ```html
@@ -28,9 +31,11 @@ const MAX_TICKS = 50;
 export class KpRangeSlider extends KpBehavior<HTMLElement> {
   static readonly attribute = 'kp-range-slider';
   static readonly hosts = ['div', 'fieldset'];
-  static readonly observedAttributes = ['min', 'max', 'step', 'min-gap', 'show-value', 'ticks', 'disabled'];
+  static readonly observedAttributes = ['min', 'max', 'step', 'min-gap', 'show-value', 'ticks', 'tick-labels', 'hover-value', 'disabled'];
 
   #bubbles: HTMLElement[] = [];
+  #scale: HTMLElement | undefined;
+  #hint: HTMLElement | undefined;
   #named = new Set<HTMLInputElement>();
   #drag: { input: HTMLInputElement; pointerId: number } | undefined;
   #connected = false;
@@ -55,11 +60,13 @@ export class KpRangeSlider extends KpBehavior<HTMLElement> {
     host.addEventListener('change', () => this.#render(), options);
     host.addEventListener('pointerdown', event => this.#onPointerDown(event), options);
     host.addEventListener('pointermove', event => this.#onPointerMove(event), options);
+    host.addEventListener('pointermove', event => this.#onHover(event), options);
+    host.addEventListener('pointerleave', () => this.#hint?.removeAttribute('data-shown'), options);
     host.addEventListener('pointerup', event => this.#endDrag(event), options);
     host.addEventListener('pointercancel', event => this.#endDrag(event), options);
     onLocaleChange(() => this.#update(), this.signal);
     if (typeof ResizeObserver === 'function') {
-      const observer = new ResizeObserver(() => this.#placeBubbles());
+      const observer = new ResizeObserver(() => this.#render());
       observer.observe(host);
       this.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     }
@@ -80,6 +87,8 @@ export class KpRangeSlider extends KpBehavior<HTMLElement> {
 
   override disconnected(): void {
     this.#removeBubbles();
+    this.#scale = this.#part(this.#scale, false, 'kp-slider-scale');
+    this.#hint = this.#part(this.#hint, false, 'kp-slider-hint');
     for (const input of this.#named) input.removeAttribute('aria-label');
     this.#named.clear();
     for (const name of ['--_range-from', '--_range-to', '--_range-ticks']) this.host.style.removeProperty(name);
@@ -111,6 +120,8 @@ export class KpRangeSlider extends KpBehavior<HTMLElement> {
     });
     if (host.hasAttribute('show-value')) this.#addBubbles(inputs);
     else this.#removeBubbles();
+    this.#scale = this.#part(this.#scale, host.hasAttribute('tick-labels'), 'kp-slider-scale');
+    this.#hint = this.#part(this.#hint, host.hasAttribute('hover-value'), 'kp-slider-hint');
     this.#clamp(inputs, undefined);
     this.#render();
   }
@@ -170,7 +181,46 @@ export class KpRangeSlider extends KpBehavior<HTMLElement> {
 
     const digits = digitsFor(host);
     this.#bubbles.forEach((bubble, index) => (bubble.textContent = toLocalDigits(inputs[index]!.value, digits)));
+    if (this.#scale) {
+      renderTickLabels(this.#scale, this.#range(), this.#track(), digits);
+      this.#scale.style.top = `${host.clientHeight}px`;
+    }
     this.#placeBubbles();
+  }
+
+  /** Adds or removes one of the marks the host holds after its inputs. */
+  #part(part: HTMLElement | undefined, wanted: boolean, attribute: string): HTMLElement | undefined {
+    if (wanted && !part) {
+      part = document.createElement('span');
+      part.setAttribute(attribute, '');
+      part.setAttribute('aria-hidden', 'true'); // the inputs already tell their values
+      this.host.append(part);
+    } else if (!wanted && part) {
+      part.remove();
+      part = undefined;
+    }
+    return part;
+  }
+
+  /** The track in the host's coordinates. */
+  #track(): KpSliderTrack {
+    const style = getComputedStyle(this.host);
+    return { x: 0, width: this.host.clientWidth, thumb: this.#thumb(style), rtl: style.direction === 'rtl' };
+  }
+
+  /** `hover-value`: the value a press at the pointer would give, over that spot. */
+  #onHover(event: PointerEvent): void {
+    const hint = this.#hint;
+    const inputs = this.inputs;
+    if (!hint || !inputs || event.pointerType === 'touch' || inputs[0].disabled) return;
+    const track = this.#track();
+    const box = this.host.getBoundingClientRect();
+    const range = this.#range();
+    const value = snapValue(range, fractionAt(track, event.clientX - box.left - this.host.clientLeft));
+    const fraction = range.max === range.min ? 0 : (value - range.min) / (range.max - range.min);
+    hint.textContent = formatValue(value, range, digitsFor(this.host));
+    hint.style.left = `${trackX(track, fraction)}px`;
+    hint.setAttribute('data-shown', '');
   }
 
   #addBubbles(inputs: readonly [HTMLInputElement, HTMLInputElement]): void {

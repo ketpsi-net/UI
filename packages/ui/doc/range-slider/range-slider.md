@@ -17,7 +17,7 @@
 A submitted form gets `amountFrom=200&amountTo=800`. In Angular each input takes its own `formControlName`; Angular's range value accessor gives numbers.
 
 ## How it works
-`KpRangeSlider`: `attribute = 'kp-range-slider'`, `hosts = ['div', 'fieldset']`, `observedAttributes = ['min', 'max', 'step', 'min-gap', 'show-value', 'ticks', 'disabled']`. It works on the first two `input[type="range"]` children of the host; with fewer it does nothing.
+`KpRangeSlider`: `attribute = 'kp-range-slider'`, `hosts = ['div', 'fieldset']`, `observedAttributes = ['min', 'max', 'step', 'min-gap', 'show-value', 'ticks', 'tick-labels', 'hover-value', 'disabled']`. It works on the first two `input[type="range"]` children of the host; with fewer it does nothing.
 
 | Host attribute | Effect |
 |---|---|
@@ -25,6 +25,8 @@ A submitted form gets `amountFrom=200&amountTo=800`. In Angular each input takes
 | `min-gap` | The smallest distance between the two values, in value units (default 0: the thumbs may meet) |
 | `show-value` | A bubble over each thumb shows its value while the slider is hovered, or a thumb is dragged or focused from the keyboard |
 | `ticks` | Marks at every `step`, when there are 1 to 50 steps |
+| `tick-labels` | The values under the track, at every step that fits (round steps when they don't all fit), with `margin-block-end: 1.25rem` for them. As in [kp-slider](../slider/slider.md) |
+| `hover-value` | A tooltip with the step value under the mouse, where a press would move a thumb, while it moves over the slider. As in [kp-slider](../slider/slider.md) |
 | `disabled` | Disables both inputs. A `<fieldset kp-range-slider disabled>` does it natively |
 
 Getters: `inputs` (the two inputs, low end first, or `undefined`) and `values` (the two values as numbers).
@@ -43,7 +45,7 @@ Pressing the track (not a thumb) moves the nearer thumb there, focuses it withou
 
 CSS: the host is a one-cell grid. Its `::before` is the track, inset by half a thumb on each side so the fill's ends sit under the thumbs' middles, filled from `--_range-from` to `--_range-to` (`--_range-direction` is `to left` in RTL). Both inputs fill the cell, are transparent and take no pointer events; only their thumbs (`::-webkit-slider-thumb`, `::-moz-range-thumb`, `pointer-events: auto`) take the pointer. Thumbs, halos, the focus ring, ticks and the disabled look match `kp-slider`. Themes may change `--_range-thumb` and `--_range-track`. The bubbles use the `[kp-slider-value]` styles of `kp-slider`.
 
-`disconnected()` removes the bubbles, the thumb names it set, `--_range-from`, `--_range-to`, `--_range-ticks` and `data-ticks`.
+`disconnected()` removes the bubbles, the scale and the hint, the thumb names it set, `--_range-from`, `--_range-to`, `--_range-ticks` and `data-ticks`.
 
 ## Decisions and why
 - **Two native range inputs, not one custom widget.** Each end has its own name, value, keyboard (arrows, Page Up/Down, Home/End), screen reader announcement and form binding, so nothing new is needed in forms or Angular.

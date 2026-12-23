@@ -117,8 +117,8 @@
   background-repeat: no-repeat;
 }
 
-/* The value bubble of show-value, placed over the thumb by the behavior. */
-:where([kp-slider-value]) {
+/* The value bubble of show-value and the hover-value tooltip, placed over the thumb or the pointer by the behavior. */
+:where([kp-slider-value], [kp-slider-hint]) {
   position: absolute;
   z-index: 3;
   min-inline-size: 1.75rem;
@@ -141,13 +141,36 @@
     scale var(--kp-motion-fast);
 }
 
-:where(input[kp-slider]:is(:hover, :active, :focus-visible):not(:disabled) + [kp-slider-value]) {
+:where(input[kp-slider]:is(:hover, :active, :focus-visible):not(:disabled) + [kp-slider-value], [kp-slider-hint][data-shown]) {
   opacity: 1;
   scale: 1;
 }
 
+/* tick-labels: the values under the track; the behavior sets each label's left, at its step. */
+:where(input[kp-slider][tick-labels]) {
+  margin-block-end: 1.25rem;
+}
+
+:where([kp-slider-scale]) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  block-size: 1.25rem;
+  pointer-events: none;
+}
+
+:where([kp-slider-scale] > span) {
+  position: absolute;
+  top: 0.125rem;
+  translate: -50% 0;
+  color: var(--kp-color-on-surface-variant);
+  font-size: var(--kp-font-size-xs);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :where([kp-slider-value]) {
+  :where([kp-slider-value], [kp-slider-hint]) {
     transition: none;
   }
 }

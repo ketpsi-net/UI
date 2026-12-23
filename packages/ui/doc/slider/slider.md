@@ -13,7 +13,7 @@
 ```
 
 ## How it works
-`KpSlider`: `attribute = 'kp-slider'`, `hosts = ['input']`, `observedAttributes = ['min', 'max', 'step', 'value', 'show-value', 'ticks']`.
+`KpSlider`: `attribute = 'kp-slider'`, `hosts = ['input']`, `observedAttributes = ['min', 'max', 'step', 'value', 'show-value', 'ticks', 'tick-labels', 'hover-value']`.
 
 `connected()` renders again on `input` and `change`, on the form's `reset` (next tick, because a reset fires no input event), on locale change, and when code assigns `input.value` (`observeProperty`, see [observe-property](../../../core/doc/dom/observe-property.md)). A `ResizeObserver` on the input places the bubble again. Attribute changes after connect update the slider.
 
@@ -25,7 +25,16 @@
 
 `show-value` adds `<span kp-slider-value aria-hidden="true">` after the input, in its parent (made `position: relative` when static, restored on removal). It is positioned over the thumb: the thumb's middle runs from half a thumb in to half a thumb before the end (the thumb size comes from `--_slider-thumb` in `px`, `rem` or `em`, default 16px), mirrored when the input's `direction` is rtl. CSS shows it on hover, drag (`:active`) and keyboard focus (`:focus-visible`), not when disabled.
 
-`disconnected()` removes the bubble, `--_slider-fill`, `--_slider-ticks` and `data-ticks`.
+The two value marks are shared with [kp-range-slider](../range-slider/range-slider.md) (`slider/scale.ts`, [scale.ts](../../src/slider/scale.ts)):
+
+- **`tick-labels`**: `<span kp-slider-scale aria-hidden="true">` under the track holds one label per step that fits. When not every step fits (each label needs the widest of min and max at about 7px a digit, plus 12px), every 2nd, 5th, 10th, 20th, 25th, 50th … step is labelled, so the labels land on round values; the maximum gets its own label when it is not one of them and there is room. Steps past `max` are never labelled (a range input can't reach them). Labels use the step's decimals and the page's digits, in the input's direction. The slider gets `margin-block-end: 1.25rem` for them. Works for any number of steps, unlike `ticks` (at most 50).
+- **`hover-value`**: `<span kp-slider-hint aria-hidden="true">` (styled like the bubble) shows, while a mouse or pen moves over the slider, the step value a click there would give, over that spot. It hides when the pointer leaves; touch doesn't show it.
+
+The input's value already reaches assistive technology, so both marks are hidden from it.
+
+The bubble, scale and hint live in the input's parent (an input can't hold children), which is `position: relative` while any of them is there, when it was static.
+
+`disconnected()` removes the bubble, scale and hint, `--_slider-fill`, `--_slider-ticks` and `data-ticks`.
 
 CSS: the thumb and track are styled for WebKit and Blink (`::-webkit-slider-*`) and for Firefox (`::-moz-range-*`). The WebKit track is a gradient up to `--_slider-fill`, with `--_slider-direction` set to `to left` in RTL; Firefox uses `::-moz-range-progress`. Themes may change `--_slider-thumb` and `--_slider-track`. Ticks are a repeating gradient under the track. Hover and pressed add a halo from `--kp-state-hover` and `--kp-state-pressed`; focus-visible adds a ring of `--kp-focus-ring-width`. Disabled uses the neutral color and 0.55 opacity.
 

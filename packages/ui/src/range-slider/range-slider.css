@@ -158,8 +158,13 @@
 }
 
 /* The value bubbles of show-value (styled with kp-slider's), above the thumbs; the behavior sets `left`. */
-:where([kp-range-slider] > [kp-slider-value]) {
+:where([kp-range-slider] > :is([kp-slider-value], [kp-slider-hint])) {
   top: calc(50% - var(--_range-thumb) / 2);
+}
+
+/* tick-labels: room under the track for the scale (styled with kp-slider's), which the behavior puts at the bottom. */
+:where([kp-range-slider][tick-labels]) {
+  margin-block-end: 1.25rem;
 }
 
 :where(
