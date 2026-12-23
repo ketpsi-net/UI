@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { all } from './packages.mjs';
+import { all, ownInstall } from './packages.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const version = process.argv[2];
@@ -30,4 +30,4 @@ for (const { dir } of all) {
 
 // Keep package-lock.json in step with the new versions.
 execSync('npm install --package-lock-only --ignore-scripts', { cwd: root, stdio: 'inherit' });
-execSync('npm install --package-lock-only --ignore-scripts', { cwd: join(root, 'packages/react'), stdio: 'inherit' });
+for (const { dir } of ownInstall) execSync('npm install --package-lock-only --ignore-scripts', { cwd: join(root, dir), stdio: 'inherit' });

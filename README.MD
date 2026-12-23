@@ -36,6 +36,7 @@ A UI component library in plain TypeScript, HTML and CSS with no framework depen
 | **[@ketpsi/ui-theme-fluent](./packages/theme-fluent/doc/README.md)** | Available | Fluent 2 tokens and refinements: Segoe UI 14px, bottom-stroke fields, two-tone focus ring, borderless shadowed cards |
 | **[@ketpsi/ui-angular](./packages/angular/projects/ui-angular/doc/README.md)** | Available (separate workspace) | `provideKetPsiUi()`, a typed `KpValueAccessor` for `kp-number`, `kp-date` and `kp-lookup`, `KpListValueAccessor` for `kp-list`, `KpFieldValidation` for validator messages in `kp-field` (all three in `KpForms`), and `KpToast`, `KpMessageBox`, `KpModal`; [usage](./packages/angular/projects/ui-angular/README.md) |
 | **[@ketpsi/ui-react](./packages/react/doc/README.md)** | Available | React 19 support: `useKpValue` for typed values in React state, `useKpEvent` for the components' custom events, `<DataTable>` (a wrapper React can remove) and `openModal` / `useDialogRef` for React content in a dialog |
+| **[@ketpsi/ui-vue](./packages/vue/doc/README.md)** | Available | Vue 3.5 support: `useKpValue` for typed values in refs, `<DataTable>` (a wrapper Vue can render around), `useModal` / `openModal` / `useDialogRef` for Vue components in a dialog, and template types for the components' attributes |
 
 ---
 
@@ -156,11 +157,11 @@ npm run build:angular  # Angular adapter (build the root first)
 npm run test:angular   # Angular adapter tests
 ```
 
-Requirements: Node with npm, TypeScript 7 at the root (target and lib `ES2024`, for `Map.groupBy`). The Angular adapter is a separate workspace (`packages/angular`) because Angular's compiler needs TypeScript 6.0; it links `@ketpsi/ui` and `@ketpsi/ui-core` with `file:` dependencies, so run `npm run build` at the root first. See the [adapter docs](./packages/angular/projects/ui-angular/doc/README.md). The React adapter (`packages/react`) installs React in its own folder: run `npm --prefix packages/react ci` before the root's `typecheck` and `test`, which include it ([React docs](./packages/react/doc/README.md)).
+Requirements: Node with npm, TypeScript 7 at the root (target and lib `ES2024`, for `Map.groupBy`). The Angular adapter is a separate workspace (`packages/angular`) because Angular's compiler needs TypeScript 6.0; it links `@ketpsi/ui` and `@ketpsi/ui-core` with `file:` dependencies, so run `npm run build` at the root first. See the [adapter docs](./packages/angular/projects/ui-angular/doc/README.md). The React and Vue adapters (`packages/react`, `packages/vue`) install their framework in their own folder: run `npm --prefix packages/react ci` and `npm --prefix packages/vue ci` before the root's `typecheck` and `test`, which include them ([React docs](./packages/react/doc/README.md), [Vue docs](./packages/vue/doc/README.md)).
 
 ## Publishing to npm
 
-Every package is published on its own under the `@ketpsi` scope: `@ketpsi/ui-core`, `@ketpsi/ui-locale-fa`, `@ketpsi/ui-locale-ar`, `@ketpsi/ui`, `@ketpsi/ui-charts`, `@ketpsi/ui-flow`, `@ketpsi/ui-code`, `@ketpsi/ui-forms`, `@ketpsi/ui-theme-base`, `-bootstrap`, `-fluent`, `-material`, `@ketpsi/ui-react` and `@ketpsi/ui-angular`. They share one version.
+Every package is published on its own under the `@ketpsi` scope: `@ketpsi/ui-core`, `@ketpsi/ui-locale-fa`, `@ketpsi/ui-locale-ar`, `@ketpsi/ui`, `@ketpsi/ui-charts`, `@ketpsi/ui-flow`, `@ketpsi/ui-code`, `@ketpsi/ui-forms`, `@ketpsi/ui-theme-base`, `-bootstrap`, `-fluent`, `-material`, `@ketpsi/ui-react`, `@ketpsi/ui-vue` and `@ketpsi/ui-angular`. They share one version.
 
 ```bash
 npm login                          # once; needs publish rights on the @ketpsi scope
@@ -203,6 +204,7 @@ Version 0.1.0: every package above is built, tested and documented, and not yet 
 | [packages/theme-bootstrap/doc](./packages/theme-bootstrap/doc/README.md) | Bootstrap theme: token values, refinements, `--bs-*` variables |
 | [packages/theme-fluent/doc](./packages/theme-fluent/doc/README.md) | Fluent 2 theme: token values and refinements |
 | [packages/react/doc](./packages/react/doc/README.md) | `@ketpsi/ui-react`: typed values, custom events, data table wrapper and modal for React |
+| [packages/vue/doc](./packages/vue/doc/README.md) | `@ketpsi/ui-vue`: typed values, data table wrapper, modal and template types for Vue |
 | [packages/angular/projects/ui-angular/doc](./packages/angular/projects/ui-angular/doc/README.md) | `@ketpsi/ui-angular`: provider, value accessors, validation messages, feedback services and modal |
 
 ---

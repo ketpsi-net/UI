@@ -22,10 +22,12 @@ export const angular = {
 };
 
 /**
- * The React adapter installs React in its own folder (packages/react/node_modules) rather than in the root workspace,
- * and is published from its folder like a workspace.
+ * The React and Vue adapters install their framework in their own folder (packages/react/node_modules,
+ * packages/vue/node_modules) rather than in the root workspace, and are published from their folder like a workspace.
  */
 export const react = { name: '@ketpsi/ui-react', dir: 'packages/react' };
+export const vue = { name: '@ketpsi/ui-vue', dir: 'packages/vue' };
+export const ownInstall = [react, vue];
 
 /** Every published package, in publishing order. */
-export const all = [...workspaces, react, angular];
+export const all = [...workspaces, react, vue, angular];
