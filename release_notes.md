@@ -2,7 +2,7 @@
 
 ## 0.3.0
 
-### New package
+### New packages
 
 - `@ketpsi/ui-react`: React 19 support. The components need no wrappers in React; the package adds what React can't do on its own:
   - `useKpValue(value, setValue)` binds a control to React state with typed values: a number from `kp-number`, the item value from `kp-lookup`, an array from a multiple `kp-list` or `kp-tags`, `true`, `false` or `null` from `kp-tristate`.
@@ -12,9 +12,17 @@
   - JSX types for the components' own attributes, such as `variant`, `size` and `pages`, so strict TypeScript accepts `<nav kp-pagination="" pages="12">`.
   
   Write every `kp-*` attribute and every flag with a value in JSX (`kp-button=""`, `collapsed=""`): React drops a bare one.
+- `@ketpsi/ui-vue`: Vue 3.5 support. Vue renders the components and listens to their events (`@kp-page-change`) as they are; the package adds:
+  - `useKpValue(ref)` binds a control to a Vue ref with typed values, as `v-model` does for native inputs.
+  - `<DataTable table="name" />` puts `kp-data-table` in a wrapper Vue owns. Vue can't insert a node before a bare data table, which moves its `<table>` into a frame.
+  - `useModal()`, `openModal(Component, options)` and `useDialogRef()` open a Vue component in a dialog, with the app's plugins, and close it with a result.
+  - Template types for the components' own attributes, for `vue-tsc` with strict templates and TSX.
+
+  Turn a flag off with `null`, not `false`: Vue writes `false` on an attribute it doesn't know as `"false"`.
 
 ### Features
 
+- `@ketpsi/ui`: `readKpValue(element)` and `writeKpValue(element, value)` read and write a control's typed value through its component, as a form does. The React and Vue adapters bind state with them.
 - `kp-list` and `kp-tree`: a `multiple` property (`list.multiple = true`) sets the `multiple` attribute, as on a native select. React writes `multiple` as a property, so it now works from JSX. `@ketpsi/ui-core` has the helper, `reflectBooleanAttribute`.
 
 ## 0.2.2
