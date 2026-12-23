@@ -196,6 +196,8 @@
   :where([kp-field]:not(fieldset, [label-position='above']):has(> label):has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-lookup-trigger], [kp-file-box], [kp-tags-box]))) {
     --_kp-control-row: 1;
     --_md-label-inset: calc(var(--kp-space-3) - 0.25rem);
+    /* The box's fill under a floated label, painted only over the border line (see the floated rule). */
+    --_md-label-gap: var(--kp-color-surface);
     display: grid;
     align-content: start;
     padding-block-start: 0.5rem; /* room for the floated label above the box */
@@ -252,9 +254,18 @@
     align-self: start;
     margin-block-start: 0;
     margin-inline-start: var(--_md-label-inset);
-    background: var(--kp-color-surface);
+    /*
+     * Not a box of surface color, which shows as a band over a filled (read-only) box or a tinted card: only a 2px
+     * strip where the border runs (the label's middle, 2px for the focus border), in the box's own fill.
+     */
+    background: linear-gradient(var(--_md-label-gap), var(--_md-label-gap)) no-repeat 0 calc(50% + 1px) / 100% 2px;
     font-size: var(--kp-font-size-xs);
     translate: 0 -50%;
+  }
+
+  /* A read-only box is filled with surface-variant (field.css), so is the strip under its label. */
+  :where([kp-field][data-readonly]:has(> :is(input:not([type='checkbox'], [type='radio'], [type='range'], [data-kp-bare]), select, textarea, [kp-list], [kp-lookup-trigger]))) {
+    --_md-label-gap: var(--kp-color-surface-variant);
   }
 
   /*

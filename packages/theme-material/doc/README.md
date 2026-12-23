@@ -75,7 +75,7 @@ With `prefers-reduced-motion: reduce` the popups and dialogs appear and disappea
 ## Pitfalls
 - A dialog removed from the page right after it closes (for example by a framework) has no time to fade out.
 - The ripple sets inline custom properties on the pressed element; a framework that replaces the whole `style` attribute would only clear them until the next press.
-- A floated label is painted over the outline in `--kp-color-surface`; a field on another background (a tinted card) shows a band of surface color behind the label. Set `label-position="above"` there, or set `--kp-color-surface` on the container.
+- A floated label hides the outline under it with a 2px strip in the box's fill (`--kp-color-surface`, or `--kp-color-surface-variant` for a read-only box), not with a box of color, so it shows no band on a filled or tinted background. On a tinted card the strip is surface-colored; set `--kp-color-surface` on the container, or `label-position="above"`, if that shows.
 - Roboto and Vazirmatn aren't bundled; load them yourself or system fonts are used.
 - Overriding a token works as with the base theme (unlayered `:root { --kp-color-primary: … }`). Restyling something a refinement sets (button radius, field focus) needs a rule of your own, unlayered or later in `kp.theme`.
 
