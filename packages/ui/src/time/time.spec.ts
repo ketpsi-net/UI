@@ -38,6 +38,30 @@ describe('kp-time', () => {
     expect(behavior.seconds).toBe(14 * 3600 + 30 * 60);
   });
 
+  it('takes a first digit above 2 as the hour when the time is typed key by key', () => {
+    // Each key adds to what the field shows, as typing does.
+    const keys = (input: HTMLInputElement, digits: string) => {
+      for (const digit of digits) type(input, input.value + digit);
+    };
+    const { input, behavior } = render();
+    keys(input, '9');
+    keys(input, '3');
+    expect(input.value).toBe('09:3');
+    keys(input, '0');
+    expect(input.value).toBe('09:30');
+    expect(behavior.formValue).toBe('09:30');
+    input.dispatchEvent(new Event('blur'));
+    expect(input.value).toBe('09:30');
+
+    const withSeconds = render('seconds');
+    keys(withSeconds.input, '1745');
+    expect(withSeconds.input.value).toBe('17:45:');
+    withSeconds.input.value = '';
+    keys(withSeconds.input, '1775');
+    // 77 can't be a minute: 7 was it.
+    expect(withSeconds.input.value).toBe('17:07:5');
+  });
+
   it('writes a short time in full when the field is left', () => {
     const { input, behavior } = render();
     type(input, '930');

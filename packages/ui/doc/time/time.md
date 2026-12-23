@@ -25,7 +25,7 @@
 Members: `formValue` / `value` (`HH:mm`, `HH:mm:ss` or `null`), `seconds` (seconds since midnight or `null`), `precision` (`'minutes'` or `'seconds'`), `digits`, and `setValue(value)`, which takes text (`14:30`, `۱۴:۳۰`, `1430`), seconds since midnight, a `Date` (its local time) or `null`, and fires no events.
 
 `connected()` sets `inputmode="numeric"` and `autocomplete="off"` unless the input has its own, reads the starting value, and listens for:
-- **`input`:** keeps only digits and colons, adds the colon after two hour digits (and after the minute with `seconds`) when typing forward at the end, writes the text in the field's digits keeping the caret, reads it with `parseTime` ([format](../../../core/doc/dates/format.md)) and validates. `9`, `930`, `1430` and `14:30` are all read.
+- **`input`:** keeps only digits and colons, adds the colon after two hour digits (and after the minute with `seconds`) when typing forward at the end; two digits that can't be an hour (above 23) or a minute (above 59) mean the first was it, so 9, 3, 0 gives `09:30`, writes the text in the field's digits keeping the caret, reads it with `parseTime` ([format](../../../core/doc/dates/format.md)) and validates. `9`, `930`, `1430` and `14:30` are all read.
 - **`blur`:** a valid time is written in full (`930` becomes `09:30`).
 - **`keydown` ArrowUp / ArrowDown:** steps the part under the caret: the hour by an hour, the minute by `step` (at least a minute), the second by `step` (at least a second), wrapping around midnight. An empty field starts from the current time, rounded down to the step. The caret stays in that part, and `input` and `change` fire.
 - **Code assigning `.value`** (`observeProperty`): read as `setValue`.

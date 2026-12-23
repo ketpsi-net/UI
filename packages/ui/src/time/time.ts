@@ -115,9 +115,11 @@ export class KpTime extends KpBehavior<HTMLInputElement> implements KpFormValueP
     // Only digits and colons; the colon after the hour (and the minute, with seconds) while typing forward.
     const cleaned = text.replace(/[^\d:]/g, '');
     if (event.inputType === 'insertText' && atEnd) {
-      if (/^\d{2}$/.test(cleaned)) text = `${cleaned}:`;
-      else if (this.precision === 'seconds' && /^\d{2}:\d{2}$/.test(cleaned)) text = `${cleaned}:`;
-      else text = cleaned;
+      // Two digits that can't be an hour (or minute) mean the first one was it: 9 then 3 is 09:3, not 93:.
+      if (/^\d{2}$/.test(cleaned)) text = Number(cleaned) > 23 ? `0${cleaned[0]}:${cleaned[1]}` : `${cleaned}:`;
+      else if (this.precision === 'seconds' && /^\d{2}:\d{2}$/.test(cleaned)) {
+        text = Number(cleaned.slice(3)) > 59 ? `${cleaned.slice(0, 3)}0${cleaned[3]}:${cleaned[4]}` : `${cleaned}:`;
+      } else text = cleaned;
     } else text = cleaned;
     if (toLocalDigits(text, this.digits) !== host.value) {
       const caret = host.selectionStart ?? text.length;
