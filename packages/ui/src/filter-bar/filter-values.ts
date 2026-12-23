@@ -17,16 +17,26 @@ function controlsNamed(form: HTMLFormElement, name: string): NamedControl[] {
   );
 }
 
-/** Empty is empty (`null`, `''`, `[]`, `false`), numbers compare by value. A value the user would call "no filter". */
-export function isEmptyValue(value: unknown): boolean {
-  return value === null || value === undefined || value === '' || value === false || (Array.isArray(value) && value.length === 0);
+/**
+ * Empty is empty (`null`, `''`, `[]`, and `false` unless `falseIsEmpty` is off), numbers compare by value. A value the
+ * user would call "no filter". `false` is "no filter" for a plain checkbox, but "no" for a tri-state.
+ */
+export function isEmptyValue(value: unknown, falseIsEmpty = true): boolean {
+  return (
+    value === null || value === undefined || value === '' || (falseIsEmpty && value === false) || (Array.isArray(value) && value.length === 0)
+  );
 }
 
 /** Values compare as the user sees them: empty is empty, numbers by value. */
-export function sameValue(a: unknown, b: unknown): boolean {
-  if (isEmptyValue(a) || isEmptyValue(b)) return isEmptyValue(a) && isEmptyValue(b);
+export function sameValue(a: unknown, b: unknown, falseIsEmpty = true): boolean {
+  if (isEmptyValue(a, falseIsEmpty) || isEmptyValue(b, falseIsEmpty)) return isEmptyValue(a, falseIsEmpty) && isEmptyValue(b, falseIsEmpty);
   if (typeof a === 'number' || typeof b === 'number') return Number(a) === Number(b);
   return JSON.stringify(a) === JSON.stringify(b);
+}
+
+/** Whether `false` means "no filter" for the field called `name`: yes for a plain checkbox, no for a tri-state. */
+export function falseIsEmpty(form: HTMLFormElement, name: string): boolean {
+  return !controlsNamed(form, name).some(control => getBehavior(control, KpTriStateCheckbox));
 }
 
 /** The field's value now, disabled or not. */
@@ -53,7 +63,7 @@ export function writeValue(form: HTMLFormElement, name: string, value: unknown):
   const controls = controlsNamed(form, name);
   const first = controls[0];
   if (!first) return false;
-  if (sameValue(currentValue(controls), value)) return true;
+  if (sameValue(currentValue(controls), value, falseIsEmpty(form, name))) return true;
 
   if (first instanceof HTMLInputElement && first.type === 'radio') {
     for (const radio of controls as HTMLInputElement[]) radio.checked = value !== null && value !== undefined && radio.value === String(value);

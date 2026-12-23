@@ -3,6 +3,7 @@ import { fa } from '@ketpsi/ui-locale-fa';
 import { KpDataTable } from '../data-table/data-table';
 import { KpLookup } from '../lookup/lookup';
 import { KpNumber } from '../number/number';
+import { KpTriStateCheckbox } from '../tristate/tristate';
 import { KpFilterBar, type KpFilterChangeDetail, type KpFilterListDetail, type KpSavedFilter } from './filter-bar';
 
 beforeAll(() => {
@@ -271,6 +272,38 @@ describe('kp-filter-bar', () => {
     setLocale(fa);
     expect(ctx.form.querySelector('button[type="submit"]')!.textContent).toBe('اعمال');
     expect(ctx.host.querySelector('[kp-filter-save]')!.textContent).toBe('ذخیرهٔ فیلتر');
+  });
+
+  it('keeps a tri-state\'s either apart from no, in applied and saved values', async () => {
+    defineBehavior(KpTriStateCheckbox);
+    document.body.innerHTML = `
+      <div kp-filter-bar>
+        <form><input name="title"><input type="checkbox" kp-tristate name="changed"></form>
+      </div>`;
+    flushBehaviors();
+    const host = document.querySelector<HTMLElement>('[kp-filter-bar]')!;
+    const form = host.querySelector('form')!;
+    const tri = getBehavior(form.querySelector('input[kp-tristate]')!, KpTriStateCheckbox)!;
+    const bar = getBehavior(host, KpFilterBar)!;
+    const submit = () => form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+
+    tri.state = false;
+    submit();
+    expect(bar.applied).toMatchObject({ changed: false });
+    host.querySelector<HTMLElement>('[kp-filter-save]')!.click();
+    const name = host.querySelector<HTMLInputElement>('[kp-filter-name-input]')!;
+    name.value = 'Unchanged';
+    name.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+    expect(bar.filters[0]!.values).toMatchObject({ changed: false });
+
+    tri.state = null;
+    submit();
+    expect(bar.applied['changed'] ?? null).toBeNull();
+    expect(host.querySelector('[kp-filter-chip-apply]')!.getAttribute('aria-pressed')).not.toBe('true');
+
+    host.querySelector<HTMLElement>('[kp-filter-chip-apply]')!.click();
+    expect(tri.state).toBe(false);
+    expect(host.querySelector('[kp-filter-chip-apply]')!.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('does nothing when there is no form', () => {

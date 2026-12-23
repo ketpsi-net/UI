@@ -13,7 +13,7 @@
 - **States are the checkbox's own:** checked is `true`, unchecked is `false`, mixed (`indeterminate`, drawn as a dash by `kp-checkbox`) is `null`, "either".
 - **Click or Space** goes either → yes → no → either. The browser flips `checked` before `click` handlers run; the behavior then sets `checked` and `indeterminate` for the next state, before the browser fires `input` and `change`, so `change` handlers read the new state.
 - **`state`** property: reads and sets the state (no events). The **`state` attribute** (`true`, `false`, anything else for either) sets it from markup or a binding and is the starting state; without it, a `checked` box starts at `true` and others at either.
-- **Form value:** a box with no `value` attribute gets the value `true`, so a checked box submits `name=true`. For `false`, a `formdata` listener (capture, on the document) adds `name=false` to its form's data; either submits nothing. A disabled box or one with no `name` adds nothing.
+- **Form value:** a box with no `value` attribute gets the value `true`, so a checked box submits `name=true`. For `false`, a `formdata` listener (capture, on the document) adds `name=false` to its form's data; either submits nothing. A disabled box or one with no `name` adds nothing. `formValue` is the state, so `getFormValue` and the filter bar read `true`, `false` or `null` (either).
 - **Form reset** goes back to the starting state ([form-reset](../../../core/doc/forms/form-reset.md)).
 - `disconnected()` clears `indeterminate` and removes the `value` it set.
 

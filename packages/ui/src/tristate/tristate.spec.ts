@@ -1,4 +1,4 @@
-import { defineBehavior, flushBehaviors, getBehavior } from '@ketpsi/ui-core';
+import { defineBehavior, flushBehaviors, getBehavior, getFormValue } from '@ketpsi/ui-core';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { KpTriStateCheckbox } from './tristate';
 
@@ -47,6 +47,15 @@ describe('kp-tristate', () => {
     expect(entries(form)).toEqual([['hasChange', 'true']]);
     tri.state = false;
     expect(entries(form)).toEqual([['hasChange', 'false']]);
+  });
+
+  it('gives getFormValue true, false or null for either', () => {
+    const { form, tri } = render();
+    expect(getFormValue(form)).toEqual({ hasChange: null });
+    tri.state = true;
+    expect(getFormValue(form)).toEqual({ hasChange: true });
+    tri.state = false;
+    expect(getFormValue(form)).toEqual({ hasChange: false });
   });
 
   it('starts from checked or the state attribute, follows it, and goes back on reset', async () => {

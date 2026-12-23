@@ -47,7 +47,7 @@ Texts come from the locale: `filters`, `applyFilter`, `clearFilter`, `saveFilter
 ## With a data table (`for`)
 The table is changed only through its public API. After each `kp-filter-change` the bar compares, per field name, the table's `filters` with the values and calls `setFilter(column, text)` for each column that differs; columns that have a table filter but are not in the values are cleared with `setFilter(column, '')`.
 - **A field's `name` must be the column id.**
-- Text is `String(value)`: numbers as typed digits, dates as `YYYY-MM-DD`, a one-item array as its item. `false`, empty, `null` and longer arrays mean "no filter" (`''`). A checked checkbox gives `true`, which a boolean column reads.
+- Text is `String(value)`: numbers as typed digits, dates as `YYYY-MM-DD`, a one-item array as its item. `false` (from a plain checkbox), empty, `null` and longer arrays mean "no filter" (`''`); a `kp-tristate`'s `false` is "no" and gives `'false'`, its either (`null`) gives `''`. The badge count and a chip's pressed state follow the same rule. A checked checkbox gives `true`, which a boolean column reads.
 - A lookup field gives the item's id, but the table filters lookup columns by their display text, so a lookup field does not filter a lookup column. Use `kp-filter-change` and filter by the id on the server (`query` mode) instead.
 - Each `setFilter` reloads in query mode (a newer query aborts the older); several changed fields mean several quick queries.
 - An id that is not a `kp-data-table` is ignored.

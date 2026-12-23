@@ -11,6 +11,10 @@ function isFormValueProvider(value: object): value is KpFormValueProvider {
   return 'formValue' in value;
 }
 
+function hasFormValueProvider(control: Element): boolean {
+  return getBehaviors(control).some(isFormValueProvider);
+}
+
 type NamedControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 /** The typed value of one control: a behavior's `formValue` when it has one, otherwise the native value. */
@@ -35,7 +39,8 @@ export function getControlValue(control: NamedControl): unknown {
 /**
  * Reads a form into a plain object keyed by control name, keeping types:
  * - `kp-*` controls give their typed `formValue` (numbers, lookup values);
- * - a lone checkbox gives `true`/`false`; several checkboxes with one name give the checked values as an array;
+ * - a lone checkbox gives `true`/`false` (or its behavior's `formValue`: a tri-state gives `null` for either); several
+ *   checkboxes with one name give the checked values as an array;
  * - a radio group gives the checked value or `null`;
  * - `<select multiple>` gives an array;
  * - a file input gives its `File` or `null`, or with `multiple` an array of files.
@@ -59,7 +64,8 @@ export function getFormValue(form: HTMLFormElement): Record<string, unknown> {
       result[name] = checked ? checked.value : null;
     } else if (first instanceof HTMLInputElement && first.type === 'checkbox') {
       const boxes = group as HTMLInputElement[];
-      result[name] = boxes.length === 1 ? first.checked : boxes.filter(box => box.checked).map(box => box.value);
+      if (boxes.length === 1) result[name] = hasFormValueProvider(first) ? getControlValue(first) : first.checked;
+      else result[name] = boxes.filter(box => box.checked).map(box => box.value);
     } else if (group.length === 1) {
       result[name] = getControlValue(first);
     } else {

@@ -18,7 +18,7 @@ Reads the values of a form with their types. A native form gives only strings; w
 - Disabled controls and controls without a name are skipped, like native submission. `submit`, `reset`, `button` and `image` inputs are skipped.
 - Controls are grouped by name with `Map.groupBy`.
 - A radio group gives the checked value or `null`.
-- One checkbox gives `true` or `false`; several checkboxes with one name give an array of the checked values.
+- One checkbox gives `true` or `false`, or its behavior's `formValue` when it has one (a `kp-tristate` gives `null` for either); several checkboxes with one name give an array of the checked values.
 - One control of any other kind gives `getControlValue`; several controls with the same name give an array of their values.
 
 ## Decisions and why

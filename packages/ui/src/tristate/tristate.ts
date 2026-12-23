@@ -32,6 +32,11 @@ export class KpTriStateCheckbox extends KpBehavior<HTMLInputElement> {
     return this.#state;
   }
 
+  /** The state, for `getFormValue` and the filter bar: `true`, `false`, or `null` for either. */
+  get formValue(): KpTriState {
+    return this.#state;
+  }
+
   set state(state: KpTriState) {
     this.#show(state);
   }

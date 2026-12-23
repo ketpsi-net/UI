@@ -1,6 +1,6 @@
 import { ensureId, formatText, getBehavior, getFormValue, getLocale, KpBehavior, onLocaleChange } from '@ketpsi/ui-core';
 import { KpDataTable } from '../data-table/data-table';
-import { isEmptyValue, sameValue, writeValue } from './filter-values';
+import { falseIsEmpty, isEmptyValue, sameValue, writeValue } from './filter-values';
 
 /** A named set of filter values. `values` is plain data (what `getFormValue` returned, without files). */
 export interface KpSavedFilter {
@@ -35,8 +35,8 @@ function plain(values: Record<string, unknown>): Record<string, unknown> {
 }
 
 /** What a data table's filter box would hold for a value: empty for "no filter", the day for a date, else the text. */
-function filterText(value: unknown): string {
-  if (isEmptyValue(value)) return '';
+function filterText(value: unknown, falseMeansEmpty: boolean): string {
+  if (isEmptyValue(value, falseMeansEmpty)) return '';
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   if (Array.isArray(value)) return value.length === 1 ? String(value[0]) : '';
   return String(value);
@@ -274,7 +274,8 @@ export class KpFilterBar extends KpBehavior<HTMLElement> {
   }
 
   #renderCount(): void {
-    const count = this.#applied ? Object.values(this.#applied).filter(value => !isEmptyValue(value)).length : 0;
+    const form = this.#form!;
+    const count = this.#applied ? Object.entries(this.#applied).filter(([name, value]) => !isEmptyValue(value, falseIsEmpty(form, name))).length : 0;
     const badge = this.#toggle!.children[1] as HTMLElement;
     badge.textContent = String(count);
     badge.hidden = count === 0;
@@ -310,7 +311,7 @@ export class KpFilterBar extends KpBehavior<HTMLElement> {
     const applied = this.#applied;
     if (!applied) return false;
     const names = new Set([...Object.keys(applied), ...Object.keys(filter.values)]);
-    for (const name of names) if (!sameValue(applied[name], filter.values[name])) return false;
+    for (const name of names) if (!sameValue(applied[name], filter.values[name], falseIsEmpty(this.#form!, name))) return false;
     return true;
   }
 
@@ -349,7 +350,7 @@ export class KpFilterBar extends KpBehavior<HTMLElement> {
     if (!table) return;
     const current = new Map(table.filters.map(filter => [filter.column, filter.text]));
     const wanted = new Map<string, string>();
-    for (const [name, value] of Object.entries(values)) wanted.set(name, filterText(value));
+    for (const [name, value] of Object.entries(values)) wanted.set(name, filterText(value, falseIsEmpty(this.#form!, name)));
     for (const column of current.keys()) if (!wanted.has(column)) wanted.set(column, '');
     for (const [column, text] of wanted) {
       if ((current.get(column) ?? '') !== text) table.setFilter(column, text);
