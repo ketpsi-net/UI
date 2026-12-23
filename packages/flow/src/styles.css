@@ -22,6 +22,10 @@
 }
 
 @layer kp.components {
+  /* `hidden` beats the display set below, as in @ketpsi/ui (hidden.css). */
+  :where([hidden]:not([hidden='until-found'])) {
+    display: none !important;
+  }
   :where([kp-flow]) {
     position: relative;
     display: block;

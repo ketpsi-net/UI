@@ -1,0 +1,8 @@
+/*
+ * `hidden` hides every element, also one whose component CSS sets `display` (a kp-field is flex, a filter bar's name
+ * box inline-flex): without this the component's `display` beats the browser's own [hidden] rule. `!important` in a
+ * layer beats any normal declaration, the way a CSS reset does it; `hidden="until-found"` keeps its own behavior.
+ */
+:where([hidden]:not([hidden='until-found'])) {
+  display: none !important;
+}

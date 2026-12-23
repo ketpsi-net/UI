@@ -2,6 +2,7 @@
 @layer kp.tokens, kp.components, kp.theme;
 
 @import url('./tokens.css');
+@import url('./hidden.css') layer(kp.components);
 
 @import url('./icon/icon.css') layer(kp.components);
 @import url('./busy/busy.css') layer(kp.components);
