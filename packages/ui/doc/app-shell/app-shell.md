@@ -29,7 +29,7 @@ host.addEventListener('kp-app-nav-drawer', event => (event as CustomEvent<KpAppN
 Attributes on the shell's descendants (the first one inside this shell is used; a nested shell's parts belong to it):
 - `kp-app-header`: the top bar (a flex row; put the toggle, the title, a `kp-menubar` in it).
 - `kp-app-nav-toggle`: the button that opens and closes the drawer. Hidden from 48rem. Gets `type="button"`, `aria-controls` (the nav, which gets an id if it has none) and `aria-expanded`. With no text and no `aria-label` it is named by the locale text `openNavigation`.
-- `kp-app-nav`: the navigation, normally `<nav aria-label="…">`. Give it an accessible name.
+- `kp-app-nav`: the navigation, normally `<nav aria-label="…">`, a direct child of the shell. Give it an accessible name.
 - `kp-app-nav-label`: the text of a navigation item. In the icon rail it is hidden visually but stays in the accessibility tree, so each link keeps its name.
 - `kp-app-nav-collapse`: an optional button that collapses and expands the rail (shown from 48rem). Gets `aria-controls`, `aria-expanded` and, when unnamed, the label `collapseNavigation` or `expandNavigation`.
 - `kp-app-main`: the content. It scrolls (`overflow: auto`); the shell is `100dvh` high, so put it where it can have that height.
@@ -63,6 +63,7 @@ Attributes on the shell's descendants (the first one inside this shell is used; 
 - The shell is `100dvh` high. Inside a taller layout, set `block-size` on the shell.
 - `[kp-app-nav] a[href]` and `button` are styled as items; other elements (headings, separators) are not.
 - Add `kp-app-nav-label` to item texts or the rail shows them, cut off.
+- Shells can nest (a shell in another shell's main content): each shell's drawer and rail state reaches only its own `kp-app-nav`, its direct child.
 
 ## Related
 [menubar](../menubar/menubar.md) · [menu](../menu/menu.md) · [dialog](../dialog/dialog.md) · [splitter](../splitter/splitter.md) · [filter-bar](../filter-bar/filter-bar.md) · [layout](../layout/layout.md) · [index](../index.md)

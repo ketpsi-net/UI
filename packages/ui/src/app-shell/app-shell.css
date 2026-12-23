@@ -82,7 +82,8 @@
     visibility 0s var(--kp-motion-medium);
 }
 
-:where([kp-app-shell][data-nav-open] [kp-app-nav]) {
+/* `>`: the state of a shell reaches its own navigation, never that of a shell nested in its main content. */
+:where([kp-app-shell][data-nav-open] > [kp-app-nav]) {
   inset-inline-start: 0;
   visibility: visible;
   transition: inset-inline-start var(--kp-motion-medium);
@@ -209,17 +210,17 @@
     cursor: pointer;
   }
 
-  :where([kp-app-shell][collapsed] [kp-app-nav]) {
+  :where([kp-app-shell][collapsed] > [kp-app-nav]) {
     inline-size: var(--_app-nav-rail-size);
   }
 
-  :where([kp-app-shell][collapsed] [kp-app-nav] a[href], [kp-app-shell][collapsed] [kp-app-nav] button) {
+  :where([kp-app-shell][collapsed] > [kp-app-nav] a[href], [kp-app-shell][collapsed] > [kp-app-nav] button) {
     justify-content: center;
     padding-inline: 0;
   }
 
   /* Labels leave the layout but stay in the accessibility tree, so each link keeps its name. */
-  :where([kp-app-shell][collapsed] [kp-app-nav-label]) {
+  :where([kp-app-shell][collapsed] > [kp-app-nav] [kp-app-nav-label]) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
