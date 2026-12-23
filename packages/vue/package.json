@@ -1,0 +1,40 @@
+{
+  "name": "@ketpsi/ui-vue",
+  "version": "0.1.0",
+  "description": "Vue support for KetPsi.UI: typed values for kp-* controls, a data table that Vue can unmount, modals holding Vue components, and template types for the components' attributes.",
+  "license": "MIT",
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "vue",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && tsc -p tsconfig.check.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "peerDependencies": {
+    "@ketpsi/ui": "^0.1.0",
+    "@ketpsi/ui-core": "^0.1.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
