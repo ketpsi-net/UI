@@ -1,5 +1,25 @@
 # KetPsi.UI — Release Notes
 
+## 0.2.0
+
+### Breaking changes
+
+- `kp-data-table`: sorting and filters are opt-in per column. A column sorts only with `sortable: true`, and gets a filter box only with `filter: true` (the type's operator) or an operator name. The filter row shows only when a column has a filter. Add these options to tables that relied on the old defaults.
+- `kp-data-table`: titles follow the page direction, and number and date values sit on the left in every language. A column's `align` still sets both.
+- `kp-busy`: the busy element can't be used while the ring runs. Form controls get `disabled`, other elements `inert` with the disabled look. `kp-busy-interactive`, or `markBusy(element, { interactive: true })`, keeps an element usable.
+
+### New
+
+- `kp-data-table`: `merge: true` or `merge: (previous, row) => boolean` shows neighbouring rows that belong together as one cell. Editing it changes every row in it, and the Excel export writes merged cells (`KpSheet.merges` in `@ketpsi/ui-core`).
+- `@ketpsi/ui-core`: `filterOperatorOf(column)` gives the filter operator a column uses.
+- `kp-slider` and `kp-range-slider`: `tick-labels` writes the values under the steps, and `hover-value` shows a tooltip with the value under the mouse.
+
+### Fixes
+
+- `kp-data-table`: a `kp-table-command="add"` button is enabled once an editable definition arrives, also when the table is registered after the components start.
+- `kp-data-table`: date cells keep their border on the left in right-to-left tables.
+- `@ketpsi/ui-charts`: axis labels, category names and values read in the page direction, so Persian and Arabic labels keep their word order.
+
 ## 0.1.2
 
 - New package `@ketpsi/ui-code`: `pre[kp-code]` shows code with syntax colours, a copy button and line numbers, and always reads left to right. Its own small tokenizer colours the code with no other dependency, and the text stays plain (CSS Custom Highlight API). Languages are separate entries, so an app loads only what it shows: `@ketpsi/ui-code/web` (HTML, CSS, JavaScript, TypeScript), `/json` and `/csharp`; `defineLanguage` adds more.
