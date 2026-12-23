@@ -1,5 +1,21 @@
 # KetPsi.UI — Release Notes
 
+## 0.2.1
+
+### Visible changes
+
+- `kp-number`: the number sits on the left in both page directions, like number columns in `kp-data-table` and the `kp-date`, `kp-time` and `kp-mask` inputs. In left-to-right pages it was on the right. `text-align` on the `kp-field` still overrides it.
+
+### Fixes
+
+- `hidden` hides every element, also one whose component CSS sets `display`: `<div kp-field hidden>`, `data-show-if` on a `kp-field`, and the filter bar's name box and saved row. `@ketpsi/ui`, `@ketpsi/ui-charts`, `@ketpsi/ui-flow` and `@ketpsi/ui-code` carry the rule.
+- `kp-time`: typing 9, 3, 0 gives `09:30`. Two digits that can't be an hour (above 23) or a minute (above 59) mean the first digit was it.
+- `kp-pagination`: focus stays on the pagination when its buttons are rebuilt, also when the app cancels `kp-page-change` and sets `page` after loading.
+- `kp-field`: it sets up once its control appears, so `<fieldset kp-field kp-rating>` works without a warning, and so does a control a framework renders later.
+- `kp-app-shell`: a shell's drawer and rail state reaches only its own `kp-app-nav` (a direct child), not that of a shell nested in its main content.
+- `kp-tristate` and `kp-filter-bar`: a tri-state's either (`null`) is no longer read as no (`false`). `kp-tristate` has `formValue`, `getFormValue` reads it for a lone checkbox, and the filter bar keeps the two apart in applied and saved values, the count badge and the table filter.
+- `withLoading`: it removes `kp-loading` only when it set it, so an attribute the page had set stays.
+
 ## 0.2.0
 
 ### Breaking changes

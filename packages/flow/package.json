@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-flow",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Flow diagrams for KetPsi.UI: kp-flow places the app's own node elements on a canvas that pans and zooms, draws their ports and connections, lets the user connect and move them, and lays out flows that have no positions. Follows the theme, light and dark, and the reading direction.",
   "license": "MIT",
   "author": "KetPsi",
@@ -43,7 +43,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.2.0"
+    "@ketpsi/ui-core": "^0.2.1"
   },
   "publishConfig": {
     "access": "public",
