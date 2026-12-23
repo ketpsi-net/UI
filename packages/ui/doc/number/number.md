@@ -50,7 +50,7 @@ Assignment by code: `input.value = 1250.5` (a number) goes to `setNumber`; assig
 On blur a trailing decimal mark and a lone minus are removed. On disconnect the custom validity is cleared.
 
 ## CSS
-`:where(input[kp-number])`: `direction: ltr` (digits and the minus sign always read left to right) and `font-variant-numeric: tabular-nums`, in `@layer kp.components`. The number sits at the end of the line, like a number column in `kp-data-table`: `text-align: right`, and `left` under `:dir(rtl)`. `text-align` on the field overrides it. `:dir()` follows the HTML `dir` attribute, not the CSS `direction` set on the input, so it still sees the page direction. The rest of the look comes from [field](../field/field.md).
+`:where(input[kp-number])`: `direction: ltr` (digits and the minus sign always read left to right) and `font-variant-numeric: tabular-nums`, in `@layer kp.components`. The number sits on the left in both page directions (`text-align: left`), like a number column in `kp-data-table` and the `kp-date`, `kp-time` and `kp-mask` boxes. `text-align` on the field overrides it. The rest of the look comes from [field](../field/field.md).
 
 ## Decisions and why
 - **It needs `type="text"`.** `type="number"` rejects Persian digits and separators such as `٫`, so the component could not convert them. It warns on another type.
