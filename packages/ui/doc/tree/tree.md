@@ -25,7 +25,7 @@ behavior.select(['12']); // opens its parents; fires no event
 ```
 
 ## How it works
-`attribute = 'kp-tree'`, `hosts = ['ul', 'ol']`, `observedAttributes = ['multiple']` (sets `aria-multiselectable`). Give it an `aria-label` or `aria-labelledby`.
+`attribute = 'kp-tree'`, `hosts = ['ul', 'ol']`, `observedAttributes = ['multiple']` (sets `aria-multiselectable`). A `multiple` property is mirrored to the attribute (`host.multiple = true` sets it), because React writes `multiple` as a property, never as an attribute ([reflect-attribute](../../../core/doc/dom/reflect-attribute.md)). Give it an `aria-label` or `aria-labelledby`.
 
 - `connected()`: `role="tree"`. A `MutationObserver` (children and subtree, paused while it rewrites attributes) keeps every `li` in order: `role="treeitem"`, `aria-level` (from nesting), `aria-selected` (`false` unless set), and for a branch `role="group"` on its nested list, `aria-expanded` (`false` unless set) and `hidden` on the group when closed. A leaf loses `aria-expanded`. One item has `tabindex="0"`: the selected one, else the first visible.
 - Reading: `items` (every item, open or not), `visibleItems` (all ancestors open), `selectedItems`, `values`, `multiple`. A value is `data-value`, else the item's own label text (without the nested group). Items of a nested `kp-tree` belong to that tree.

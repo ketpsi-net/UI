@@ -40,6 +40,7 @@ The framework-free foundation of KetPsi.UI. It provides the attribute behavior r
 | [dom/typeahead](dom/typeahead.md) | `createTypeahead`: type-ahead shared by menu, list and tree |
 | [dom/virtual-window](dom/virtual-window.md) | `KpVirtualWindow`: renders only the rows on screen (list, lookup popup, data table) |
 | [dom/observe-property](dom/observe-property.md) | Observe `input.value = x` made by code, through a shared instance accessor |
+| [dom/reflect-attribute](dom/reflect-attribute.md) | `reflectBooleanAttribute`: a boolean property that mirrors an attribute, for frameworks that set `multiple` as a property |
 | [dom/template](dom/template.md) | Cached HTML template to fragment |
 | [forms/custom-error](forms/custom-error.md) | `setCustomError`, `getCustomError`: one custom validity message per source, so parts don't erase each other's |
 | [forms/form-reset](forms/form-reset.md) | `onFormReset`: run code after a form reset has restored the default values |

@@ -1,4 +1,4 @@
-import { createTypeahead, KpBehavior } from '@ketpsi/ui-core';
+import { createTypeahead, KpBehavior, reflectBooleanAttribute } from '@ketpsi/ui-core';
 
 /**
  * `<ul kp-tree>`: a tree view (ARIA tree) made of nested lists. An `li` with a nested `ul` is a branch; the `li`'s
@@ -79,6 +79,8 @@ export class KpTree extends KpBehavior<HTMLElement> {
   override connected(): void {
     const host = this.host;
     host.setAttribute('role', 'tree');
+    // `host.multiple = true` (React writes `multiple` as a property) sets the attribute, as on a native select.
+    reflectBooleanAttribute(host, 'multiple', this.signal);
     const options = { signal: this.signal };
     host.addEventListener('keydown', event => this.#onKey(event), options);
     host.addEventListener('click', event => this.#onClick(event), options);

@@ -50,6 +50,7 @@ export {
 export { addIdReference, ensureId, uniqueId } from './dom/ids';
 export { getIcon, onIconsRegistered, registerIcons, type KpIconDefinition, type KpIconSet, type KpRegisteredIcon } from './icons/icons';
 export { observeProperty, setPropertySilently, type ObservableProperty } from './dom/observe-property';
+export { reflectBooleanAttribute } from './dom/reflect-attribute';
 export { renderTemplate } from './dom/template';
 export { createTypeahead } from './dom/typeahead';
 export { KpVirtualWindow, parseVirtual, shouldVirtualize, VIRTUAL_THRESHOLD, type KpVirtualWindowOptions } from './dom/virtual-window';

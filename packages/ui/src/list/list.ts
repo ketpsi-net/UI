@@ -1,4 +1,4 @@
-import { createTypeahead, KpBehavior, KpVirtualWindow, nextRovingIndex, parseVirtual, shouldVirtualize, VIRTUAL_THRESHOLD } from '@ketpsi/ui-core';
+import { createTypeahead, KpBehavior, KpVirtualWindow, nextRovingIndex, parseVirtual, reflectBooleanAttribute, shouldVirtualize, VIRTUAL_THRESHOLD } from '@ketpsi/ui-core';
 import { listFormControl, releaseListFormControl, syncListFormControl } from './list-form-control';
 import { childGroup, isItemDisabled, itemLabel, itemValue, leafItems, leavesUnder, listItems, setWindowedItems } from './list-items';
 
@@ -114,6 +114,8 @@ export class KpList extends KpBehavior<HTMLElement> {
   override connected(): void {
     const host = this.host;
     host.setAttribute('role', 'listbox');
+    // `host.multiple = true` (React writes `multiple` as a property) sets the attribute, as on a native select.
+    reflectBooleanAttribute(host, 'multiple', this.signal);
     const options = { signal: this.signal };
     host.addEventListener('keydown', event => this.#onKey(event), options);
     host.addEventListener('click', event => this.#onClick(event), options);
