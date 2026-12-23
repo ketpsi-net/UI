@@ -89,16 +89,7 @@ export class KpPagination extends KpBehavior<HTMLElement> {
     if (page === this.page) return;
     const event = new CustomEvent('kp-page-change', { bubbles: true, cancelable: true, detail: { page } });
     if (!this.host.dispatchEvent(event)) return;
-    const focusedPage = (document.activeElement as HTMLElement | null)?.dataset?.['page'];
-    const keepFocusOn = (document.activeElement as HTMLElement | null)?.getAttribute('kp-page-step');
-    this.page = page; // re-renders
-    // Keep keyboard focus on the same control after the buttons are rebuilt.
-    const target = keepFocusOn
-      ? this.#list?.querySelector<HTMLElement>(`[kp-page-step="${keepFocusOn}"]`)
-      : focusedPage !== undefined
-        ? this.#list?.querySelector<HTMLElement>('[aria-current="page"]')
-        : null;
-    target?.focus();
+    this.page = page; // re-renders, keeping focus (see #render)
   }
 
   #render(): void {
@@ -140,7 +131,17 @@ export class KpPagination extends KpBehavior<HTMLElement> {
       else button(entry, formatText(text.page, { page: entry }), toLocalDigits(String(entry), digits));
     }
     button(page + 1, text.nextPage, '', 'next');
+    // Rebuilding drops focus from the old buttons. Keep it on the same control: the previous or next button, else the
+    // current page (also when the app sets the page later, after canceling kp-page-change), whenever it was inside.
+    const active = document.activeElement instanceof HTMLElement && list.contains(document.activeElement) ? document.activeElement : null;
+    const step = active?.getAttribute('kp-page-step');
     list.replaceChildren(...items);
+    if (!active) return;
+    const candidates = [
+      step ? list.querySelector<HTMLButtonElement>(`[kp-page-step="${step}"]`) : null,
+      list.querySelector<HTMLButtonElement>('[aria-current="page"]'),
+    ];
+    candidates.find(candidate => candidate && !candidate.disabled)?.focus();
   }
 }
 

@@ -17,7 +17,7 @@ Three navigation components in one file: `KpBreadcrumb` (`<nav kp-breadcrumb>`),
 ### `KpPagination`
 `hosts = ['nav']`, `observedAttributes = ['page', 'pages', 'siblings']`. Attributes: `page` (from 1, clamped), `pages` (at least 1), `siblings` (pages on each side of the current one, default 1).
 - It appends a `ul[kp-pagination-list]` and renders: Previous (`kp-page-step="previous"`, disabled on page 1), the pages from `pageList`, Next. Page buttons carry `data-page` and a localized label `page` (`{page}`); the current one has `aria-current="page"`; gaps are `li[kp-pagination-gap][aria-hidden]` with `…`. Numbers use the locale's digits. The nav gets `aria-label` = `pagination` when it has none. It re-renders on attribute and locale changes.
-- Choosing a page dispatches a cancelable, bubbling `kp-page-change` (`detail: { page }`); when not canceled it sets `page`. Cancel it to load the data first, then set `page` yourself. After the buttons are rebuilt, focus returns to the same step button, or to the current page button.
+- Choosing a page dispatches a cancelable, bubbling `kp-page-change` (`detail: { page }`); when not canceled it sets `page`. Cancel it to load the data first, then set `page` yourself. Whenever the buttons are rebuilt with focus inside them (a click, or `page` set later after a canceled change), focus returns to the same step button, or to the current page button when that step is disabled or focus was on a page.
 - `page` and `pages` are also properties.
 
 ### `pageList(page, pages, siblings)` (exported)

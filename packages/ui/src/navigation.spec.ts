@@ -180,6 +180,38 @@ describe('kp-pagination', () => {
   });
 });
 
+describe('kp-pagination focus', () => {
+  it('keeps focus on the page when the app cancels kp-page-change and sets the page later', () => {
+    render('<nav kp-pagination page="1" pages="5"></nav>');
+    const nav = document.querySelector<HTMLElement>('nav')!;
+    const pagination = getBehavior(nav, KpPagination)!;
+    nav.addEventListener('kp-page-change', event => event.preventDefault());
+    const two = nav.querySelector<HTMLButtonElement>('button[data-page="2"]')!;
+    two.focus();
+    two.click();
+    flushBehaviors();
+    expect(pagination.page).toBe(1);
+    pagination.page = 2; // after loading
+    flushBehaviors();
+    expect(document.activeElement).toBe(nav.querySelector('[aria-current="page"]'));
+    expect(document.activeElement!.getAttribute('data-page')).toBe('2');
+  });
+
+  it('keeps focus on Next, and moves it to the current page when Next becomes disabled', () => {
+    render('<nav kp-pagination page="3" pages="5"></nav>');
+    const nav = document.querySelector<HTMLElement>('nav')!;
+    const next = () => nav.querySelector<HTMLButtonElement>('[kp-page-step="next"]')!;
+    next().focus();
+    next().click();
+    flushBehaviors();
+    expect(document.activeElement).toBe(next());
+    next().click();
+    flushBehaviors();
+    expect(next().disabled).toBe(true);
+    expect(document.activeElement!.getAttribute('data-page')).toBe('5');
+  });
+});
+
 describe('kp-stepper', () => {
   it('marks complete, current and upcoming steps', () => {
     render('<ol kp-stepper current="2"><li>Info</li><li>Accounts</li><li>Review</li></ol>');
