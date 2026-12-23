@@ -1,0 +1,44 @@
+{
+  "name": "@ketpsi/ui-react",
+  "version": "0.1.0",
+  "description": "React support for KetPsi.UI: typed values for kp-* controls, custom events, a data table that React can unmount, and modals holding React content.",
+  "license": "MIT",
+  "keywords": [
+    "ketpsi",
+    "ui",
+    "react",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "doc"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "prepack": "node ../../scripts/package-files.mjs add",
+    "postpack": "node ../../scripts/package-files.mjs remove"
+  },
+  "peerDependencies": {
+    "@ketpsi/ui": "^0.1.0",
+    "@ketpsi/ui-core": "^0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
