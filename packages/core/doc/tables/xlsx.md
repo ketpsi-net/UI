@@ -16,7 +16,7 @@ downloadBlob(blob, 'cash.xlsx');
 ```
 
 ## How it works
-- `KpSheet`: `name` (sheet tab; characters Excel forbids, `\ / ? * [ ] :`, become spaces, at most 31 characters, default `Sheet1`), `rtl` (right-to-left sheet), `columns` (`{ title, width? }`, width in CSS pixels), `rows` and an optional bold `footer` row (for totals). `KpSheetCell` is `string | number | boolean | null | undefined`.
+- `KpSheet`: `name` (sheet tab; characters Excel forbids, `\ / ? * [ ] :`, become spaces, at most 31 characters, default `Sheet1`), `rtl` (right-to-left sheet), `columns` (`{ title, width? }`, width in CSS pixels), `rows`, an optional bold `footer` row (for totals) and optional `merges`: `KpSheetMerge` `{ row, column, rows }` merges `rows` data rows from `row` (0 is the first data row) down in `column`; Excel shows the first row's value, so leave the others empty. `KpSheetCell` is `string | number | boolean | null | undefined`.
 - `createXlsx` writes one sheet with a **bold, frozen header row**, the rows, the optional bold footer, the column widths (pixels divided by 7, at least 6 characters, default 100 px) and `rightToLeft` when `rtl`.
 - Numbers (finite) and booleans stay typed in Excel; strings are inline strings; `null`, `undefined`, `''` and non-finite numbers leave the cell empty. Control characters XML 1.0 forbids are removed from text.
 - The file is a hand-written zip with the files **stored, not compressed**, a CRC-32 per file and the few XML parts Excel needs (content types, relationships, workbook, styles, sheet). File names are flagged UTF-8.

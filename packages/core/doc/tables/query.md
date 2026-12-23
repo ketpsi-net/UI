@@ -13,6 +13,7 @@ const rows = sortRows(filterRows(all, columns, filter ? [filter] : []), columns,
 ## How it works
 - `KpQueryColumn<T>` is `{ id, column }`; `KpDisplayText<T>` is `(column, row) => string`, the text the user sees (used to filter and sort lookup and formatted columns; default `String(value)`).
 - `defaultFilterOperator(column)`: `contains` for `text` and `lookup`, `equal` for the other types.
+- `filterOperatorOf(column)`: the operator the column's `filter` names, or `defaultFilterOperator` when it is `true`.
 - `parseFilter(id, column, text, locale = current)`: Persian digits become Latin and the text is trimmed. Returns `null` (the filter is ignored) when the text is empty or cannot be read for the column type, otherwise `{ column: id, operator, text, value }` with the operator from `column.filter` or the default.
   - `number`: thousands separators (`,`, spaces, `٬`) are removed and `٫` or `/` become the decimal point.
   - `date`: read with `parseDay` in the locale's calendar ([format](../dates/format.md)); `value` is the **day number**.

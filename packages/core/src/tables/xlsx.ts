@@ -10,6 +10,14 @@ export interface KpSheet {
   readonly rows: readonly (readonly KpSheetCell[])[];
   /** A last row in bold, e.g. column totals. */
   readonly footer?: readonly KpSheetCell[];
+  /** Merged cells: `rows` data rows from `row` (0 = the first data row) down in `column`. The first row's value shows. */
+  readonly merges?: readonly KpSheetMerge[];
+}
+
+export interface KpSheetMerge {
+  readonly row: number;
+  readonly column: number;
+  readonly rows: number;
 }
 
 const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
@@ -59,8 +67,18 @@ function worksheet(sheet: KpSheet): string {
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
     `<sheetViews><sheetView workbookViewId="0"${sheet.rtl ? ' rightToLeft="1"' : ''}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` +
     (widths ? `<cols>${widths}</cols>` : '') +
-    `<sheetData>${rows.join('')}</sheetData></worksheet>`
+    `<sheetData>${rows.join('')}</sheetData>` +
+    mergeCells(sheet.merges) +
+    `</worksheet>`
   );
+}
+
+function mergeCells(merges: readonly KpSheetMerge[] | undefined): string {
+  const ranges = (merges ?? []).filter(merge => merge.rows > 1);
+  if (!ranges.length) return '';
+  // Data rows start at sheet row 2, under the header.
+  const refs = ranges.map(({ row, column, rows }) => `<mergeCell ref="${columnName(column)}${row + 2}:${columnName(column)}${row + rows + 1}"/>`);
+  return `<mergeCells count="${refs.length}">${refs.join('')}</mergeCells>`;
 }
 
 function cellXml(cell: KpSheetCell, reference: string, bold: boolean): string {

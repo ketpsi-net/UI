@@ -21,6 +21,11 @@ export function defaultFilterOperator(column: KpColumn<unknown>): KpFilterOperat
   return type === 'text' || type === 'lookup' ? 'contains' : 'equal';
 }
 
+/** The column's filter operator: the one its `filter` names, else the type's default. */
+export function filterOperatorOf(column: KpColumn<unknown>): KpFilterOperator {
+  return typeof column.filter === 'string' ? column.filter : defaultFilterOperator(column);
+}
+
 /**
  * Reads filter text for a column: Persian digits become Latin, a number column gets a number (separators removed),
  * a date column an ISO date read in the locale's calendar, a boolean column `true`/`false`. Returns `null` when the
@@ -29,7 +34,7 @@ export function defaultFilterOperator(column: KpColumn<unknown>): KpFilterOperat
 export function parseFilter(id: string, column: KpColumn<unknown>, text: string, locale: KpLocale = getLocale()): KpFilter | null {
   const typed = toLatinDigits(text).trim();
   if (typed === '') return null;
-  const operator = column.filter || defaultFilterOperator(column);
+  const operator = filterOperatorOf(column);
   let value: unknown = typed;
   switch (column.type ?? 'text') {
     case 'number': {

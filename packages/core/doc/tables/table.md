@@ -14,8 +14,8 @@ KetPsiUI.table('cash', defineTable<Cash>({
   load: (_params, { signal }) => fetch('/api/cash', { signal }).then(r => r.json()),
   columns: [
     { field: 'code', title: 'Code', type: 'number', width: 90, locked: true, frozen: true, editable: false, number: { grouping: false } },
-    { field: 'name', title: 'Name', width: 200, required: true },
-    { field: 'amount', title: 'Balance', type: 'number', width: 150, total: 'sum', number: { precision: 2 } },
+    { field: 'name', title: 'Name', width: 200, required: true, sortable: true, filter: true },
+    { field: 'amount', title: 'Balance', type: 'number', width: 150, total: 'sum', number: { precision: 2 }, sortable: true },
     { field: 'active', title: 'Active', type: 'boolean', width: 80 },
   ],
   selection: 'multiple',
@@ -39,9 +39,10 @@ The value comes from `field` (a key of the row), or from `value(row)` for a comp
 | `number` | `{ precision?, grouping? }`: digits after the decimal mark (default: as many as the value has), thousands grouping (default `true`) |
 | `format(value, row)` | Text for the cell instead of the default for the type |
 | `width` | CSS pixels; without it the browser sizes the column |
-| `align` | `start`, `center`, `end`; default `end` for numbers, `center` for booleans, left for dates (in every language, as a date reads left to right), `start` otherwise |
-| `sortable` | Default `true` |
-| `filter` | A `KpFilterOperator`, or `false` for no filter box. Default `contains` for text and lookups, `equal` for the other types |
+| `align` | Where the values sit: `start`, `center`, `end`. Default: left for numbers and dates in every language (they read left to right), `center` for booleans, `start` otherwise. Titles are text and follow the page direction (`start`), also over numbers and dates; a boolean column's title stays centered. A set `align` is used for the title too |
+| `sortable` | `true`: the user can sort by this column. Default `false` |
+| `filter` | A filter box for this column: `true` uses the type's operator (`contains` for text and lookups, `equal` for the other types), or name a `KpFilterOperator`. Default `false`: no filter box |
+| `merge` | Neighbouring rows that belong together show the value once, as one merged cell (an order number over its lines). `true` merges equal, non-empty values; a function `(previous, row) => boolean` decides, for example `(a, b) => a.orderId === b.orderId` so equal amounts of two orders don't merge. Default `false`. See [data-table](../../../ui/doc/data-table/data-table.md) |
 | `hidden` | Starts hidden; the column chooser can show it |
 | `locked` | The user cannot hide, move or resize it (like a code column) |
 | `frozen` | Stays at the start edge while the rows scroll sideways (freeze panes). Frozen columns come first, after the selection and row-number columns, which are always frozen. Give a frozen column a `width` |
@@ -67,7 +68,7 @@ Filter operators (`KpFilterOperator`): `contains`, `startsWith`, `endsWith`, `eq
 | `selection` | `'none'`, `'single'` (default) or `'multiple'` (adds a checkbox column) |
 | `virtual`, `virtualThreshold` | Windowing: render only the rows on screen. Default: on when a page has more than `virtualThreshold` (200) rows, so with `pageSize: 0` or a large page; `true` forces it on, `false` off. Off while a row detail is open |
 | `pageSize`, `pageSizes` | Rows per page (default 20; `0` shows all) and the choices of the page-size box (default `[10, 20, 50, 100]`; include `0` for "all") |
-| `filters` | Show the filter row. Default `true` |
+| `filters` | `false` hides the filter row. The row is shown only when at least one column has a `filter`. Default `true` |
 | `reorder` | Adds a drag-handle column at the start: the user moves rows by dragging the handle or with Alt+Shift+Up / Down (Home / End). Client tables with no sort active only; a sorted or server (`query`) table shows disabled handles, a tree table none. The new order is the table's row order and is reported by `changes.order` / `changes.moved` and the cancelable `kp-row-reorder` event ([data-table](../../../ui/doc/data-table/data-table.md#row-reorder-reorder-true)). Default `false` |
 | `editable` | Cells can be edited, rows added and removed. Default `false` |
 | `newRow()` | A new row for `addRow()`. Default: an object with every column `field` set to `null` |

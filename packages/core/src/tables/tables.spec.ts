@@ -122,6 +122,12 @@ describe('xlsx', () => {
     expect(end.getUint32(0, true)).toBe(0x06054b50);
     expect(end.getUint16(10, true)).toBe(6);
   });
+
+  it('writes merged cells under the header', async () => {
+    const blob = createXlsx({ columns: [{ title: 'Order' }, { title: 'Item' }], rows: [[7, 'a'], [null, 'b'], [8, 'c']], merges: [{ row: 0, column: 0, rows: 2 }, { row: 2, column: 1, rows: 1 }] });
+    const text = new TextDecoder().decode(new Uint8Array(await blob.arrayBuffer()));
+    expect(text).toContain('</sheetData><mergeCells count="1"><mergeCell ref="A2:A3"/></mergeCells></worksheet>');
+  });
 });
 
 describe('table definition: reorder and cell editors', () => {

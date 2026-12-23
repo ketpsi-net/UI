@@ -2,7 +2,7 @@ import {
   columnTotal,
   columnValue,
   createXlsx,
-  defaultFilterOperator,
+  filterOperatorOf,
   digitsFor,
   downloadBlob,
   ensureId,
@@ -16,6 +16,7 @@ import {
   KpBehavior,
   type KpColumn,
   type KpFilter,
+  type KpSheetMerge,
   type KpSort,
   type KpTableDetailContent,
   type KpTableHandle,
@@ -478,10 +479,16 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
       this.#tree.changed();
       for (let node = this.#tree.nodeOf(row)?.parent; node; node = node.parent) rows.push(node.item);
     }
+    // A merged column's cells depend on the rows above and below, so those are drawn again too.
+    const merging = this.#layout.visible.some(({ column }) => column.merge);
+    const page = this.pageRows;
     for (const each of rows) {
-      const index = this.pageRows.indexOf(each);
-      const tr = index < 0 ? undefined : this.#trAt(index);
-      if (tr) this.#renderRow(tr, each, index);
+      const index = page.indexOf(each);
+      if (index < 0) continue;
+      for (const at of merging ? [index - 1, index, index + 1] : [index]) {
+        const tr = at < 0 || at >= page.length ? undefined : this.#trAt(at);
+        if (tr) this.#renderRow(tr, page[at]!, at);
+      }
     }
     this.#renderTotals();
     this.#applyFrozen();
@@ -513,11 +520,29 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     const rows = this.rows;
     const totals = columns.map(({ id, column }) => this.#totalOf(id, column));
     const name = definition?.exportName ?? (this.host.getAttribute('aria-label') || this.#header?.title || this.host.id || 'table');
+    // Merged columns become merged cells; a tree table's rows don't merge.
+    const merges: KpSheetMerge[] = [];
+    const cells = rows.map(row => columns.map(({ column }) => sheetValue(column, columnValue(column, row), row, this.#lookupTexts)));
+    if (!this.#tree) {
+      columns.forEach(({ column }, columnIndex) => {
+        if (!column.merge) return;
+        for (let start = 0; start < rows.length; ) {
+          let end = start;
+          while (end + 1 < rows.length && joins(column, rows[end]!, rows[end + 1]!)) end++;
+          if (end > start) {
+            merges.push({ row: start, column: columnIndex, rows: end - start + 1 });
+            for (let index = start + 1; index <= end; index++) cells[index]![columnIndex] = null;
+          }
+          start = end + 1;
+        }
+      });
+    }
     const blob = createXlsx({
       name,
       rtl: getComputedStyle(this.host).direction === 'rtl',
       columns: columns.map(({ column, width }) => ({ title: column.title, ...(width === undefined ? {} : { width }) })),
-      rows: rows.map(row => columns.map(({ column }) => sheetValue(column, columnValue(column, row), row, this.#lookupTexts))),
+      rows: cells,
+      ...(merges.length ? { merges } : {}),
       ...(totals.some(total => total !== undefined) ? { footer: totals.map(total => (typeof total === 'number' ? total : total === undefined || total === null ? null : String(total))) } : {}),
     });
     downloadBlob(blob, fileName ?? `${name}.xlsx`);
@@ -1011,9 +1036,9 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
           title.setAttribute('kp-data-table-title', '');
           title.textContent = column.column.title;
           th.append(title);
-          th.style.textAlign = alignOf(column.column);
+          th.style.textAlign = titleAlignOf(column.column);
           const sort = this.#sort.find(item => item.column === column.id);
-          if (column.column.sortable !== false) {
+          if (column.column.sortable === true) {
             th.setAttribute('aria-sort', sort ? sort.direction : 'none');
             th.setAttribute('kp-sortable', '');
           }
@@ -1031,7 +1056,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
       }),
     );
 
-    const showFilters = definition !== undefined && definition.filters !== false;
+    const showFilters = definition !== undefined && definition.filters !== false && columns.some(column => column.kind === 'data' && hasFilter(column.column));
     parts.filterRow.hidden = !showFilters;
     parts.filterRow.replaceChildren(
       ...columns.map((column, index) => {
@@ -1039,7 +1064,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         td.setAttribute('role', 'gridcell');
         td.setAttribute('aria-colindex', String(index + 1));
         td.tabIndex = -1;
-        if (column.kind !== 'data' || column.column.filter === false) return td;
+        if (column.kind !== 'data' || !hasFilter(column.column)) return td;
         const label = formatText(text.filterColumn, { column: column.column.title });
         let control: HTMLInputElement | HTMLSelectElement;
         if (column.column.type === 'boolean') {
@@ -1049,7 +1074,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
           control = document.createElement('input');
           control.type = 'search';
           control.autocomplete = 'off';
-          control.setAttribute('data-operator', column.column.filter || defaultFilterOperator(column.column as KpColumn<unknown>));
+          control.setAttribute('data-operator', filterOperatorOf(column.column as KpColumn<unknown>));
         }
         control.setAttribute('kp-data-table-filter', '');
         control.dataset['column'] = column.id;
@@ -1220,6 +1245,11 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         if (rolledUp) td.setAttribute('data-rollup', '');
         if (column.id === treeColumn && place) this.#treeCell(td, place.level, place.expandable && tree!.hasChildren(row), place.expanded);
         td.style.textAlign = alignOf(column.column);
+        if (column.column.merge) {
+          const page = this.pageRows;
+          td.toggleAttribute('data-merged', this.#mergesWith(column.column, page[index - 1], row));
+          td.toggleAttribute('data-merge-next', this.#mergesWith(column.column, row, page[index + 1]));
+        }
         // A date and its time read left to right as one run; on an RTL page the space between them would flip the order.
         // `dir`, not CSS `direction`, so the date editor and its calendar button (which follow `:dir()`) agree too.
         if (column.column.type === 'date') td.dir = 'ltr';
@@ -1448,6 +1478,9 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
 
   // ---- commands ------------------------------------------------------------------------------------------------
 
+  /** `add` and `remove` buttons this table disabled because its definition was missing or not editable. */
+  #lockedCommands = new WeakSet<HTMLButtonElement>();
+
   #commandTargets(): HTMLElement[] {
     const id = this.host.id;
     return id ? [...document.querySelectorAll<HTMLElement>(`[kp-for="${CSS.escape(id)}"]`)] : [];
@@ -1463,7 +1496,16 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         if ('disabled' in element) (element as HTMLButtonElement).disabled = disabled;
         else element.setAttribute('aria-disabled', String(disabled));
       }
-      if ((command === 'add' || command === 'remove') && 'disabled' in element && !this.#definition?.editable) (element as HTMLButtonElement).disabled = true;
+      if ((command === 'add' || command === 'remove') && 'disabled' in element) {
+        const button = element as HTMLButtonElement;
+        if (!this.#definition?.editable) {
+          // Remember the buttons this table disabled, so it enables only those once an editable definition arrives.
+          if (!button.disabled) this.#lockedCommands.add(button);
+          button.disabled = true;
+        } else if (this.#lockedCommands.delete(button) && command === 'add') {
+          button.disabled = false;
+        }
+      }
     }
   }
 
@@ -1544,7 +1586,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
 
   #cycleSort(id: string, add: boolean): void {
     const column = this.#layout.find(id);
-    if (!column || column.sortable === false) return;
+    if (!column || column.sortable !== true) return;
     const current = this.#sort.find(sort => sort.column === id)?.direction;
     const next = current === undefined ? 'ascending' : current === 'ascending' ? 'descending' : null;
     this.sortBy(id, next, add);
@@ -2004,6 +2046,9 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
       else this.#dropDetail(key);
       const button = tr.querySelector('[kp-data-table-expand]');
       button?.replaceWith(this.#expandButton(open));
+      // The detail now stands between this row and the next one (or no longer does): their merged cells change.
+      this.#updateMerges(index);
+      this.#updateMerges(index + 1);
       if (!open && this.#focus.section === 'body' && this.#focus.row === index && this.#focus.detail) {
         this.#focus = { ...this.#focus, detail: false };
         if (this.host.contains(document.activeElement) || document.activeElement === document.body) this.#focusCurrent();
@@ -2211,22 +2256,57 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
   #setValue(row: T, id: string, value: unknown): void {
     const column = this.#layout.find(id);
     if (!column?.field) return;
-    const oldValue = columnValue(column, row);
-    const changed = !sameValue(oldValue, value);
-    if (changed) {
-      (row as Record<string, unknown>)[column.field] = value;
-      if (this.statusOf(row) === 'unchanged') this.#status.set(row as object, 'changed');
-      this.#touched.add(row as object);
-      const change: KpCellChange<T> = { row, column: id, value, oldValue };
+    // A merged cell shows one value for its rows, so a new value goes to all of them.
+    const rows = column.merge ? this.#mergeGroup(column, row) : [row];
+    for (const each of rows) {
+      const oldValue = columnValue(column, each);
+      if (sameValue(oldValue, value)) continue;
+      (each as Record<string, unknown>)[column.field] = value;
+      if (this.statusOf(each) === 'unchanged') this.#status.set(each as object, 'changed');
+      this.#touched.add(each as object);
+      const change: KpCellChange<T> = { row: each, column: id, value, oldValue };
       this.host.dispatchEvent(new CustomEvent('kp-cell-change', { bubbles: true, detail: change }));
     }
     const focused = this.#focus;
-    this.refreshRow(row);
+    for (const each of rows) this.refreshRow(each);
     // Re-rendering replaced the cell: put focus back on it unless the user already moved on.
     if (this.host.contains(document.activeElement) || document.activeElement === document.body) {
       this.#focus = focused;
       if (!this.#editing) this.#focusCurrent();
     }
+  }
+
+  /** The column merges `row` into the cell of `previous` on the shown page (not in tree tables or windowed pages). */
+  #mergesWith(column: KpColumn<T>, previous: T | undefined, row: T | undefined): boolean {
+    if (!column.merge || previous === undefined || row === undefined || this.#tree || this.#window) return false;
+    // An open detail under the previous row stands between them.
+    if (this.#expanded.has(this.#key(previous))) return false;
+    return joins(column, previous, row);
+  }
+
+  /** Sets the merged-cell marks of the row at `index` on the shown page from its neighbours, without drawing it again. */
+  #updateMerges(index: number): void {
+    const page = this.pageRows;
+    const tr = index < 0 || index >= page.length ? undefined : this.#trAt(index);
+    if (!tr) return;
+    this.#gridColumns().forEach((column, position) => {
+      const td = tr.cells[position];
+      if (column.kind !== 'data' || !column.column.merge || !td) return;
+      td.toggleAttribute('data-merged', this.#mergesWith(column.column, page[index - 1], page[index]));
+      td.toggleAttribute('data-merge-next', this.#mergesWith(column.column, page[index], page[index + 1]));
+    });
+  }
+
+  /** The rows of the shown page that share `row`'s merged cell in `column`, top to bottom. */
+  #mergeGroup(column: KpColumn<T>, row: T): T[] {
+    const page = this.pageRows;
+    const index = page.indexOf(row);
+    if (index < 0) return [row];
+    let start = index;
+    let end = index;
+    while (start > 0 && this.#mergesWith(column, page[start - 1], page[start])) start--;
+    while (end < page.length - 1 && this.#mergesWith(column, page[end], page[end + 1])) end++;
+    return page.slice(start, end + 1);
   }
 
   /** New rows the user left empty go away when focus leaves the table (like the old grids did). */
@@ -2460,14 +2540,37 @@ function focusFirst(element: HTMLElement): void {
 }
 
 /**
- * The column's `text-align`. A date reads left to right in every language (۱۴۰۳/۰۵/۱۲), so a date column lines up on the
- * left on RTL pages too, like the kp-date input; numbers sit at the end of the line.
+ * The `text-align` of the column's values. Numbers and dates read left to right in every language (۱٬۲۵۰٫۵,
+ * ۱۴۰۳/۰۵/۱۲), so they line up on the left on RTL pages too, like the kp-number and kp-date inputs.
  */
 function alignOf<T>(column: KpColumn<T>): string {
   if (column.align) return column.align;
-  if (column.type === 'number') return 'end';
+  if (column.type === 'number' || column.type === 'date') return 'left';
   if (column.type === 'boolean') return 'center';
-  if (column.type === 'date') return 'left';
+  return 'start';
+}
+
+/** `row` belongs to the same merged cell as `previous` in this column: by its `merge` function, or an equal, non-empty value. */
+function joins<T>(column: KpColumn<T>, previous: T, row: T): boolean {
+  const merge = column.merge;
+  if (!merge) return false;
+  if (typeof merge === 'function') return merge(previous, row);
+  const value = columnValue(column, row);
+  return value !== null && value !== undefined && value !== '' && sameValue(columnValue(column, previous), value);
+}
+
+/** The column has a filter box. */
+function hasFilter<T>(column: KpColumn<T>): boolean {
+  return column.filter !== undefined && column.filter !== false;
+}
+
+/**
+ * The title's `text-align`. Titles are text, so they follow the page direction (`start`), also over numbers and dates,
+ * whose values sit on the left. A boolean column's title stays centered over its checkboxes; a set `align` wins.
+ */
+function titleAlignOf<T>(column: KpColumn<T>): string {
+  if (column.align) return column.align;
+  if (column.type === 'boolean') return 'center';
   return 'start';
 }
 

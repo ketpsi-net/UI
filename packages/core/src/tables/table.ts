@@ -75,12 +75,26 @@ export interface KpColumn<T> {
   format?(value: unknown, row: T): string;
   /** Width in CSS pixels. Without it, the browser sizes the column. */
   readonly width?: number;
-  /** Default: `end` for numbers, `center` for booleans, `start` otherwise. */
+  /**
+   * Where the values sit. Default: on the left for numbers and dates in every language (they read left to right),
+   * `center` for booleans, `start` otherwise. Titles follow the page (`start`), and booleans' stay centered; a set
+   * `align` is used for the title too.
+   */
   readonly align?: 'start' | 'center' | 'end';
-  /** Default `true`. */
+  /** The user can sort by this column (click or Enter on its title). Default `false`. */
   readonly sortable?: boolean;
-  /** The filter operator, or `false` for no filter box. Default: `contains` for text and lookups, `equal` for others. */
-  readonly filter?: KpFilterOperator | false;
+  /**
+   * A filter box for this column: `true` with the type's operator (`contains` for text and lookups, `equal` for
+   * others), or the operator to use. Default `false`: no filter box.
+   */
+  readonly filter?: KpFilterOperator | boolean;
+  /**
+   * Neighbouring rows that belong together show this column's value once, as one merged cell (the number of an order
+   * over its lines). `true` merges equal, non-empty values; a function decides it: `(previous, row) => previous.orderId
+   * === row.orderId`. Rows merge only on the shown page, in its current sort; not in tree tables or windowed pages.
+   * Editing a merged cell changes every row in it. Default `false`.
+   */
+  readonly merge?: boolean | ((previous: T, row: T) => boolean);
   /** Starts hidden; the column chooser can show it. */
   readonly hidden?: boolean;
   /** Can't be hidden, moved or resized by the user (like a code column). */
@@ -213,7 +227,7 @@ export interface KpTableDefinition<T = unknown, P = unknown> {
   readonly virtual?: boolean;
   /** Rows above which windowing turns on by itself. Default 200. */
   readonly virtualThreshold?: number;
-  /** Show the filter row. Default `true`. */
+  /** `false` hides the filter row. It is shown only when a column has a `filter`. Default `true`. */
   readonly filters?: boolean;
   /**
    * Adds a drag-handle column: the user moves rows by dragging the handle, or with Alt+Shift+Up / Down (Home / End for

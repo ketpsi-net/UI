@@ -17,11 +17,11 @@ const cash = (): Cash[] => [
 ];
 
 const columns = [
-  { field: 'code', title: 'کد', type: 'number', width: 80, locked: true, editable: false },
-  { field: 'name', title: 'نام', required: true },
-  { field: 'amount', title: 'مبلغ', type: 'number', total: 'sum' },
-  { field: 'arz', title: 'ارز', type: 'lookup', lookup: 'test-arz' },
-  { field: 'active', title: 'فعال', type: 'boolean' },
+  { field: 'code', title: 'کد', type: 'number', width: 80, locked: true, editable: false, sortable: true, filter: true },
+  { field: 'name', title: 'نام', required: true, sortable: true, filter: true },
+  { field: 'amount', title: 'مبلغ', type: 'number', total: 'sum', sortable: true, filter: true },
+  { field: 'arz', title: 'ارز', type: 'lookup', lookup: 'test-arz', sortable: true, filter: true },
+  { field: 'active', title: 'فعال', type: 'boolean', sortable: true, filter: true },
 ] as const;
 
 beforeAll(() => {
@@ -285,6 +285,130 @@ describe('kp-data-table', () => {
     expect(boxes[0]!.disabled).toBe(true); // locked code column
     boxes[1]!.click();
     expect([...grid.element.tHead!.rows[0]!.cells].map(cell => cell.textContent)).toEqual(['#', 'کد', 'مبلغ', 'ارز', 'فعال']);
+  });
+
+  it('enables add once an editable definition arrives, and leaves a button the app disabled alone', async () => {
+    document.body.innerHTML = `
+      <button kp-table-command="add" kp-for="late" id="add">Add</button>
+      <button kp-table-command="add" kp-for="late" id="add-off" disabled>Add</button>
+      <button kp-table-command="remove" kp-for="late" id="remove">Remove</button>
+      <table kp-data-table="test-late" id="late"></table>`;
+    flushBehaviors();
+    await settle();
+    const button = (id: string) => document.querySelector<HTMLButtonElement>(`#${id}`)!;
+    expect(button('add').disabled).toBe(true);
+    expect(button('remove').disabled).toBe(true);
+
+    registerTable('test-late', defineTable<Cash>({ columns, load: cash, editable: true }));
+    await settle();
+    await settle();
+    const grid = getBehavior(document.querySelector('table')!, KpDataTable)! as KpDataTable<Cash>;
+    expect(grid.rows).toHaveLength(3);
+    expect(button('add').disabled).toBe(false);
+    expect(button('add-off').disabled).toBe(true);
+    // Remove follows the selection and the current row, as before.
+    grid.select([grid.rows[0]!]);
+    expect(button('remove').disabled).toBe(false);
+  });
+
+  it('sorts and filters only the columns that ask for it', async () => {
+    const plain = [
+      { field: 'code', title: 'کد', type: 'number' },
+      { field: 'name', title: 'نام', sortable: true },
+      { field: 'amount', title: 'مبلغ', type: 'number', filter: 'greaterThan' },
+    ] as const;
+    const { table, grid } = await render(defineTable<Cash>({ columns: plain, load: cash }));
+    const head = (title: string) => [...table.tHead!.rows[0]!.cells].find(cell => cell.textContent === title)!;
+    const [code, name] = [head('کد'), head('نام')];
+    expect(code!.hasAttribute('aria-sort')).toBe(false);
+    expect(code!.hasAttribute('kp-sortable')).toBe(false);
+    code!.click();
+    expect(grid.sort).toEqual([]);
+    expect(name!.getAttribute('aria-sort')).toBe('none');
+    const boxes = [...table.querySelectorAll<HTMLInputElement>('[kp-data-table-filter]')];
+    expect(boxes.map(box => box.dataset['column'])).toEqual(['amount']);
+    expect(boxes[0]!.dataset['operator']).toBe('greaterThan');
+
+    document.body.replaceChildren();
+    flushBehaviors();
+    const none = await render(defineTable<Cash>({ columns: [{ field: 'name', title: 'نام' }], load: cash }));
+    expect(none.table.querySelector<HTMLElement>('[kp-data-table-filters]')!.hidden).toBe(true);
+  });
+
+  describe('merged rows', () => {
+    const lines = (): Cash[] => [
+      { code: 1, name: 'الف', amount: 100, arz: 1, active: true },
+      { code: 2, name: 'الف', amount: 100, arz: 1, active: true },
+      { code: 3, name: 'ب', amount: 100, arz: 2, active: true },
+      { code: 4, name: '', amount: null, arz: 2, active: true },
+      { code: 5, name: '', amount: null, arz: 2, active: true },
+    ];
+    const marks = (table: HTMLTableElement, column: number) =>
+      [...table.tBodies[0]!.rows].map(row => (row.cells[column]!.hasAttribute('data-merged') ? 'm' : '') + (row.cells[column]!.hasAttribute('data-merge-next') ? 'n' : ''));
+
+    it('shows equal, non-empty neighbouring values once, and a function decides when given', async () => {
+      const merged = [
+        { field: 'code', title: 'کد', type: 'number' },
+        { field: 'name', title: 'نام', merge: true },
+        { field: 'amount', title: 'مبلغ', type: 'number', merge: (previous: Cash, row: Cash) => previous.arz === row.arz },
+      ] as const;
+      const { table, cell } = await render(defineTable<Cash>({ columns: merged, load: lines }));
+      // Columns: row number, code, name, amount.
+      expect(marks(table, 2)).toEqual(['n', 'm', '', '', '']); // two empty names don't merge
+      expect(marks(table, 3)).toEqual(['n', 'm', 'n', 'mn', 'm']); // by currency, whatever the amount
+      expect(marks(table, 1)).toEqual(['', '', '', '', '']);
+      // The hidden cell keeps its value for assistive technology.
+      expect(cell(1, 2).textContent).toBe('الف');
+    });
+
+    it('changes every row of a merged cell when it is edited, and an open detail splits a merge', async () => {
+      const merged = [
+        { field: 'code', title: 'کد', type: 'number', editable: false },
+        { field: 'name', title: 'نام', merge: true },
+      ] as const;
+      const { table, grid, cell } = await render(
+        defineTable<Cash>({ columns: merged, load: lines, editable: true, detail: row => Object.assign(document.createElement('p'), { textContent: row.name }) }),
+      );
+      const onChange = vi.fn();
+      table.addEventListener('kp-cell-change', onChange);
+      const name = [...table.tHead!.rows[0]!.cells].findIndex(each => each.textContent === 'نام');
+      cell(1, name).focus();
+      key(cell(1, name), 'Enter');
+      const editor = cell(1, name).querySelector<HTMLInputElement>('[kp-data-table-editor]')!;
+      editor.value = 'ج';
+      editor.dispatchEvent(new Event('input', { bubbles: true }));
+      key(editor, 'Enter');
+      expect(grid.rows.map(row => row.name)).toEqual(['ج', 'ج', 'ب', '', '']);
+      expect(onChange).toHaveBeenCalledTimes(2);
+      expect(grid.statusOf(grid.rows[0]!)).toBe('changed');
+
+      grid.expandRow(grid.rows[0]!);
+      await settle();
+      const dataRows = [...table.tBodies[0]!.rows].filter(row => !row.hasAttribute('kp-data-table-detail'));
+      expect(dataRows[0]!.cells[name]!.hasAttribute('data-merge-next')).toBe(false);
+      expect(dataRows[1]!.cells[name]!.hasAttribute('data-merged')).toBe(false);
+    });
+  });
+
+  it('puts every title with the page direction, and numbers and dates on the left', async () => {
+    const dated = [
+      { field: 'name', title: 'نام' },
+      { field: 'amount', title: 'مبلغ', type: 'number' },
+      { field: 'openedOn', title: 'تاریخ', type: 'date' },
+      { field: 'code', title: 'کد', type: 'number', align: 'center' },
+    ] as const;
+    const { table } = await render(
+      defineTable<Cash & { openedOn: string }>({ columns: dated, load: () => cash().map(row => ({ ...row, openedOn: '2026-12-23' })) }),
+    );
+    const head = (title: string) => [...table.tHead!.rows[0]!.cells].find(cell => cell.textContent === title)!;
+    const cell = (title: string) => table.tBodies[0]!.rows[0]!.cells[head(title).cellIndex]!;
+    expect(head('نام').style.textAlign).toBe('start');
+    expect(head('مبلغ').style.textAlign).toBe('start');
+    expect(cell('مبلغ').style.textAlign).toBe('left');
+    expect(head('تاریخ').style.textAlign).toBe('start');
+    expect(cell('تاریخ').style.textAlign).toBe('left');
+    expect(head('کد').style.textAlign).toBe('center');
+    expect(cell('کد').style.textAlign).toBe('center');
   });
 
   it('keeps the column layout under its persist key', async () => {

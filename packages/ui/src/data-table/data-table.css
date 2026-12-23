@@ -218,6 +218,39 @@
   border-inline-end-width: 2px;
 }
 
+/*
+ * Merged rows: the line between the cells of one merge goes, and the cells under the first keep their value (each row
+ * still reads it to assistive technology) but don't show it, unless the cell has focus.
+ */
+:where(table[kp-data-table] td[data-merge-next]) {
+  border-block-end-color: transparent;
+}
+
+:where(table[kp-data-table] td[data-merged]:not(:focus, :focus-within)) {
+  color: transparent;
+}
+
+:where(table[kp-data-table] td[data-merged]:not(:focus, :focus-within) > *) {
+  visibility: hidden;
+}
+
+/*
+ * A date cell is `dir="ltr"` so the date and its time read in order, which would also move its logical borders to the
+ * other side on an RTL page. Keep its separator where the other cells have theirs: on the left in RTL.
+ */
+:where(table[kp-data-table]:dir(rtl) td[dir='ltr']) {
+  border-inline-end: none;
+  border-inline-start: var(--kp-border-width) solid var(--_line);
+}
+
+:where(table[kp-data-table]:dir(rtl) td[dir='ltr']:last-child) {
+  border-inline-start: none;
+}
+
+:where(table[kp-data-table]:dir(rtl) td[dir='ltr'][data-frozen-edge]) {
+  border-inline-start-width: 2px;
+}
+
 :where(table[kp-data-table] tr[data-status='new'] td:first-child) {
   box-shadow: inset 3px 0 0 var(--kp-color-success);
 }

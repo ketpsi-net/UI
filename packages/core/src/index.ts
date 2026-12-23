@@ -148,6 +148,7 @@ export {
   columnTotal,
   comparable,
   defaultFilterOperator,
+  filterOperatorOf,
   filterRows,
   formatColumnNumber,
   parseFilter,
@@ -155,4 +156,4 @@ export {
   type KpDisplayText,
   type KpQueryColumn,
 } from './tables/query';
-export { columnName, createXlsx, downloadBlob, type KpSheet, type KpSheetCell } from './tables/xlsx';
+export { columnName, createXlsx, downloadBlob, type KpSheet, type KpSheetCell, type KpSheetMerge } from './tables/xlsx';

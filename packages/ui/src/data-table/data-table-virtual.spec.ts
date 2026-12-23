@@ -29,7 +29,7 @@ async function render(definition: Parameters<typeof registerTable>[1]) {
   return { table, grid, bodyRows };
 }
 
-const columns = [{ field: 'id', title: 'Id', type: 'number' }, { field: 'name', title: 'Name' }] as const;
+const columns = [{ field: 'id', title: 'Id', type: 'number', sortable: true, filter: true }, { field: 'name', title: 'Name', sortable: true, filter: true }] as const;
 
 describe('kp-data-table windowing', () => {
   it('renders a small window of 10,000 rows with real aria-rowindex and aria-rowcount', async () => {
