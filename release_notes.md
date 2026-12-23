@@ -9,8 +9,9 @@
   - `useKpEvent(ref, type, handler)` listens to the components' custom events, such as `kp-page-change`. React 19 ignores `on…` props for them on native elements.
   - `<DataTable table="name" />` puts `kp-data-table` in a wrapper React owns, so React can remove it.
   - `openModal(<Content />, options)` and `useDialogRef()` open React content in a dialog and close it with a result.
+  - JSX types for the components' own attributes, such as `variant`, `size` and `pages`, so strict TypeScript accepts `<nav kp-pagination="" pages="12">`.
   
-  Write every `kp-*` attribute with a value in JSX (`kp-button=""`): React drops a bare one.
+  Write every `kp-*` attribute and every flag with a value in JSX (`kp-button=""`, `collapsed=""`): React drops a bare one.
 
 ### Features
 

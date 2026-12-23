@@ -22,7 +22,7 @@
     "doc"
   ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
+    "build": "vite build && tsc -p tsconfig.build.json && tsc -p tsconfig.jsx.json",
     "prepack": "node ../../scripts/package-files.mjs add",
     "postpack": "node ../../scripts/package-files.mjs remove"
   },

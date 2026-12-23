@@ -5,5 +5,6 @@
 The package's public exports:
 - `useKpValue`, `readKpValue` and `writeKpValue` ([value](value.md))
 - `useKpEvent` ([events](events.md))
+- the types `KpJsxAttributes` and `KpAttributeValue` ([jsx](jsx.md)); importing the package adds the attributes to React's JSX types
 - `DataTable` and `DataTableProps` ([data-table](data-table.md))
 - `openModal`, `useDialogRef` and `KpModalOptions` ([modal](modal.md))

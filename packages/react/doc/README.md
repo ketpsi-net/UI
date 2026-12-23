@@ -27,6 +27,8 @@ createRoot(document.getElementById('root')!).render(<App />);
 
 ## Writing kp-* attributes in JSX
 - **Give every `kp-*` attribute a value.** `<button kp-button="">`, not `<button kp-button>`. A bare attribute is `true` in JSX, and React drops `true` on attributes it doesn't know, with a warning.
+- **The components' other attributes are typed.** Importing the package teaches TypeScript the attributes the components read without a hyphen (`variant`, `size`, `pages`, `collapsed`, ...), so `<nav kp-pagination="" pages="12">` compiles. Hyphenated attributes need nothing. A flag takes an empty string: `collapsed=""`, or `collapsed={open ? '' : undefined}`; `collapsed={true}` is a type error, because React would drop it ([jsx](jsx.md)).
+- **A tab is selected with `aria-selected="true"`, not `selected`.** React writes `selected` as a property, which the tabs don't read.
 - **Custom events need `useKpEvent`.** `onkp-page-change` on a native element is ignored by React 19.
 - **`multiple` works on `kp-list` and `kp-tree`.** React writes `multiple` as a property, never as an attribute; these components turn the property into the attribute. Write `multiple` (or `multiple={true}`), not `multiple=""`: React treats `''` as false for `multiple`.
 - **Don't give a `kp-*` control React's `value` or `defaultValue`.** The component formats the text it shows (`1,200`, Persian digits, a Jalali date), and React would write its raw text back. Use `useKpValue`.
@@ -64,6 +66,7 @@ function Payment() {
 | [index](index.md) | Public exports |
 | [value](value.md) | `useKpValue(value, onValue)`, `readKpValue`, `writeKpValue`: typed values for React state |
 | [events](events.md) | `useKpEvent(ref, type, handler)`: custom events of the components |
+| [jsx](jsx.md) | `KpJsxAttributes`: the components' attributes in JSX types |
 | [data-table](data-table.md) | `<DataTable table="name" />`: `kp-data-table` inside a wrapper React owns |
 | [modal](modal.md) | `openModal(<Content />, options)` and `useDialogRef<R>()` |
 
@@ -76,7 +79,7 @@ function Payment() {
 From the repository root:
 ```bash
 npm --prefix packages/react ci          # React and its types
-npm --prefix packages/react run build   # dist/index.js and the .d.ts files
+npm --prefix packages/react run build   # dist/index.js, the .d.ts files, and the JSX attribute check
 npx vitest run packages/react           # its specs, with the other packages' source
 ```
 
