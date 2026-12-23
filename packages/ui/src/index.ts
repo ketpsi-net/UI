@@ -59,6 +59,7 @@ export { accepts, formatFileSize, KpFile, parseSize } from './file/file';
 export { KpDialog, openDialog, type KpColor, type KpDialogButton, type KpDialogOptions, type KpDialogRef } from './dialog/dialog';
 export { KpField } from './field/field';
 export { KpForm } from './form/form';
+export { hasLateKpItems, readKpValue, sameKpValue, writeKpValue } from './form/control-value';
 export { basicIcons } from './icon/basic-icons';
 export { KpIcon } from './icon/icon';
 export { KpLoading, withLoading } from './loading/loading';

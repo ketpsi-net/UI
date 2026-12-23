@@ -4,4 +4,5 @@ export { DataTable, type DataTableProps } from './data-table';
 export { useKpEvent } from './events';
 export type { KpAttributeValue, KpJsxAttributes } from './jsx';
 export { openModal, useDialogRef, type KpModalOptions } from './modal';
-export { readKpValue, useKpValue, writeKpValue } from './value';
+export { readKpValue, writeKpValue } from '@ketpsi/ui';
+export { useKpValue } from './value';

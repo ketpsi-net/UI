@@ -66,6 +66,7 @@ The components of KetPsi.UI. Each component is a `kp-*` attribute on a native el
 | [field/field](field/field.md) | `kp-field`: label, hint, error, localized validation; also fieldset groups |
 | [field/adornments](field/adornments.md) | `kp-prefix` / `kp-suffix`: text on the control or buttons inside the field's box |
 | [form/form](form/form.md) | `kp-form`: Enter navigation, blocked invalid submit, typed `formValue` |
+| [form/control-value](form/control-value.md) | `readKpValue`, `writeKpValue`, `sameKpValue`, `hasLateKpItems`: a control's typed value, for framework adapters |
 | [number/number](number/number.md) | `kp-number`: numeric text input with grouping, decimals, range |
 | [choice/choice](choice/choice.md) | CSS-only `kp-checkbox`, `kp-switch`, `kp-radio`, groups |
 | [lookup/lookup](lookup/lookup.md) | `kp-lookup`: select filled from a lookup, searchable popup, `multiple` with chips, tree mode (`parent` / `children`) |

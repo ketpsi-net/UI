@@ -15,4 +15,4 @@ Lets TypeScript accept the components' own attributes in JSX. React's types only
 `check/jsx.check.tsx` holds the documented JSX and cases that must fail (`collapsed={true}`, a misspelled attribute, with `@ts-expect-error`). The package's build compiles it with `tsconfig.jsx.json` against the built `@ketpsi` packages, so an attribute missing from the types fails the build.
 
 ## Notes
-- When a component gains an attribute without a hyphen, add it to `KpJsxAttributes`.
+- When a component gains an attribute without a hyphen, add it to `KpJsxAttributes` and to `KpTemplateAttributes` in `@ketpsi/ui-vue` ([attributes](../../vue/doc/attributes.md)).

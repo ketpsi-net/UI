@@ -5,7 +5,8 @@ import { createRoot, type Root } from 'react-dom/client';
 import { DataTable } from './data-table';
 import { useKpEvent } from './events';
 import { openModal, useDialogRef } from './modal';
-import { readKpValue, useKpValue, writeKpValue } from './value';
+import { readKpValue } from '@ketpsi/ui';
+import { useKpValue } from './value';
 
 /** Props with kp-* attributes: JSX accepts hyphenated names, createElement's object type does not. */
 const attrs = (props: Record<string, unknown>) => props as object;
@@ -122,15 +123,6 @@ describe('useKpValue', () => {
     expect(seen).toEqual([5]);
   });
 
-  it('reads and writes plain inputs, checkboxes and multiple selects', () => {
-    container.innerHTML = '<input id="a"><input id="b" type="checkbox"><select id="c" multiple><option>x</option><option>y</option></select>';
-    const [text, check, select] = ['a', 'b', 'c'].map(id => document.getElementById(id)!);
-    writeKpValue(text!, 'hello');
-    writeKpValue(check!, true);
-    writeKpValue(select!, ['y']);
-    expect([readKpValue(text!), readKpValue(check!), readKpValue(select!)]).toEqual(['hello', true, ['y']]);
-    expect(readKpValue(container)).toBeUndefined();
-  });
 });
 
 describe('useKpEvent', () => {
