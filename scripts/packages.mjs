@@ -21,5 +21,11 @@ export const angular = {
   output: 'packages/angular/dist/ui-angular',
 };
 
+/**
+ * The React adapter installs React in its own folder (packages/react/node_modules) rather than in the root workspace,
+ * and is published from its folder like a workspace.
+ */
+export const react = { name: '@ketpsi/ui-react', dir: 'packages/react' };
+
 /** Every published package, in publishing order. */
-export const all = [...workspaces, angular];
+export const all = [...workspaces, react, angular];

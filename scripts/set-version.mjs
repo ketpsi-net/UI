@@ -30,3 +30,4 @@ for (const { dir } of all) {
 
 // Keep package-lock.json in step with the new versions.
 execSync('npm install --package-lock-only --ignore-scripts', { cwd: root, stdio: 'inherit' });
+execSync('npm install --package-lock-only --ignore-scripts', { cwd: join(root, 'packages/react'), stdio: 'inherit' });

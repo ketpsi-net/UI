@@ -12,7 +12,7 @@ import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { all, angular } from './packages.mjs';
+import { all, angular, react } from './packages.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -46,7 +46,9 @@ if (version.includes('-') && !tag) {
   process.exit(1);
 }
 
+run(`npm --prefix ${react.dir} ci`);
 run('npm run build');
+run(`npm --prefix ${react.dir} run build`);
 run('npm test');
 run('npm run build:angular');
 
@@ -64,6 +66,8 @@ for (const { name, dir } of all) {
     } finally {
       run(`node scripts/package-files.mjs remove "${angular.output}"`);
     }
+  } else if (name === react.name) {
+    run(`npm publish ${flags}`, join(root, react.dir));
   } else {
     run(`npm publish -w ${name} ${flags}`);
   }

@@ -14,14 +14,17 @@ jobs:
     with:
       commands: |
         npm ci
+        npm --prefix packages/react ci
         npm run typecheck
         npm test
         npm run build
+        npm --prefix packages/react run build
         npm --prefix packages/angular ci
         npm run build:angular
         npm run test:angular
       cache-dependency-path: |
         package-lock.json
+        packages/react/package-lock.json
         packages/angular/package-lock.json
       # One package folder per line; after "|" a command to run from the repository root before packing it.
       packages: |
@@ -37,6 +40,7 @@ jobs:
         packages/flow
         packages/code
         packages/forms
+        packages/react
         packages/angular/dist/ui-angular | node scripts/package-files.mjs add packages/angular/dist/ui-angular packages/angular/projects/ui-angular
 
   # Publishes with npm trusted publishing and provenance. This job must stay in this file: each package's trusted
