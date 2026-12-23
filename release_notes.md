@@ -1,5 +1,11 @@
 # KetPsi.UI — Release Notes
 
+## 0.2.2
+
+### Fixes
+
+- `@ketpsi/ui-theme-material`: a floated label on a read-only field no longer shows a dark box over the field's fill. The label stays solid, so the outline never shows through its text: its upper half is in the surface color and its lower half in the box's fill.
+
 ## 0.2.1
 
 ### Visible changes

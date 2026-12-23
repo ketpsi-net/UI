@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-angular",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Angular support for KetPsi.UI: typed form binding for kp-* controls and provideKetPsiUi().",
   "license": "MIT",
   "author": "KetPsi",
@@ -17,8 +17,8 @@
   "peerDependencies": {
     "@angular/core": "^22.0.0",
     "@angular/forms": "^22.0.0",
-    "@ketpsi/ui": "^0.2.1",
-    "@ketpsi/ui-core": "^0.2.1"
+    "@ketpsi/ui": "^0.2.2",
+    "@ketpsi/ui-core": "^0.2.2"
   },
   "dependencies": {
     "tslib": "^2.3.0"

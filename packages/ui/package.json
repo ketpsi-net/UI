@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "KetPsi.UI components: kp-* attributes on native HTML elements. No framework dependency.",
   "license": "MIT",
   "author": "KetPsi",
@@ -41,7 +41,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.2.1"
+    "@ketpsi/ui-core": "^0.2.2"
   },
   "publishConfig": {
     "access": "public",
