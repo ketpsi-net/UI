@@ -1,5 +1,19 @@
 # KetPsi.UI — Release Notes
 
+## 0.3.1
+
+### Features
+
+- `kp-size` and `kp-span`: the components read them as well as `size` and `span`. React removes `size` and `span` unless the value is a number, so `size="sm"` and `span="full"` did nothing there. Write `kp-size="sm"` and `kp-span="full"` in React.
+
+### Fixes
+
+- `@ketpsi/ui-react`: the JSX types accept `type` (`kp-alert`), `value` (`kp-rating`), `transform`, `wrap`, `htmlFor`, `placeholder` and `pattern`. `size`, `span` and `rows` now accept numbers only, so a value React would remove is a type error.
+- `@ketpsi/ui-vue`: strict templates (`vue-tsc` with `strictTemplates`) accept the components' markup without a `dataAttributes` setting: hyphenated attributes, `@kp-*` listeners and the attributes missing before.
+- `@ketpsi/ui-vue`: `DataTable` accepts the table's attributes and listeners in strict templates, and a template ref gives `table` as the `<table>` element.
+- `kp-tooltip`: `tooltip-content` works with a `<template>` rendered by React or Vue, which showed an empty popup.
+- `kp-tags`: the text box's accessible name separates the tags with `, `, not the Arabic comma, except in languages written with the Arabic script.
+
 ## 0.3.0
 
 ### New packages

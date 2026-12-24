@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-charts",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Charts for KetPsi.UI: line, area, column, bar and donut charts and sparklines as kp-* attributes on native elements, following the theme, light and dark, the reading direction and the page's digits.",
   "license": "MIT",
   "author": "KetPsi",
@@ -41,7 +41,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.3.0"
+    "@ketpsi/ui-core": "^0.3.1"
   },
   "publishConfig": {
     "access": "public",
