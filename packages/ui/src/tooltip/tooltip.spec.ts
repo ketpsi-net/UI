@@ -39,6 +39,16 @@ describe('kp-tooltip', () => {
     expect(tooltip.isOpen).toBe(true);
   });
 
+  it('shows the children of a template that a framework filled without its content', () => {
+    const { host, popup } = render('<span kp-tooltip>Rate</span><template id="help"></template>');
+    const strong = document.createElement('strong');
+    strong.textContent = 'Daily rate';
+    document.getElementById('help')!.append(strong); // what React and Vue do
+    host.setAttribute('tooltip-content', 'help');
+    flushBehaviors();
+    expect(popup().querySelector('strong')!.textContent).toBe('Daily rate');
+  });
+
   it('copies its color, size and arrow onto the popup', () => {
     const { host, popup } = render('<span kp-tooltip="x" tooltip-color="danger" tooltip-size="lg">y</span>');
     expect(popup().getAttribute('color')).toBe('danger');

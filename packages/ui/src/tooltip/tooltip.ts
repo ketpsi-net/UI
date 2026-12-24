@@ -161,7 +161,8 @@ export class KpTooltip extends KpBehavior<HTMLElement> {
     const id = this.host.getAttribute('tooltip-content');
     const source = id ? document.getElementById(id) : null;
     popup.toggleAttribute('data-rich', source !== null);
-    if (source instanceof HTMLTemplateElement) popup.replaceChildren(source.content.cloneNode(true));
+    // React and Vue put a <template>'s children in the element itself and leave its `content` empty.
+    if (source instanceof HTMLTemplateElement && source.content.hasChildNodes()) popup.replaceChildren(source.content.cloneNode(true));
     else if (source) popup.replaceChildren(...[...source.childNodes].map(node => node.cloneNode(true)));
     else popup.textContent = this.host.getAttribute(KpTooltip.attribute) ?? '';
   }

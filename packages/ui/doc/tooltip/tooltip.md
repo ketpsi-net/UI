@@ -40,7 +40,7 @@ Public: `show()`, `hide()`, `toggle()`, `isOpen`, and `trigger` (the effective t
    - click trigger: `click` on the host calls `toggle()`;
    - manual: no listener acts.
 
-`#renderContent()`: if `tooltip-content` names an element in the document, the popup gets `data-rich` and a copy of it (a `<template>`'s `content`, or the element's child nodes, cloned). Otherwise the popup text is the `kp-tooltip` value. `show()` does nothing when there is nothing to show (rich: no child nodes; plain: blank text).
+`#renderContent()`: if `tooltip-content` names an element in the document, the popup gets `data-rich` and a copy of it (a `<template>`'s `content`, or the element's child nodes, cloned; a `<template>` with an empty `content` gives its child nodes, because React and Vue put a template's children there). Otherwise the popup text is the `kp-tooltip` value. `show()` does nothing when there is nothing to show (rich: no child nodes; plain: blank text).
 
 `#renderLook()`: copies `tooltip-color`, `tooltip-size` and `tooltip-arrow` onto the popup as `color`, `size` and `arrow` (removing them when absent). The CSS reads those.
 
