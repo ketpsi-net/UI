@@ -1,5 +1,11 @@
 # KetPsi.UI — Release Notes
 
+## 0.3.2
+
+### Fixes
+
+- `@ketpsi/ui-react`, `@ketpsi/ui-vue` and `@ketpsi/ui-angular` are published again. The 0.3.1 release stopped before them, so the 0.3.1 changes below reach these three packages in 0.3.2. The other packages are the same as in 0.3.1.
+
 ## 0.3.1
 
 ### Features
