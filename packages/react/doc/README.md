@@ -27,7 +27,8 @@ createRoot(document.getElementById('root')!).render(<App />);
 
 ## Writing kp-* attributes in JSX
 - **Give every `kp-*` attribute a value.** `<button kp-button="">`, not `<button kp-button>`. A bare attribute is `true` in JSX, and React drops `true` on attributes it doesn't know, with a warning.
-- **The components' other attributes are typed.** Importing the package teaches TypeScript the attributes the components read without a hyphen (`variant`, `size`, `pages`, `collapsed`, ...), so `<nav kp-pagination="" pages="12">` compiles. Hyphenated attributes need nothing. A flag takes an empty string: `collapsed=""`, or `collapsed={open ? '' : undefined}`; `collapsed={true}` is a type error, because React would drop it ([jsx](jsx.md)).
+- **The components' other attributes are typed.** Importing the package teaches TypeScript the attributes the components read without a hyphen (`variant`, `pages`, `collapsed`, ...), so `<nav kp-pagination="" pages="12">` compiles. Hyphenated attributes need nothing. A flag takes an empty string: `collapsed=""`, or `collapsed={open ? '' : undefined}`; `collapsed={true}` is a type error, because React would drop it ([jsx](jsx.md)).
+- **Write `kp-size` and `kp-span` for values that aren't numbers.** React removes `size` and `span` unless the value is a number of at least 1, so `size="sm"` does nothing. The components also read `kp-size="sm"` and `kp-span="full"`. The types accept only numbers for `size`, `span` and `rows`, so the mistake is a compile error.
 - **A tab is selected with `aria-selected="true"`, not `selected`.** React writes `selected` as a property, which the tabs don't read.
 - **Custom events need `useKpEvent`.** `onkp-page-change` on a native element is ignored by React 19.
 - **`multiple` works on `kp-list` and `kp-tree`.** React writes `multiple` as a property, never as an attribute; these components turn the property into the attribute. Write `multiple` (or `multiple={true}`), not `multiple=""`: React treats `''` as false for `multiple`.
@@ -64,7 +65,7 @@ function Payment() {
 | Doc | Summary |
 |---|---|
 | [index](index.md) | Public exports |
-| [value](value.md) | `useKpValue(value, onValue)`, `readKpValue`, `writeKpValue`: typed values for React state |
+| [value](value.md) | `useKpValue(value, onValue)`: typed values for React state |
 | [events](events.md) | `useKpEvent(ref, type, handler)`: custom events of the components |
 | [jsx](jsx.md) | `KpJsxAttributes`: the components' attributes in JSX types |
 | [data-table](data-table.md) | `<DataTable table="name" />`: `kp-data-table` inside a wrapper React owns |

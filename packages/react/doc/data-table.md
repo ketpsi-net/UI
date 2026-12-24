@@ -10,6 +10,6 @@
 
 ## How it works
 - `table`: the name of a table registered with `KetPsiUI.table(name, ...)`.
-- Other props (`aria-label`, `id`, `ref`, `className`, attributes such as `page-size`) go to the `<table>`. The `ref` is the `<table>`, so `getBehavior(ref.current, KpDataTable)` gives the component.
+- Other props (`aria-label`, `id`, `ref`, `className`, attributes such as `column-fit`) go to the `<table>`. The `ref` is the `<table>`, so `getBehavior(ref.current, KpDataTable)` gives the component.
 - `wrapper`: props of the wrapper `<div>`, for layout.
 - No children: the table builds its own head, body and foot.

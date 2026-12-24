@@ -4,12 +4,18 @@
  */
 export type KpAttributeValue = string | number | undefined;
 
+/** `size`, `span` and `rows`: React removes them unless the value is a number of at least 1. */
+export type KpNumericValue = number | `${number}` | undefined;
+
 /**
  * The attributes without a hyphen that the KetPsi.UI components read, so JSX accepts them on native elements:
- * `<nav kp-pagination="" pages="12">`, `<button kp-button="" variant="outlined" size="sm">`. Attributes with a hyphen
+ * `<nav kp-pagination="" pages="12">`, `<button kp-button="" variant="outlined" kp-size="sm">`. Attributes with a hyphen
  * (`kp-*`, `max-size`, `span-md`) need nothing: TypeScript accepts any hyphenated attribute in JSX.
  *
- * Left out on purpose: attributes React already types (`color`, `type`, `hidden`, `role`, `value`, ...), and
+ * `size` and `span` take numbers only, because React removes any other value: write `kp-size="sm"` and
+ * `kp-span="full"`, which the components read as well.
+ *
+ * Left out on purpose: attributes React already types on every element (`color`, `hidden`, `role`, ...), and
  * `selected` on a tab, which React writes as a property: use `aria-selected="true"` instead.
  */
 export interface KpJsxAttributes {
@@ -45,6 +51,8 @@ export interface KpJsxAttributes {
   filter?: KpAttributeValue;
   /** kp-grid: the gap. */
   gap?: KpAttributeValue;
+  /** kp-filter-bar: the id of the table it filters (the `for` attribute). */
+  htmlFor?: string | undefined;
   /** kp-flow: the snapping grid. */
   grid?: KpAttributeValue;
   /** kp-chart: the drawing height. */
@@ -70,7 +78,7 @@ export interface KpJsxAttributes {
   /** kp-list, kp-tree: several items can be selected. React writes it as a property; the components read that too. */
   multiple?: boolean;
   /** kp-rating, kp-segmented: the form name of the group. */
-  name?: string;
+  name?: string | undefined;
   /** kp-number: negative numbers allowed. */
   negative?: KpAttributeValue;
   /** kp-timeline: content on the other side. */
@@ -83,8 +91,12 @@ export interface KpJsxAttributes {
   page?: KpAttributeValue;
   /** kp-pagination: the number of pages. */
   pages?: KpAttributeValue;
+  /** kp-tags on a select: what a tag must match. */
+  pattern?: string | undefined;
   /** kp-dialog: Escape and the backdrop don't close it. */
   persistent?: KpAttributeValue;
+  /** kp-tags on a select: the text box's placeholder. */
+  placeholder?: string | undefined;
   /** kp-number: allowed fraction digits. */
   precision?: KpAttributeValue;
   /** kp-date-range: adds quick picks after the inputs. */
@@ -100,7 +112,7 @@ export interface KpJsxAttributes {
   /** kp-grid: a row placement. */
   row?: KpAttributeValue;
   /** kp-grid: the rows. */
-  rows?: KpAttributeValue;
+  rows?: KpNumericValue;
   /** kp-lookup: always use the search popup. */
   searchable?: KpAttributeValue;
   /** kp-time: `HH:mm:ss`. */
@@ -113,10 +125,10 @@ export interface KpJsxAttributes {
   shape?: KpAttributeValue;
   /** kp-pagination: pages shown beside the current one. */
   siblings?: KpAttributeValue;
-  /** kp-button, kp-icon, kp-avatar, kp-dialog and other components: their size; kp-splitter: a pane's size. */
-  size?: KpAttributeValue;
-  /** kp-grid: the columns an item spans. */
-  span?: KpAttributeValue;
+  /** kp-splitter: a pane's size, as a number. For a named size (`sm`, `lg`) write `kp-size`. */
+  size?: KpNumericValue;
+  /** kp-grid: the columns an item spans. For the full width write `kp-span="full"`. */
+  span?: KpNumericValue;
   /** kp-grid: the column an item starts at. */
   start?: KpAttributeValue;
   /** kp-tristate: the starting state. */
@@ -133,8 +145,14 @@ export interface KpJsxAttributes {
   time?: KpAttributeValue;
   /** kp-empty: its tone. */
   tone?: KpAttributeValue;
+  /** kp-mask, kp-otp, kp-tags: changes the letters typed (`upper`, `lower`). */
+  transform?: string | undefined;
+  /** kp-alert: `info`, `success`, `warning` or `danger`. */
+  type?: string | undefined;
   /** kp-file: the registered uploader's name. */
   upload?: KpAttributeValue;
+  /** kp-rating: the starting value. */
+  value?: string | number | readonly string[] | undefined;
   /** kp-sparkline: the values. */
   values?: KpAttributeValue;
   /** kp-button, kp-badge, kp-divider and other components: their style variant. */
@@ -143,6 +161,8 @@ export interface KpJsxAttributes {
   view?: KpAttributeValue;
   /** kp-list, kp-lookup: draw only the items on screen (`off` to never). */
   virtual?: KpAttributeValue;
+  /** kp-code: wraps long lines. */
+  wrap?: string | undefined;
 }
 
 declare module 'react' {
