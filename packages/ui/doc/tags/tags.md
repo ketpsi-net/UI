@@ -43,7 +43,7 @@ Each tag is a selected option of the select, so everything a `<select multiple>`
 - **Removing:** a chip's remove button, or Backspace in an empty text box: the first press marks the last chip, the second removes it (Escape or typing unmarks it). A typed tag's option is removed; a markup option is unselected.
 - **Events:** adding and removing fire `input` and `change` on the select, as a native select would.
 - **Keeping up:** chips are drawn again on a change, a locale change, a form reset (typed tags go; the markup's selection comes back), when options are added, removed or renamed, when `disabled` or `required` changes, and when code sets an option's `selected` or the select's `value` ([observe-property](../../../core/doc/dom/observe-property.md)).
-- **Accessibility:** the text box is what a screen reader reaches: its `aria-label` is the field's label followed by the tags, and it carries the select's `aria-describedby`, `aria-invalid` and `aria-required`. Remove buttons are named with `removeTag` and are out of the tab order (Backspace removes from the keyboard).
+- **Accessibility:** the text box is what a screen reader reaches: its `aria-label` is the field's label followed by the tags (separated by `, `, or `، ` in languages written with the Arabic script), and it carries the select's `aria-describedby`, `aria-invalid` and `aria-required`. Remove buttons are named with `removeTag` and are out of the tab order (Backspace removes from the keyboard).
 - **`disabled`:** the box is dimmed, the text box is disabled and the remove buttons hide.
 - **Removal:** `disconnected()` removes the box and puts the select back.
 - **API:** `tags` (get and set, no event), `add(text)` (as if typed; returns whether it was added), `remove(value)`.

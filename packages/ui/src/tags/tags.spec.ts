@@ -49,7 +49,7 @@ describe('kp-tags', () => {
     expect(chips()).toEqual(['Y']);
     expect(input.placeholder).toBe('Type a class');
     expect(input.hasAttribute('data-kp-bare')).toBe(true);
-    expect(input.getAttribute('aria-label')).toBe('Fare classes، Y');
+    expect(input.getAttribute('aria-label')).toBe('Fare classes, Y');
     expect(box.querySelector('[kp-tag-remove]')!.getAttribute('aria-label')).toBe('Remove Y');
   });
 
@@ -168,6 +168,7 @@ describe('kp-tags', () => {
     expect(box.hasAttribute('data-disabled')).toBe(true);
     setLocale(fa);
     expect(box.querySelector('[kp-tag-remove]')!.getAttribute('aria-label')).toBe('حذف Y');
+    expect(input.getAttribute('aria-label')).toBe('Fare classes، Y');
   });
 
   it('removes its box and puts the select back when removed', () => {

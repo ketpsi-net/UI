@@ -424,7 +424,7 @@ export class KpTags extends KpBehavior<HTMLSelectElement> {
 
     // The text box is what a screen reader reaches: it carries the field's label, state and the tags.
     const label = host.labels?.[0];
-    if (label) input.setAttribute('aria-label', [label.textContent?.trim(), ...chips.map(chip => chip.firstElementChild!.textContent)].filter(Boolean).join('، '));
+    if (label) input.setAttribute('aria-label', [label.textContent?.trim(), ...chips.map(chip => chip.firstElementChild!.textContent)].filter(Boolean).join(listSeparator()));
     for (const name of ['aria-describedby', 'aria-invalid'] as const) {
       const value = host.getAttribute(name);
       if (value === null) input.removeAttribute(name);
@@ -433,4 +433,9 @@ export class KpTags extends KpBehavior<HTMLSelectElement> {
     if (host.required) input.setAttribute('aria-required', 'true');
     else input.removeAttribute('aria-required');
   }
+}
+
+/** Between the names in a spoken list: the Arabic comma in languages written with the Arabic script. */
+function listSeparator(): string {
+  return /^(ar|ckb|fa|ps|sd|ug|ur)\b/i.test(getLocale().code) ? '، ' : ', ';
 }
