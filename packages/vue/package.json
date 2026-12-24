@@ -22,7 +22,7 @@
     "doc"
   ],
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json && tsc -p tsconfig.check.json",
+    "build": "vite build && tsc -p tsconfig.build.json && tsc -p tsconfig.check.json && vue-tsc -p tsconfig.template.json",
     "prepack": "node ../../scripts/package-files.mjs add",
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
@@ -32,7 +32,9 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "vue": "^3.5.48"
+    "typescript": "^6.0.0",
+    "vue": "^3.5.48",
+    "vue-tsc": "^3.4.4"
   },
   "publishConfig": {
     "access": "public"

@@ -12,7 +12,7 @@ export type KpBooleanAttribute = boolean | 'true' | 'false' | '' | null | undefi
  * The attributes without a hyphen that the KetPsi.UI components read, so templates with strict type checking (and TSX)
  * accept them on native elements: `<nav kp-pagination pages="12">`, `<button kp-button variant="outlined" size="sm">`.
  *
- * Left out on purpose: attributes Vue already types (`color`, `type`, `hidden`, `role`, `value`, ...).
+ * Left out on purpose: attributes Vue already types on every element (`color`, `hidden`, `role`, ...).
  */
 export interface KpTemplateAttributes {
   /** kp-tabs: `manual` to select a tab with Enter or Space only. */
@@ -47,6 +47,8 @@ export interface KpTemplateAttributes {
   filter?: KpAttributeValue;
   /** kp-grid: the gap. */
   gap?: KpAttributeValue;
+  /** kp-filter-bar: the id of the table it filters. */
+  for?: string | undefined;
   /** kp-flow: the snapping grid. */
   grid?: KpAttributeValue;
   /** kp-chart: the drawing height. */
@@ -72,7 +74,7 @@ export interface KpTemplateAttributes {
   /** kp-list, kp-tree: several items can be selected. */
   multiple?: KpBooleanAttribute;
   /** kp-rating, kp-segmented: the form name of the group. */
-  name?: string;
+  name?: string | undefined;
   /** kp-number: negative numbers allowed. */
   negative?: KpAttributeValue;
   /** kp-timeline: content on the other side. */
@@ -85,8 +87,12 @@ export interface KpTemplateAttributes {
   page?: KpAttributeValue;
   /** kp-pagination: the number of pages. */
   pages?: KpAttributeValue;
+  /** kp-tags on a select: what a tag must match. */
+  pattern?: string | undefined;
   /** kp-dialog: Escape and the backdrop don't close it. */
   persistent?: KpAttributeValue;
+  /** kp-tags on a select: the text box's placeholder. */
+  placeholder?: string | undefined;
   /** kp-number: allowed fraction digits. */
   precision?: KpAttributeValue;
   /** kp-date-range: adds quick picks after the inputs. */
@@ -137,8 +143,14 @@ export interface KpTemplateAttributes {
   time?: KpAttributeValue;
   /** kp-empty: its tone. */
   tone?: KpAttributeValue;
+  /** kp-mask, kp-otp, kp-tags: changes the letters typed (`upper`, `lower`). */
+  transform?: string | undefined;
+  /** kp-alert: `info`, `success`, `warning` or `danger`. */
+  type?: string | undefined;
   /** kp-file: the registered uploader's name. */
   upload?: KpAttributeValue;
+  /** kp-rating: the starting value. */
+  value?: any; // eslint-disable-line @typescript-eslint/no-explicit-any -- as Vue types it on inputs
   /** kp-sparkline: the values. */
   values?: KpAttributeValue;
   /** kp-button, kp-badge, kp-divider and other components: their style variant. */
@@ -147,8 +159,22 @@ export interface KpTemplateAttributes {
   view?: KpAttributeValue;
   /** kp-list, kp-lookup: draw only the items on screen (`off` to never). */
   virtual?: KpAttributeValue;
+  /** kp-code: wraps long lines. */
+  wrap?: string | undefined;
+}
+
+/** A listener of a component's event: `@kp-page-change="load($event.detail.page)"`. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the detail depends on the event; a handler may type it
+export type KpEventListener = (event: CustomEvent<any>) => unknown;
+
+/** What strict templates check by pattern: the components' events, and attributes with a hyphen. */
+export interface KpTemplatePatterns {
+  /** The components' events: `@kp-page-change`, `@kp-row-activate`. */
+  [listener: `onKp${string}`]: KpEventListener | KpEventListener[] | undefined;
+  /** Attributes with a hyphen (`kp-button`, `group-separator`, `span-md`), which TSX never checks either. */
+  [attribute: `${string}-${string}`]: unknown;
 }
 
 declare module 'vue' {
-  interface HTMLAttributes extends KpTemplateAttributes {}
+  interface HTMLAttributes extends KpTemplateAttributes, KpTemplatePatterns {}
 }

@@ -1,4 +1,26 @@
-import { defineComponent, h, ref, type HTMLAttributes, type PropType } from 'vue';
+import { type ComponentPublicInstance, defineComponent, h, type HTMLAttributes, type PropType, ref, type TableHTMLAttributes, type VNodeProps } from 'vue';
+import './attributes';
+
+/** What `<DataTable>` accepts: its own props, and any attribute or listener of the `<table>`. */
+export interface DataTableProps extends TableHTMLAttributes {
+  /** The registered table definition: `KetPsiUI.table(name, ...)`. */
+  table: string;
+  /** `column-fit="none"`: columns keep their widths. Written with the hyphen in a template; `h()` needs `'column-fit'`. */
+  columnFit?: string | undefined;
+  /** A `kp-*` attribute for the table (`kp-busy`), by the name strict templates check. */
+  [attribute: `kp${Uppercase<string>}${string}`]: unknown;
+  /** Attributes of the wrapper `<div>`. */
+  wrapper?: HTMLAttributes & Record<string, unknown>;
+}
+
+/** What a template ref on `<DataTable>` gives. */
+export interface DataTableExposed {
+  /** The `<table>` element; `null` before it is mounted. */
+  readonly table: HTMLTableElement | null;
+}
+
+/** Typed by hand: `defineComponent` can't type attributes passed on to an element, nor an exposed name that is also a prop. */
+type DataTableComponent = new () => ComponentPublicInstance & DataTableExposed & { $props: DataTableProps & VNodeProps };
 
 /**
  * `<table kp-data-table="name">` inside a `<div>` that Vue owns. The data table moves its `<table>` into a frame it
@@ -26,4 +48,4 @@ export const DataTable = defineComponent({
     expose({ table });
     return () => h('div', { 'data-kp-vue-table': '', ...props.wrapper }, [h('table', { ...attrs, 'kp-data-table': props.table, ref: table })]);
   },
-});
+}) as unknown as DataTableComponent;
