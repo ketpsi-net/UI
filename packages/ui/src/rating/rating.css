@@ -43,7 +43,7 @@
   user-select: none;
 }
 
-:where([kp-rating][size='sm'] > label) {
+:where([kp-rating]:is([size='sm'], [kp-size='sm']) > label) {
   inline-size: calc(var(--kp-control-height-sm) * 0.6);
   block-size: calc(var(--kp-control-height-sm) * 0.6);
 }

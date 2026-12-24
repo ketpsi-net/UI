@@ -59,14 +59,14 @@
   gap: var(--kp-space-2);
 }
 
-:where([kp-empty][size='sm']) {
+:where([kp-empty]:is([size='sm'], [kp-size='sm'])) {
   --_icon: 2rem;
 
   min-block-size: 0;
   padding: var(--kp-space-4) var(--kp-space-3);
 }
 
-:where([kp-empty][size='sm']) > :where(h1, h2, h3, h4, h5, h6, strong) {
+:where([kp-empty]:is([size='sm'], [kp-size='sm'])) > :where(h1, h2, h3, h4, h5, h6, strong) {
   font-size: var(--kp-font-size-md);
 }
 

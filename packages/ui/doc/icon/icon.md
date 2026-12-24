@@ -26,7 +26,7 @@ KetPsiUI.use(kpComponents).icons(basicIcons);
 | Attribute | Meaning |
 |---|---|
 | `kp-icon="name"` | The registered icon |
-| `size` | `sm` (1em) or `lg` (1.5em); default 1.25em. Or set `font-size`, or `inline-size` and `block-size` |
+| `size` (or `kp-size`) | `sm` (1em) or `lg` (1.5em); default 1.25em. Or set `font-size`, or `inline-size` and `block-size` |
 | `aria-label`, `aria-labelledby` | Makes the icon an image (`role="img"`) instead of decoration |
 | `data-mirror` | Set by the behavior for `mirror` icons |
 | `data-missing` | Set by the behavior while the name is not registered |

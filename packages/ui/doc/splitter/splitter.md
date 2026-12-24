@@ -27,7 +27,7 @@ On the splitter:
 - `storage-key`: remember the sizes (and collapsed panes) in `localStorage` under this key and restore them on the next load. A stored value that does not fit (other number of panes, not valid) is ignored.
 
 On the panes (the direct children):
-- `size`: initial size, a number or a percent (`30`, `30%`). Panes without it share what is left; if the given sizes leave nothing, all sizes are scaled to fit.
+- `size` (or `kp-size`): initial size, a number or a percent (`30`, `30%`). Panes without it share what is left; if the given sizes leave nothing, all sizes are scaled to fit.
 - `min-size`, `max-size`: limits. **One rule:** a number or `%` is percent of the splitter's size without its handles; a value ending in `px` is pixels. Pixel limits are converted with the splitter's current size, so they need a laid-out splitter (in a hidden or unmeasured one they are ignored) and are re-read whenever sizes change.
 - `collapsible`: Enter on the handle next to it collapses the pane (the neighbor takes its room) and expands it again.
 

@@ -121,7 +121,7 @@
     letter-spacing: 0.00625rem;
   }
 
-  :where([kp-button][size='sm']) {
+  :where([kp-button]:is([size='sm'], [kp-size='sm'])) {
     --_padding-inline: var(--kp-space-3);
   }
 

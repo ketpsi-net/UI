@@ -134,7 +134,7 @@
   border-color: var(--kp-color-danger);
 }
 
-:where([kp-segmented][size='sm'] > label) {
+:where([kp-segmented]:is([size='sm'], [kp-size='sm']) > label) {
   min-block-size: var(--kp-control-height-sm);
   padding-inline: var(--kp-space-3);
   font-size: var(--kp-font-size-sm);

@@ -21,8 +21,8 @@
   color: inherit;
 }
 
-:where([kp-spinner][size='sm']) { --_size: 1rem; }
-:where([kp-spinner][size='lg']) { --_size: 2.5rem; }
+:where([kp-spinner]:is([size='sm'], [kp-size='sm'])) { --_size: 1rem; }
+:where([kp-spinner]:is([size='lg'], [kp-size='lg'])) { --_size: 2.5rem; }
 
 @keyframes kp-spin {
   to { rotate: 1turn; }

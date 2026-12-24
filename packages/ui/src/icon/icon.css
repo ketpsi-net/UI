@@ -10,13 +10,13 @@
   vertical-align: -0.25em;
 }
 
-:where([kp-icon][size='sm']) {
+:where([kp-icon]:is([size='sm'], [kp-size='sm'])) {
   inline-size: 1em;
   block-size: 1em;
   vertical-align: -0.125em;
 }
 
-:where([kp-icon][size='lg']) {
+:where([kp-icon]:is([size='lg'], [kp-size='lg'])) {
   inline-size: 1.5em;
   block-size: 1.5em;
   vertical-align: -0.375em;

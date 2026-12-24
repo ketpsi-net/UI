@@ -173,12 +173,12 @@ export class KpSplitter extends KpBehavior<HTMLElement> {
     this.#render();
   }
 
-  /** The sizes the `size` attributes describe: the given ones as they are, the others share what is left. */
+  /** The sizes the `size` (or `kp-size`) attributes describe: the given ones as they are, the others share what is left. */
   #initialSizes(): number[] {
     const count = this.#panes.length;
     if (count === 0) return [];
     const given = this.#panes.map(pane => {
-      const size = parsePercent(pane.getAttribute('size'));
+      const size = parsePercent(pane.getAttribute('kp-size') ?? pane.getAttribute('size'));
       return size === undefined || size < 0 ? undefined : size;
     });
     const used = given.reduce<number>((sum, size) => sum + (size ?? 0), 0);

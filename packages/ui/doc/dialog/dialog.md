@@ -30,7 +30,7 @@ if (await ref.closed) await deleteCashBox();
 
 | Attribute | Meaning |
 |---|---|
-| `size` | `sm` (24rem), `md` (32rem, default), `lg` (48rem), `full` (100vw and full height). Width is also capped to the viewport minus `--kp-space-4` on each side |
+| `size` (or `kp-size`) | `sm` (24rem), `md` (32rem, default), `lg` (48rem), `full` (100vw and full height). Width is also capped to the viewport minus `--kp-space-4` on each side |
 | `close-on-backdrop="false"` | A click outside does not close |
 | `persistent` | Neither a click outside nor Escape closes; only buttons and `close()` |
 | `drawer` | `start` or `end`: a full-height panel at that side of the window instead of a centered box (follows RTL: `start` is on the right in RTL) |

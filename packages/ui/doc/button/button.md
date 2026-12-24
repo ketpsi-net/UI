@@ -31,7 +31,7 @@ Behavior (`KpButton`): `attribute = 'kp-button'`, `hosts = ['button', 'a']`, `ob
 | `kp-button` | none | Activates the behavior and styles |
 | `color` | `neutral`, `danger`, `success`, `warning`; default primary | Sets the background and foreground tokens |
 | `variant` | default filled, `outlined`, `text` | `outlined` and `text` use the color as the text color on a transparent background; `outlined` also gets an outline border |
-| `size` | `sm`, `lg`; default medium | Control height, inline padding, font size |
+| `size` (or `kp-size`) | `sm`, `lg`; default medium | Control height, inline padding, font size |
 | `loading` | empty, or `spinner` | Busy state, described above: the ring around the button, or with `spinner` a spinner inside it |
 
 ## States and CSS

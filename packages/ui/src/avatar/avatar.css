@@ -29,9 +29,9 @@
   user-select: none;
 }
 
-:where([kp-avatar][size='sm']) { --_size: 1.75rem; }
-:where([kp-avatar][size='lg']) { --_size: 3.25rem; }
-:where([kp-avatar][size='xl']) { --_size: 4.5rem; }
+:where([kp-avatar]:is([size='sm'], [kp-size='sm'])) { --_size: 1.75rem; }
+:where([kp-avatar]:is([size='lg'], [kp-size='lg'])) { --_size: 3.25rem; }
+:where([kp-avatar]:is([size='xl'], [kp-size='xl'])) { --_size: 4.5rem; }
 
 :where([kp-avatar][shape='square']) {
   border-radius: var(--kp-radius-surface);

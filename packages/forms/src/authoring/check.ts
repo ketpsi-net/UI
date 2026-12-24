@@ -107,7 +107,7 @@ const NATIVE_ATTRIBUTES: Readonly<Record<string, readonly string[]>> = {
 
 /** `kp-` attributes the library reads that the catalog does not list as an item's own (parts of components). */
 const KNOWN_KP_ATTRIBUTES: ReadonlySet<string> = new Set([
-  'kp-form', 'kp-form-module', 'kp-field', 'kp-grid', 'kp-card', 'kp-card-header', 'kp-card-body', 'kp-card-footer', 'kp-icon', 'kp-badge', 'kp-divider',
+  'kp-size', 'kp-span', 'kp-form', 'kp-form-module', 'kp-field', 'kp-grid', 'kp-card', 'kp-card-header', 'kp-card-body', 'kp-card-footer', 'kp-icon', 'kp-badge', 'kp-divider',
   'kp-tooltip', 'kp-busy', 'kp-loading', 'kp-skeleton', 'kp-toolbar', 'kp-autosize', 'kp-tristate', 'kp-checkbox', 'kp-radio', 'kp-switch',
   'kp-timeline', 'kp-timeline-marker', 'kp-timeline-opposite', 'kp-order-list-label', 'kp-overlay', 'kp-overlay-trigger', 'kp-menu', 'kp-tabs', 'kp-tab-list', 'kp-tab', 'kp-tab-panel',
 ]);

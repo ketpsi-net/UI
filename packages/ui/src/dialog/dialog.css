@@ -24,9 +24,9 @@
   background: color-mix(in srgb, black 45%, transparent);
 }
 
-:where(dialog[kp-dialog][size='sm']) { --_size: 24rem; }
-:where(dialog[kp-dialog][size='lg']) { --_size: 48rem; }
-:where(dialog[kp-dialog][size='full']) {
+:where(dialog[kp-dialog]:is([size='sm'], [kp-size='sm'])) { --_size: 24rem; }
+:where(dialog[kp-dialog]:is([size='lg'], [kp-size='lg'])) { --_size: 48rem; }
+:where(dialog[kp-dialog]:is([size='full'], [kp-size='full'])) {
   --_size: 100vw;
   block-size: calc(100dvh - 2 * var(--kp-space-4));
 }
@@ -142,8 +142,8 @@
   animation-name: kp-drawer-in-end;
 }
 
-:where(dialog[kp-dialog][drawer][size='sm']) { --_size: 16rem; }
-:where(dialog[kp-dialog][drawer][size='lg']) { --_size: 32rem; }
+:where(dialog[kp-dialog][drawer]:is([size='sm'], [kp-size='sm'])) { --_size: 16rem; }
+:where(dialog[kp-dialog][drawer]:is([size='lg'], [kp-size='lg'])) { --_size: 32rem; }
 
 @keyframes kp-drawer-in-start {
   from { translate: -100% 0; }

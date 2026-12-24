@@ -80,8 +80,8 @@
 }
 
 /* Sizes */
-:where([kp-button][size='sm']) { --_height: var(--kp-control-height-sm); --_padding-inline: var(--kp-space-3); font-size: var(--kp-font-size-sm); }
-:where([kp-button][size='lg']) { --_height: var(--kp-control-height-lg); --_padding-inline: var(--kp-space-5); font-size: var(--kp-font-size-lg); }
+:where([kp-button]:is([size='sm'], [kp-size='sm'])) { --_height: var(--kp-control-height-sm); --_padding-inline: var(--kp-space-3); font-size: var(--kp-font-size-sm); }
+:where([kp-button]:is([size='lg'], [kp-size='lg'])) { --_height: var(--kp-control-height-lg); --_padding-inline: var(--kp-space-5); font-size: var(--kp-font-size-lg); }
 
 /* Loading spinner, inserted by the behavior. */
 :where([kp-button-spinner]) {
