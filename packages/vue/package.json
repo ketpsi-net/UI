@@ -3,6 +3,15 @@
   "version": "0.3.1",
   "description": "Vue support for KetPsi.UI: typed values for kp-* controls, a data table that Vue can unmount, modals holding Vue components, and template types for the components' attributes.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/UI.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/ketpsi-net/UI/tree/dev/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/UI/issues"
+  },
   "keywords": [
     "ketpsi",
     "ui",
@@ -37,6 +46,7 @@
     "vue-tsc": "^3.4.4"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

@@ -3,6 +3,15 @@
   "version": "0.3.1",
   "description": "React support for KetPsi.UI: typed values for kp-* controls, custom events, a data table that React can unmount, and modals holding React content.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ketpsi-net/UI.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/ketpsi-net/UI/tree/dev/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/ketpsi-net/UI/issues"
+  },
   "keywords": [
     "ketpsi",
     "ui",
@@ -39,6 +48,7 @@
     "react-dom": "^19.3.1"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
