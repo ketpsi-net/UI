@@ -133,6 +133,7 @@ export {
   type KpColumn,
   type KpColumnNumberFormat,
   type KpColumnTotal,
+  type KpCellRenderContext,
   type KpColumnType,
   type KpFilter,
   type KpFilterOperator,

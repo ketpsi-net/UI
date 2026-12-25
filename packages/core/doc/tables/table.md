@@ -37,7 +37,10 @@ The value comes from `field` (a key of the row), or from `value(row)` for a comp
 | `type` | `'text'` (default), `'number'`, `'date'`, `'boolean'`, `'lookup'`. Dates are ISO `YYYY-MM-DD` strings (or `Date`s) shown in the locale's calendar |
 | `lookup` | For a `lookup` column: the registered lookup ([lookup](../lookups/lookup.md)) whose `display` is shown and whose items the cell editor offers |
 | `number` | `{ precision?, grouping? }`: digits after the decimal mark (default: as many as the value has), thousands grouping (default `true`) |
+| `digits` | The digits of the column's cells, total and editor, over the table's: `'latn'` keeps 0-9 in every language, for IP addresses, codes and keys |
+| `dir` | `'ltr'` for values that read left to right in every language (IP addresses, codes, URLs); such a column lines up on the left unless `align` is set. Dates are always `ltr` |
 | `format(value, row)` | Text for the cell instead of the default for the type |
+| `render(value, row, { signal, text })` | What the cell holds instead of plain text: a `Node` (a button, a badge, a fragment of several) or text (never read as HTML). Sorting, filtering, totals and the Excel export still use the value and `format`. `text` is what the cell would show without `render`; `signal` aborts when the cell is drawn again or leaves the table (`KpCellRenderContext`). See [custom cells](../../../ui/doc/data-table/data-table.md#custom-cells-render) |
 | `width` | CSS pixels; without it the browser sizes the column |
 | `align` | Where the values sit: `start`, `center`, `end`. Default: left for numbers and dates in every language (they read left to right), `center` for booleans, `start` otherwise. Titles are text and follow the page direction (`start`), also over numbers and dates; a boolean column's title stays centered. A set `align` is used for the title too |
 | `sortable` | `true`: the user can sort by this column. Default `false` |
@@ -124,6 +127,7 @@ What a shortcut or code can do with a table; `KpDataTable` implements it: `eleme
 - **A registry by name, like lookups.** Markup says `kp-data-table="cash"` and the app registers the definition anywhere, also later ([lookup](../lookups/lookup.md)).
 - **Methods in the definition use method syntax.** The source says so: definitions of different row types then share one registry. `KpAnyTable` uses `any` for the same reason (rows are both read and written by a definition); the file has an eslint exception for it.
 - **Cell editors are a factory in core and a markup helper in ui.** `KpCellEditor` only describes `{ element, value() }`, so core stays free of DOM structure and frameworks; `controlEditor` (which needs the library's behaviors) is in `@ketpsi/ui`.
+- **`render` returns a `Node`, like `detail`.** Any framework can give one, and the `signal` tells it when to destroy what it made. Text is not parsed as HTML, so row data can't inject markup.
 - **`reorder` is a definition option and the order is the row order.** The handle column is part of the grid, and the stored order is what `rows`, `changes.order` and the cancelable `kp-row-reorder` event report; sorted and server tables cannot own an order, so they refuse ([data-table](../../../ui/doc/data-table/data-table.md#row-reorder-reorder-true)).
 - **Dates are ISO strings in rows.** A value never depends on the display calendar ([date](../../../ui/doc/date/date.md)).
 - **`frozen` columns need a `width`.** The pinned columns are offset by the widths of those before them ([data-table](../../../ui/doc/data-table/data-table.md)).

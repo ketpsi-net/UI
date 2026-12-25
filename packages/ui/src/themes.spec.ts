@@ -5,8 +5,8 @@ import { join } from 'node:path';
 const packages = join(process.cwd(), 'packages');
 const themes = ['theme-base', 'theme-material', 'theme-bootstrap', 'theme-fluent'];
 const LAYERS = '@layer kp.tokens, kp.components, kp.theme;';
-/** Set by components or apps, not by a theme: the toast's countdown and the data table's height. */
-const notThemeTokens = new Set(['--kp-toast-duration', '--kp-data-table-height', '--kp-grid-min', '--kp-pick-list-height']);
+/** Set by components or apps, not by a theme: the toast's countdown, the data table's height and cell padding. */
+const notThemeTokens = new Set(['--kp-toast-duration', '--kp-data-table-height', '--kp-data-table-cell-padding', '--kp-grid-min', '--kp-pick-list-height']);
 
 function cssFiles(dir: string): string[] {
   return readdirSync(dir).flatMap(name => {

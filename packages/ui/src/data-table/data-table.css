@@ -98,7 +98,7 @@
 
 :where(table[kp-data-table] :is(th, td)) {
   box-sizing: border-box;
-  padding-block: var(--kp-space-1);
+  padding-block: var(--kp-data-table-cell-padding, var(--kp-space-1));
   padding-inline: var(--kp-space-2);
   border-block-end: var(--kp-border-width) solid var(--_line);
   border-inline-end: var(--kp-border-width) solid var(--_line);
@@ -216,6 +216,11 @@
 
 :where(table[kp-data-table] [data-frozen-edge]) {
   border-inline-end-width: 2px;
+}
+
+/* A column's own content (`render`): several buttons or badges sit side by side. */
+:where(table[kp-data-table] td[kp-data-table-custom]:not([data-editing]) > * + *) {
+  margin-inline-start: var(--kp-space-1);
 }
 
 /*

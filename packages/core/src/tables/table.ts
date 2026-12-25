@@ -1,3 +1,5 @@
+import type { KpDigits } from '../text/digits';
+
 /** How a column's values are compared, filtered, shown and edited. */
 export type KpColumnType = 'text' | 'number' | 'date' | 'boolean' | 'lookup';
 
@@ -52,6 +54,14 @@ export interface KpCellEditor<T = unknown> {
   create(context: KpCellEditorContext<T>): KpCellEditorInstance;
 }
 
+/** What a column's `render` gets besides the value and the row. */
+export interface KpCellRenderContext {
+  /** Aborts when the cell is drawn again or leaves the table, so a framework can destroy what it rendered. */
+  readonly signal: AbortSignal;
+  /** The text the cell would show without `render`. */
+  readonly text: string;
+}
+
 /**
  * One column of a table definition.
  *
@@ -71,8 +81,24 @@ export interface KpColumn<T> {
   readonly lookup?: string;
   /** For a `number` column. */
   readonly number?: KpColumnNumberFormat;
+  /**
+   * The digits of this column's cells and editor, over the table's: `latn` keeps 0-9 in every language, for IP
+   * addresses, codes and keys. Any numbering system of the locale's `digits` works.
+   */
+  readonly digits?: KpDigits;
+  /**
+   * `ltr` for values that read left to right in every language, such as IP addresses, codes and URLs: the cells and
+   * their editor get that direction. Default: the page's (dates are always `ltr`).
+   */
+  readonly dir?: 'ltr' | 'rtl';
   /** Text shown in the cell instead of the default for the type. */
   format?(value: unknown, row: T): string;
+  /**
+   * What the cell holds instead of plain text: an element (a button, a badge, a link, a fragment of several) or text.
+   * Sorting, filtering, totals and the Excel export still use the column's value and `format`. A column with only
+   * `render` (no `field`, `value` or `format`), such as row buttons, is left out of the export.
+   */
+  render?(value: unknown, row: T, context: KpCellRenderContext): Node | string | null | undefined;
   /** Width in CSS pixels. Without it, the browser sizes the column. */
   readonly width?: number;
   /**

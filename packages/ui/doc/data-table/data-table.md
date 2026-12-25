@@ -90,7 +90,7 @@ The table's own content is replaced (a `<caption>` is kept). If the table alread
 
 ### Columns
 - **Row numbers:** a first column with `rowNumber` (default on).
-- **Digits:** row numbers, cells (also digits inside text data, such as `Branch 1` or a lookup's `1 - Rial`), totals and the footer show the digits of the table's place: the `digits` attribute on the table or an ancestor, else the locale's (`digitsFor`). The data and the Excel export keep the values as they are.
+- **Digits:** row numbers, cells (also digits inside text data, such as `Branch 1` or a lookup's `1 - Rial`), totals and the footer show the digits of the table's place: the `digits` attribute on the table or an ancestor, else the locale's (`digitsFor`). The data and the Excel export keep the values as they are. A column's own `digits` wins over the table's, and `dir: 'ltr'` keeps its values left to right: `{ field: 'ip', title: 'IP', digits: 'latn', dir: 'ltr' }`.
 - **Totals:** if any column has `total`, a `<tfoot>` row shows them: the label `total` in the first selection/row-number cell (else the first cell), then each column's total formatted by its `number` format or display text, through `totalText`. Totals are over all filtered rows (client) or the server's `totals` by column id, else the rows of the page (query mode).
 - **Pinned columns:** the selection and row-number columns are always pinned, then the `frozen` data columns, which are moved to follow them. Pinned cells (header, filter row, rows, totals) are `position: sticky` at the start edge, offset by the measured widths of the pinned columns before them. The last pinned cell has `data-frozen-edge`. The header and filter row are sticky at the top and the totals row at the bottom when the table scrolls inside its frame.
 - **Column chooser:** `chooseColumns()` or the `columns` command opens a popup of checkboxes ([column-chooser](column-chooser.md)). Hidden columns are left out of the grid and the export; at least one column stays visible.
@@ -99,6 +99,66 @@ The table's own content is replaced (a `<caption>` is kept). If the table alread
 - **Reorder:** drag a header onto another (the start half puts it before, the end half after; RTL-aware), or **Ctrl+Shift+Arrow** on a focused header moves it one place among the visible columns. `locked` columns cannot be moved, resized or hidden, and others cannot be moved in front of them.
 - **Persistence:** with `persist: 'key'` the order, widths and hidden columns are saved in `localStorage` under `kp-table:key` ([layout](layout.md)).
 
+### Custom cells (`render`)
+A column with `render(value, row, { signal, text })` decides what its cells hold: an element, a fragment of several, or text. Use it for row buttons, badges, links and images.
+
+```ts
+{ field: 'active', title: 'Status', type: 'boolean', filter: true, render: value => badge(value ? 'Active' : 'Inactive') },
+{ id: 'actions', title: 'Actions', width: 160, render: (_value, user) => {
+    const edit = document.createElement('button');
+    edit.setAttribute('kp-button', '');
+    edit.textContent = 'Edit';
+    edit.addEventListener('click', () => editUser(user));
+    return edit;
+  } },
+```
+
+- **Only the look changes.** Sorting, filtering, totals and the Excel export use the column's `field`, `value` and `format` as before. A column with only `render`, such as buttons, is left out of the export. Give a drawn column without a `field` a `value` to make it filter, sort and export.
+- **Text is text.** A string is shown as it is, never read as HTML.
+- **Controls keep their own clicks and keys.** A click, double click, Enter or Space on a button, link, input or label in the cell doesn't select, activate or edit the row. A click beside it does what a click on any cell does.
+- **Keyboard:** the grid stays one Tab stop. Enter or F2 on the cell goes to its first control; the left and right arrows move between buttons and links and on to the next cell; Escape goes back to the cell. In an editable table, Enter on a cell with a `field` edits it instead, so give row buttons a column without a `field` (or `editable: false`).
+- **Drawn again:** a cell is built again whenever its row is drawn (sorting, paging, an edit, `refreshRow`). The `signal` of the old one aborts, and the focus stays on the same control.
+- **Errors:** when `render` throws, the error is logged and the cell shows its plain text.
+
+**Angular** (an `<ng-template #actions let-user>`; `app` is the injected `ApplicationRef`):
+
+```ts
+render: (_value, user, { signal }) => {
+  const view = this.actions().createEmbeddedView({ $implicit: user });
+  this.app.attachView(view);
+  view.detectChanges();
+  signal.addEventListener('abort', () => view.destroy());
+  const nodes = document.createDocumentFragment();
+  nodes.append(...view.rootNodes);
+  return nodes;
+}
+```
+
+**React:**
+
+```tsx
+render: (_value, user, { signal }) => {
+  const host = document.createElement('span');
+  const root = createRoot(host);
+  root.render(<UserActions user={user} />);
+  signal.addEventListener('abort', () => queueMicrotask(() => root.unmount()));
+  return host;
+}
+```
+
+**Vue** (`render` here is Vue's own, imported as `renderVNode`):
+
+```ts
+render: (_value, user, { signal }) => {
+  const host = document.createElement('span');
+  renderVNode(h(UserActions, { user }), host);
+  signal.addEventListener('abort', () => renderVNode(null, host));
+  return host;
+}
+```
+
+A React or Vue cell is a root of its own, so it doesn't get the context or plugins of the app around the table.
+
 ### Keyboard (ARIA grid)
 One Tab stop: the current cell (or its filter/select box) has `tabindex="0"`. Arrows move between cells (left and right swap in RTL), Home/End go to the first/last column (with Ctrl: first/last row), Ctrl+A selects all in a multiple table, Enter or double click on a row fires `kp-row-activate` (see Pitfalls), Escape clears a filter box. In the filter row, text keys and left/right/Home/End edit the box, only up/down leave it.
 
@@ -106,6 +166,8 @@ One Tab stop: the current cell (or its filter/select box) has `tabindex="0"`. Ar
 |---|---|---|
 | Arrows, Home, End, Ctrl+Home, Ctrl+End, PageUp, PageDown | any cell | Move between cells (a windowed page: a screenful) |
 | Space, Enter, F2, typing | a body cell | Select, activate or edit (see Editing) |
+| Enter, F2 | a cell with `render`, not edited | Go to its first control |
+| Left / Right, Escape | a button or link in such a cell | Next control or cell / back to the cell |
 | Ctrl+A | a body cell | Select all rows of a multiple table |
 | Alt+Down / Alt+Up | a body cell | Open / close the row's detail, or a tree row |
 | Ctrl+Shift+Arrow | a header | Move the column |
@@ -206,7 +268,7 @@ columns: [
 - **Context menu:** with `contextMenu: 'menu-id'` each row gets `kp-context-menu="menu-id"` ([menu](../menu/menu.md)); a right click focuses the cell and selects the row first.
 
 ### Excel export
-`exportExcel(fileName?)` (also the `export` command): the visible columns in their order, a header row with the titles and widths, one row per filtered row, and a bold totals row when there are totals. Numbers and booleans stay typed, everything else is the text the cell shows (dates in the locale's calendar, lookups by display text). The sheet name is `exportName`, else the table's `aria-label`, `id` or `table`; the file is `<sheet name>.xlsx` unless a name is given. The sheet is right-to-left when the table is ([xlsx](../../../core/doc/tables/xlsx.md)). Columns with `merge` become merged cells over all the exported rows (not only the shown page); tree tables export no merges.
+`exportExcel(fileName?)` (also the `export` command): the visible columns in their order, a header row with the titles and widths, one row per filtered row, and a bold totals row when there are totals. Numbers and booleans stay typed, everything else is the text the cell shows (dates in the locale's calendar, lookups by display text). The sheet name is `exportName`, else the table's `aria-label`, `id` or `table`; the file is `<sheet name>.xlsx` unless a name is given. The sheet is right-to-left when the table is ([xlsx](../../../core/doc/tables/xlsx.md)). Columns with `merge` become merged cells over all the exported rows (not only the shown page); tree tables export no merges. A column with only `render` is left out.
 
 ### Events
 All bubble from the `<table>`.
@@ -228,6 +290,7 @@ On a locale change the whole table renders again, so texts, digits and calendars
 - Layers and tokens as everywhere: `@layer kp.components`, selectors in `:where()`, logical properties, `--kp-*` tokens only.
 - `[kp-data-table-frame]` is a flex column with a border and surface background and `contain: inline-size`, so a wide table scrolls inside the frame instead of widening the grid or flex cell it sits in.
 - **`--kp-data-table-height`**: the maximum height of the scroll area (`max-block-size`, default `none`). Set it on the frame (or any ancestor) and the rows scroll under a sticky header, filter row and totals. Setting `block-size` on the frame works too.
+- **`--kp-data-table-cell-padding`**: the space above and below every cell (default `--kp-space-1`), so the row height. Set it on the table, the frame or any ancestor, e.g. `0.75rem` for roomy rows. For tighter controls everywhere use `data-kp-density="compact"` instead.
 - **Row reorder:** the handle column is 36 px; the handle is a grip (the order list's) that dims when `aria-disabled`; a dragged row is half transparent and the drop line is a 2 px `--kp-color-primary` inset shadow on the cells of the row above or below the pointer; `[kp-data-table-status]` is visually hidden.
 - **Row details:** the expand column is 40 px; its button shows a chevron toward the row's end edge (mirrored in RTL) that turns down while open. The detail row has a light `--kp-color-on-surface` tint over the surface, isn't tinted by hover or selection, and its cell wraps text and lets its content overflow.
 - `table[data-fixed-layout]` (every data column has a width) uses `table-layout: fixed`; the widths are fitted to the frame (see Columns) unless `column-fit="none"`.
@@ -251,6 +314,7 @@ On a locale change the whole table renders again, so texts, digits and calendars
 - **Alt+Shift+Arrow for moving rows.** Alt+Up/Down is taken by details and tree rows, Ctrl+Shift+Arrow by moving columns; Alt+Shift+Arrow on a header resizes, but a body row has no resize, so the same chord moves rows there.
 - **`kp-row-reorder` is cancelable and fires before the change,** like the order list's `kp-reorder`, so a framework that renders rows from its own array can cancel it and reorder that array.
 - **The drag handle is the only drag source of a row.** Row cells hold text, inputs and nested tables that must stay selectable, and the header's `draggable` stays separate (the two use different data types).
+- **Controls in a custom cell are out of the tab order.** A grid has one Tab stop; twenty rows of buttons would otherwise be forty stops. Enter goes in, as the ARIA grid pattern suggests. Controls a framework adds later are caught by a `MutationObserver` on the cell.
 - **A custom editor is an object with a factory, not a component class.** `KpCellEditor` lives in core, which has no DOM structure or framework; any element works. The element is put in the document before `attached()` because kp controls attach only there.
 - **Untouched new rows are dropped on leaving the table, without asking.** The comment says "like the old grids did".
 - **Boolean cells use a checkbox that is not disabled when editable.** The checkbox makes the state readable by assistive technology; a disabled one would look unavailable although the cell toggles it (code comments).

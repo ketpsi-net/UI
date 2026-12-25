@@ -13,6 +13,7 @@ Helpers of the [data table](data-table.md) for one cell: the text a cell shows, 
 - `createEditor(column, title)`: the input for editing, by type: `number` is `<input type="text" kp-number>` with `group-separator=","` (unless `grouping: false`), `precision` and `negative`; `date` is `<input type="text" kp-date>`; `lookup` is `<select kp-lookup="name">`; otherwise a text input. It has `kp-data-table-editor`, an `aria-label` and `required` when the column is required. Booleans are toggled in place and have no editor.
 - `fillEditor(editor, column, value)`: attaches the kp control with `upgrade` and writes the value through its `setNumber` or `setValue` (a date given as a day number becomes ISO), else sets the plain input's value.
 - `readEditor(editor)`: the typed value of the kp control (`formValue`), or the trimmed text, `null` when empty.
+- A column with `render` skips `renderCell`: the table fills the cell itself and passes `cellText` as the context's `text` ([data-table](data-table.md#custom-cells-render)).
 - These are the **built-in** editors. A column with its own `editor` (`KpCellEditor`) skips them: see [control-editor](control-editor.md).
 
 ## Decisions and why

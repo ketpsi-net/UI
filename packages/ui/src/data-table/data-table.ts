@@ -12,9 +12,11 @@ import {
   getLocale,
   getLookup,
   getTable,
+  isDigitSystem,
   type KpAnyTable,
   KpBehavior,
   type KpColumn,
+  type KpDigits,
   type KpFilter,
   type KpSheetMerge,
   type KpSort,
@@ -173,6 +175,9 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
   /** The row the user is dragging by its handle. */
   #dragging: { readonly row: T; readonly tr: HTMLTableRowElement } | undefined;
   readonly #rowOf = new WeakMap<HTMLTableRowElement, T>();
+  /** Cells drawn by a column's `render`, with what aborts their `signal`. */
+  readonly #customCells = new Map<HTMLElement, AbortController>();
+  #sweeping = false;
   #lookupTexts = new Map<string, Map<string, string>>();
 
   /** The keys of the rows whose detail is open, also on other pages. */
@@ -482,6 +487,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     // A merged column's cells depend on the rows above and below, so those are drawn again too.
     const merging = this.#layout.visible.some(({ column }) => column.merge);
     const page = this.pageRows;
+    const restoreFocus = this.#keepCustomFocus();
     for (const each of rows) {
       const index = page.indexOf(each);
       if (index < 0) continue;
@@ -492,6 +498,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     }
     this.#renderTotals();
     this.#applyFrozen();
+    restoreFocus();
   }
 
   /** Starts editing a cell of a row on the current page. */
@@ -516,7 +523,8 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
 
   exportExcel(fileName?: string): void {
     const definition = this.#definition;
-    const columns = this.#layout.visible;
+    // A column of buttons (only `render`) has nothing to write.
+    const columns = this.#layout.visible.filter(({ column }) => !column.render || column.field || column.value || column.format);
     const rows = this.rows;
     const totals = columns.map(({ id, column }) => this.#totalOf(id, column));
     const name = definition?.exportName ?? (this.host.getAttribute('aria-label') || this.#header?.title || this.host.id || 'table');
@@ -655,6 +663,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     this.#window = undefined;
     this.#loading?.abort();
     this.#dropDetails();
+    this.#dropCustomCells();
     clearTimeout(this.#filterTimer);
     this.#chooser?.destroy();
     this.#chooser = undefined;
@@ -774,7 +783,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     );
     this.host.addEventListener('click', event => this.#onClick(event), options);
     this.host.addEventListener('dblclick', event => {
-      if (this.#inDetail(event.target as Element)) return;
+      if (this.#inDetail(event.target as Element) || this.#customCellOf(event.target as Element)) return;
       const tr = (event.target as Element).closest('tr');
       const row = tr ? this.#rowOf.get(tr) : undefined;
       if (!row || this.#editing) return;
@@ -1099,6 +1108,7 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     const headerRows = parts.filterRow.hidden ? 1 : 2;
     const offset = this.#pageSize === 0 ? 0 : (this.#page - 1) * this.#pageSize;
     this.#shown = rows;
+    const restoreFocus = this.#keepCustomFocus();
     const windowed = this.#wantsWindow(rows.length);
     if (!windowed && this.#window) {
       this.#window.destroy();
@@ -1156,6 +1166,9 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     this.#updateCommands();
     if (this.#focus.section === 'body') this.#focus = { ...this.#focus, row: Math.min(this.#focus.row, Math.max(0, rows.length - 1)) };
     this.#updateTabStop();
+    restoreFocus();
+    // Also when no custom cell was drawn (no rows left).
+    this.#dropCustomCells(cell => !parts.body.contains(cell));
   }
 
   /** Windowing: on above the threshold (or when forced), and never while a detail is open (rows would differ in height). */
@@ -1241,7 +1254,11 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         const rolledUp = rollup !== undefined;
         const value = rolledUp ? rollup : columnValue(column.column, row);
         const canEdit = editable && !rolledUp && this.#canEdit(column.column);
-        renderCell(td, column.column, value, row, this.#lookupTexts, canEdit, digits);
+        const cellDigits = this.#digitsOf(column.column, digits);
+        // On the cell, so the cell's editor shows the same digits.
+        if (column.column.digits) td.setAttribute('digits', column.column.digits);
+        if (column.column.render) this.#renderCustomCell(td, column.column, value, row, cellDigits);
+        else renderCell(td, column.column, value, row, this.#lookupTexts, canEdit, cellDigits);
         if (rolledUp) td.setAttribute('data-rollup', '');
         if (column.id === treeColumn && place) this.#treeCell(td, place.level, place.expandable && tree!.hasChildren(row), place.expanded);
         td.style.textAlign = alignOf(column.column);
@@ -1252,7 +1269,8 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         }
         // A date and its time read left to right as one run; on an RTL page the space between them would flip the order.
         // `dir`, not CSS `direction`, so the date editor and its calendar button (which follow `:dir()`) agree too.
-        if (column.column.type === 'date') td.dir = 'ltr';
+        if (column.column.dir) td.dir = column.column.dir;
+        else if (column.column.type === 'date') td.dir = 'ltr';
         td.dataset['column'] = column.id;
         if (canEdit) td.setAttribute('aria-readonly', 'false');
         else if (editable) td.setAttribute('aria-readonly', 'true');
@@ -1261,6 +1279,96 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
       return td;
     });
     tr.replaceChildren(...cells);
+  }
+
+  /** The digits of a column: its own `digits`, else the table's. */
+  #digitsOf(column: KpColumn<T>, digits = digitsFor(this.host)): KpDigits {
+    return column.digits && isDigitSystem(column.digits) ? column.digits : digits;
+  }
+
+  /** Fills a cell with what the column's `render` gives. Its controls leave the tab order: the grid is one Tab stop. */
+  #renderCustomCell(td: HTMLTableCellElement, column: KpColumn<T>, value: unknown, row: T, digits: KpDigits): void {
+    td.setAttribute('kp-data-table-custom', '');
+    const text = toLocalDigits(cellText(column, value, row, this.#lookupTexts), digits);
+    const drawn = new AbortController();
+    let content: Node | string | null | undefined;
+    try {
+      content = column.render!(value, row, { signal: drawn.signal, text });
+    } catch (error) {
+      console.error(`KetPsi.UI: [kp-data-table] render of the column "${column.title}" failed.`, error);
+      content = text;
+    }
+    if (content !== null && content !== undefined) td.append(content);
+    const leaveTabOrder = () => {
+      for (const control of td.querySelectorAll<HTMLElement>(CONTROLS)) if (control.tabIndex >= 0) control.tabIndex = -1;
+    };
+    leaveTabOrder();
+    // A framework may fill the cell a moment later, or change it.
+    const observer = new MutationObserver(leaveTabOrder);
+    observer.observe(td, { childList: true, subtree: true });
+    drawn.signal.addEventListener('abort', () => observer.disconnect());
+    this.#customCells.set(td, drawn);
+    // The cell enters the page after this; once rows were put in place, cells that left it are told.
+    if (this.#sweeping) return;
+    this.#sweeping = true;
+    queueMicrotask(() => {
+      this.#sweeping = false;
+      this.#dropCustomCells(cell => !this.#parts?.body.contains(cell));
+    });
+  }
+
+  /** Aborts the `signal` of custom cells that are gone (all of them without `gone`). */
+  #dropCustomCells(gone: (cell: HTMLElement) => boolean = () => true): void {
+    for (const [cell, drawn] of this.#customCells) {
+      if (!gone(cell)) continue;
+      this.#customCells.delete(cell);
+      drawn.abort();
+    }
+  }
+
+  /** The cell drawn by a column's `render` whose control (button, link, input, open popup) holds `target`. */
+  #customCellOf(target: Element): HTMLTableCellElement | undefined {
+    const cell = target.closest<HTMLTableCellElement>('td[kp-data-table-custom]:not([data-editing])');
+    if (!cell || !this.#parts?.body.contains(cell) || this.#inDetail(target) || target.closest('[kp-data-table-tree-toggle]')) return undefined;
+    const control = target.closest(`${CONTROLS}, label, [popover]`);
+    return control && control !== cell && cell.contains(control) ? cell : undefined;
+  }
+
+  /** Remembers a focused control of a custom cell while its row is drawn again. */
+  #keepCustomFocus(): () => void {
+    const active = document.activeElement;
+    const cell = active ? this.#customCellOf(active) : undefined;
+    if (!cell) return () => {};
+    this.#syncFocus(cell);
+    const index = controlsIn(cell).indexOf(active as HTMLElement);
+    return () => {
+      if (active!.isConnected) return;
+      const next = this.#focusTarget();
+      (next && this.#customCells.has(next) ? (controlsIn(next)[index] ?? next) : next)?.focus();
+    };
+  }
+
+  /** Keys on a control inside a custom cell: they are the control's own, but for leaving it. */
+  #onCustomCellKey(event: KeyboardEvent, cell: HTMLTableCellElement): void {
+    const origin = event.target as HTMLElement;
+    const rtl = getComputedStyle(this.host).direction === 'rtl';
+    const step = event.key === (rtl ? 'ArrowLeft' : 'ArrowRight') ? 1 : event.key === (rtl ? 'ArrowRight' : 'ArrowLeft') ? -1 : 0;
+    if (event.key === 'Escape') {
+      this.#syncFocus(cell);
+      this.#focusCurrent();
+    } else if (step && origin.matches('button, a') && !event.ctrlKey && !event.altKey && !event.shiftKey && !event.metaKey) {
+      const controls = controlsIn(cell);
+      const next = controls[controls.indexOf(origin) + step];
+      if (next) next.focus();
+      else {
+        this.#syncFocus(cell);
+        this.#move(0, step);
+      }
+    } else {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
   }
 
   /** The column that holds a tree row's indent and open/close button. */
@@ -1312,7 +1420,8 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
         if (total !== undefined) {
           const formatted =
             typeof total === 'number' ? formatColumnNumber(total, column.column.number) : total === null ? '' : cellText(column.column, total, undefined as T, this.#lookupTexts);
-          td.textContent = toLocalDigits(column.column.totalText ? formatText(column.column.totalText, { value: formatted }) : formatted, digitsFor(this.host));
+          td.textContent = toLocalDigits(column.column.totalText ? formatText(column.column.totalText, { value: formatted }) : formatted, this.#digitsOf(column.column));
+          if (column.column.dir) td.dir = column.column.dir;
           td.style.textAlign = alignOf(column.column);
         }
       }
@@ -1562,6 +1671,8 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     const index = this.#indexOfTr(tr);
     this.#focus = { section: 'body', row: index, column: cell.cellIndex };
     this.#updateTabStop();
+    // A button or link of a custom cell does its own thing: the row isn't selected and the control keeps the focus.
+    if (this.#customCellOf(target)) return;
     if (target.closest('[kp-data-table-expand]')) {
       this.#setExpanded(row, !this.#expanded.has(this.#key(row)));
       this.#focusCurrent();
@@ -1676,6 +1787,11 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     const origin = event.target as HTMLElement;
     // Keys inside a detail's content belong to it; only the detail cell itself moves around the grid.
     if (this.#inDetail(origin) && !origin.matches('[kp-data-table-detail] > td')) return;
+    const custom = this.#customCellOf(origin);
+    if (custom) {
+      this.#onCustomCellKey(event, custom);
+      return;
+    }
     if (this.#editing) {
       this.#onEditorKey(event);
       return;
@@ -1813,6 +1929,13 @@ export class KpDataTable<T = unknown> extends KpBehavior<HTMLTableElement> imple
     if (this.#definition?.editable && column?.kind === 'data' && this.#canEdit(column.column)) {
       if (this.#toggles(column.column)) this.#setValue(row, column.id, !columnValue(column.column, row));
       else this.#startEdit();
+      return true;
+    }
+    // Into the buttons and links of a custom cell; Escape comes back.
+    const cell = this.#focusTarget();
+    const control = cell && this.#customCells.has(cell) ? controlsIn(cell)[0] : undefined;
+    if (control) {
+      control.focus();
       return true;
     }
     if (event.key === 'Enter') {
@@ -2533,6 +2656,14 @@ interface Parts {
   readonly pager: HTMLElement;
 }
 
+/** What a user can focus or click in a custom cell. */
+const CONTROLS = 'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable="true"]';
+
+/** The usable controls a column's `render` put in a cell, not the open/close button of a tree row. */
+function controlsIn(cell: HTMLElement): HTMLElement[] {
+  return [...cell.querySelectorAll<HTMLElement>(CONTROLS)].filter(control => !control.matches(':disabled, [kp-data-table-tree-toggle]') && !control.closest('[hidden], [popover]'));
+}
+
 /** Focuses the first control inside a custom editor's element (or the element itself when it is one). */
 function focusFirst(element: HTMLElement): void {
   const selector = '[kp-lookup-trigger], input:not([type="hidden"]), select, textarea, button, [tabindex]:not([tabindex="-1"])';
@@ -2545,7 +2676,7 @@ function focusFirst(element: HTMLElement): void {
  */
 function alignOf<T>(column: KpColumn<T>): string {
   if (column.align) return column.align;
-  if (column.type === 'number' || column.type === 'date') return 'left';
+  if (column.type === 'number' || column.type === 'date' || (column.dir === 'ltr' && column.type !== 'boolean')) return 'left';
   if (column.type === 'boolean') return 'center';
   return 'start';
 }
