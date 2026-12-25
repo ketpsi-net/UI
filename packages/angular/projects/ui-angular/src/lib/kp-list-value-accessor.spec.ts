@@ -35,6 +35,29 @@ class BranchForm {
   });
 }
 
+@Component({
+  selector: 'section[kp-test-role-form]',
+  imports: [ReactiveFormsModule, KpListValueAccessor],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ul kp-tree checkboxes [formControl]="permissions" aria-label="Permissions">
+      @for (group of groups; track group.id) {
+        <li [attr.data-value]="group.id"><span>{{ group.id }}</span>
+          <ul>
+            @for (item of group.items; track item) {
+              <li [attr.data-value]="item">{{ item }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  `,
+})
+class RoleForm {
+  readonly groups = [{ id: 'users', items: ['view', 'edit'] }, { id: 'sales', items: ['refund'] }];
+  readonly permissions = new FormControl<string[]>(['edit'], { nonNullable: true });
+}
+
 describe('KpListValueAccessor', () => {
   beforeEach(() => TestBed.configureTestingModule({ providers: [provideKetPsiUi()] }));
 
@@ -58,6 +81,23 @@ describe('KpListValueAccessor', () => {
     expect(main!.getAttribute('aria-disabled')).toBe('true');
     main!.querySelectorAll<HTMLElement>('li')[1]!.click();
     expect(form.getRawValue().main).toBe('10');
+    fixture.destroy();
+  });
+
+  it('binds the checked leaves of a tree with checkboxes', async () => {
+    const fixture = TestBed.createComponent(RoleForm);
+    document.body.append(fixture.nativeElement);
+    await fixture.whenStable();
+    flushBehaviors();
+    const tree = (fixture.nativeElement as HTMLElement).querySelector('ul')!;
+    const users = tree.querySelector<HTMLElement>('[data-value="users"]')!;
+    const { permissions } = fixture.componentInstance;
+    expect(users.getAttribute('aria-checked')).toBe('mixed');
+    users.querySelector('span')!.click();
+    expect(permissions.value).toEqual(['view', 'edit']);
+    permissions.disable();
+    users.querySelector('span')!.click();
+    expect(permissions.value).toEqual(['view', 'edit']);
     fixture.destroy();
   });
 });

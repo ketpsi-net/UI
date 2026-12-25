@@ -10,6 +10,7 @@ Reads and writes a control's typed value through its component, the way a form d
   | Control | Value |
   |---|---|
   | `kp-list` | `string[]` when `multiple`, else `string \| null` |
+  | `kp-tree checkboxes` | `string[]`, the checked leaves (without `checkboxes` a tree is not a control) |
   | `kp-rating` | `number \| null` |
   | `kp-segmented` | Its value |
   | `kp-tags` | `string[]` |
@@ -25,7 +26,7 @@ Reads and writes a control's typed value through its component, the way a form d
   | `kp-date` | An ISO date or a `Date` |
   | `kp-time` | Text, seconds or a `Date` |
   | `kp-lookup` | An item's value |
-  | `kp-tags` and a multiple `kp-list` | An array |
+  | `kp-tags`, a multiple `kp-list` and a `kp-tree checkboxes` | An array |
   | `kp-file` | Uploaded file references |
   | `kp-tristate` | `true`, `false` or `null` |
   | Plain checkbox | `checked` |
@@ -34,4 +35,4 @@ Reads and writes a control's typed value through its component, the way a form d
 
   `null` and `undefined` clear the control.
 - `sameKpValue(a, b)`: arrays are compared item by item, dates by time, the rest with `Object.is`. An adapter uses it to skip notifying or writing a value that didn't change.
-- `hasLateKpItems(element)`: true for `kp-list`, `kp-rating` and `kp-segmented`, whose items or radios can arrive after the value. An adapter then writes the value again when they do.
+- `hasLateKpItems(element)`: true for `kp-list`, `kp-tree checkboxes`, `kp-rating` and `kp-segmented`, whose items or radios can arrive after the value. An adapter then writes the value again when they do.

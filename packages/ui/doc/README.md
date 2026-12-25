@@ -90,7 +90,7 @@ The components of KetPsi.UI. Each component is a `kp-*` attribute on a native el
 | [list/list](list/list.md) | `kp-list`: ARIA listbox, single or multiple, `kp-list-change` |
 | [list/list-form-control](list/list-form-control.md) | `listFormControl`: hidden select that puts a `kp-list` in its form and `kp-field` |
 | [list/list-items](list/list-items.md) | Reading a `kp-list`'s items, parents and children |
-| [tree/tree](tree/tree.md) | `kp-tree`: ARIA tree of nested lists, RTL-aware arrows, `kp-tree-select`, `kp-tree-toggle`; also the CSS of `kp-list` |
+| [tree/tree](tree/tree.md) | `kp-tree`: ARIA tree of nested lists, RTL-aware arrows, optional `checkboxes`, `kp-tree-select`, `kp-tree-toggle`; also the CSS of `kp-list` |
 | [navigation/navigation](navigation/navigation.md) | `kp-breadcrumb`, `kp-pagination` (`pageList`), `kp-stepper` |
 | [layout/layout](layout/layout.md) | CSS-only `kp-card` (variants, accent, media, clickable, collapsible), `kp-fieldset`, `details[kp-accordion]` |
 | [grid/grid](grid/grid.md) | CSS-only `kp-grid`: 12 columns, `span` and container-query breakpoints, `auto` columns |

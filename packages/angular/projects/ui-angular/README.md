@@ -4,7 +4,7 @@ Angular support for KetPsi.UI. KetPsi.UI components are attributes on native ele
 
 - `provideKetPsiUi()` for `app.config.ts`: installs the components, plugins, the locale, the theme and your lookups.
 - `KpValueAccessor`: binds `formControlName`, `formControl` and `ngModel` to `<input kp-number>`, `<input kp-date>` and `<select kp-lookup>` with typed values (a number, an ISO date string, a lookup's id) instead of strings.
-- `KpListValueAccessor`: binds `formControlName`, `formControl` and `ngModel` to `<ul kp-list>`: a `string | null` for a single list, a `string[]` for `multiple`.
+- `KpListValueAccessor`: binds `formControlName`, `formControl` and `ngModel` to `<ul kp-list>`: a `string | null` for a single list, a `string[]` for `multiple`. Also `<ul kp-tree checkboxes>`: the checked leaves as a `string[]`.
 - `KpFieldValidation`: shows the errors of Angular validators (`Validators.required`, `Validators.min`, your own) in `kp-field`. Import all three with `KpForms`.
 
 - `KpToast` and `KpMessageBox`: injectable wrappers of the `toast` and `messageBox` services of `@ketpsi/ui`.

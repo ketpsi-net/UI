@@ -9,6 +9,7 @@ import { KpRating } from '../rating/rating';
 import { KpSegmented, type KpSegmentedValue } from '../segmented/segmented';
 import { KpTags } from '../tags/tags';
 import { KpTime } from '../time/time';
+import { KpTree } from '../tree/tree';
 import { KpTriStateCheckbox } from '../tristate/tristate';
 
 // Read and write a control's typed value through its component. Framework adapters (@ketpsi/ui-react, @ketpsi/ui-vue)
@@ -17,13 +18,15 @@ import { KpTriStateCheckbox } from '../tristate/tristate';
 /**
  * The typed value of a `kp-*` control, the value its form gives: a `number | null` for `kp-number`, the lookup's
  * value for `kp-lookup`, `YYYY-MM-DD` for `kp-date`, `true | false | null` for `kp-tristate`, a `string[]` for
- * `kp-tags` and a multiple `kp-list`, a `number | null` for `kp-rating`. A plain input or textarea gives its text with
+ * `kp-tags`, a multiple `kp-list` and a `kp-tree checkboxes`, a `number | null` for `kp-rating`. A plain input or textarea gives its text with
  * Latin digits, a checkbox `true` or `false`. `undefined` for an element that is not a control.
  */
 export function readKpValue(element: Element): unknown {
   upgrade(element);
   const list = getBehavior(element, KpList);
   if (list) return list.multiple ? list.values : list.value;
+  const tree = checkboxTree(element);
+  if (tree) return tree.values;
   const rating = getBehavior(element, KpRating);
   if (rating) return rating.value;
   const segmented = getBehavior(element, KpSegmented);
@@ -38,7 +41,7 @@ export function readKpValue(element: Element): unknown {
 /**
  * Writes a typed value into a `kp-*` control through its component, the way a form would: `kp-number` takes a number
  * (or a numeric string), `kp-date` an ISO date or a `Date`, `kp-lookup` an item's value, `kp-tags` and a multiple
- * `kp-list` an array. It fires no `input` or `change`, as code that sets a value does not.
+ * `kp-list` or a `kp-tree checkboxes` an array. It fires no `input` or `change`, as code that sets a value does not.
  */
 export function writeKpValue(element: Element, value: unknown): void {
   upgrade(element);
@@ -46,6 +49,11 @@ export function writeKpValue(element: Element, value: unknown): void {
   const list = getBehavior(element, KpList);
   if (list) {
     list.values = empty ? [] : (Array.isArray(value) ? value : [value]).map(String);
+    return;
+  }
+  const tree = checkboxTree(element);
+  if (tree) {
+    tree.values = empty ? [] : (Array.isArray(value) ? value : [value]).map(String);
     return;
   }
   const rating = getBehavior(element, KpRating);
@@ -109,6 +117,12 @@ export function writeKpValue(element: Element, value: unknown): void {
   }
 }
 
+/** A tree is a control only with checkboxes; without them its selection is for navigation. */
+function checkboxTree(element: Element): KpTree | undefined {
+  const tree = getBehavior(element, KpTree);
+  return tree?.checkboxes ? tree : undefined;
+}
+
 /** Whether two control values are the same: arrays item by item, dates by time, the rest with `Object.is`. */
 export function sameKpValue(a: unknown, b: unknown): boolean {
   if (Object.is(a, b)) return true;
@@ -118,9 +132,9 @@ export function sameKpValue(a: unknown, b: unknown): boolean {
 }
 
 /**
- * Whether a control's items or radios can arrive after its value (`kp-list`, `kp-rating`, `kp-segmented`): an adapter
+ * Whether a control's items or radios can arrive after its value (`kp-list`, `kp-tree checkboxes`, `kp-rating`, `kp-segmented`): an adapter
  * writes the value again when they do.
  */
 export function hasLateKpItems(element: Element): boolean {
-  return !!(getBehavior(element, KpList) ?? getBehavior(element, KpRating) ?? getBehavior(element, KpSegmented));
+  return !!(getBehavior(element, KpList) ?? checkboxTree(element) ?? getBehavior(element, KpRating) ?? getBehavior(element, KpSegmented));
 }

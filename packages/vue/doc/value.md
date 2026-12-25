@@ -16,7 +16,7 @@ const amountRef = useKpValue(amount);
 
 ## How it works
 `useKpValue(model)` takes any writable ref (a `ref`, a writable `computed`, or a `defineModel()` ref) and returns a function to use as the control's `ref`. Call it in `setup`.
-- **On mount:** Vue calls the function with the element. It writes the model's value into the control (unless `undefined`), remembers the value read back, and listens to `input`, `change` and `kp-list-change`. On each of those it reads the control's typed value and sets the model only if the value changed. Reading and writing use `readKpValue` and `writeKpValue` from `@ketpsi/ui` ([control-value](../../ui/doc/form/control-value.md)).
-- **Late items:** a `kp-list`, `kp-rating` or `kp-segmented` also gets a `MutationObserver`. Items or radios rendered after the value are then selected when they arrive.
+- **On mount:** Vue calls the function with the element. It writes the model's value into the control (unless `undefined`), remembers the value read back, and listens to `input`, `change`, `kp-list-change` and `kp-tree-select`. On each of those it reads the control's typed value and sets the model only if the value changed. Reading and writing use `readKpValue` and `writeKpValue` from `@ketpsi/ui` ([control-value](../../ui/doc/form/control-value.md)).
+- **Late items:** a `kp-list`, `kp-tree checkboxes`, `kp-rating` or `kp-segmented` also gets a `MutationObserver`. Items or radios rendered after the value are then selected when they arrive.
 - **When the model changes:** a watcher (after the DOM update) writes it, unless the control already gives that value. While the user types, the model holds what the control shows, so the text and the caret are left alone.
 - **On unmount:** Vue calls the function with `null`, and the listeners and the observer are removed. They are also removed when the component's scope is disposed.

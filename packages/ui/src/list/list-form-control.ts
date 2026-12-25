@@ -18,7 +18,7 @@ interface StandIn {
 const standIns = new WeakMap<HTMLElement, StandIn>();
 
 /**
- * The hidden native `<select>` that stands in for a `kp-list` in its form: it holds the same options and selection,
+ * The hidden native `<select>` that stands in for a `kp-list` (or a `kp-tree checkboxes`) in its form: it holds the same options and selection,
  * so the list takes part in the form like a native control. Created on first call, then the same one is returned.
  *
  * - `name` on the list: the selection is submitted and in `FormData` (an array with `multiple`).
@@ -37,6 +37,9 @@ export function listFormControl(list: HTMLElement): HTMLSelectElement {
   const existing = standIns.get(list);
   if (existing) return existing.select;
 
+  // A tree with checkboxes keeps its state in `aria-checked`, a list in `aria-selected`.
+  const tree = list.matches('[kp-tree]');
+  const state = tree ? 'aria-checked' : 'aria-selected';
   const select = document.createElement('select');
   select.setAttribute('data-kp-enhanced', '');
   select.setAttribute('data-kp-list-control', '');
@@ -64,7 +67,7 @@ export function listFormControl(list: HTMLElement): HTMLSelectElement {
     const name = list.getAttribute('name');
     if (name === null) select.removeAttribute('name');
     else select.name = name;
-    select.multiple = list.hasAttribute('multiple');
+    select.multiple = tree || list.hasAttribute('multiple');
     select.required = list.hasAttribute('required') || list.getAttribute('aria-required') === 'true';
     if (list.hasAttribute('required')) setOnList('aria-required', 'true');
     else if (added.has('aria-required')) setOnList('aria-required', null);
@@ -82,14 +85,14 @@ export function listFormControl(list: HTMLElement): HTMLSelectElement {
         const option = document.createElement('option');
         option.value = valueOf(item);
         option.textContent = itemLabel(item);
-        option.selected = item.getAttribute('aria-selected') === 'true';
+        option.selected = item.getAttribute(state) === 'true';
         if (setDefaults) option.defaultSelected = option.selected;
         return option;
       }),
     );
   };
   const syncSelection = () => {
-    const selected = new Set(items(list).filter(item => item.getAttribute('aria-selected') === 'true').map(valueOf));
+    const selected = new Set(items(list).filter(item => item.getAttribute(state) === 'true').map(valueOf));
     for (const option of select.options) option.selected = selected.has(option.value);
   };
   standIn.sync = syncSelection;
@@ -103,7 +106,7 @@ export function listFormControl(list: HTMLElement): HTMLSelectElement {
   });
   listObserver.observe(list, { attributes: true, attributeFilter: LIST_ATTRIBUTES, childList: true, subtree: true });
   const selectionObserver = new MutationObserver(syncSelection); // selection changed by code (a framework writing it)
-  selectionObserver.observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+  selectionObserver.observe(list, { subtree: true, attributes: true, attributeFilter: [state] });
   abort.signal.addEventListener(
     'abort',
     () => {
@@ -115,7 +118,7 @@ export function listFormControl(list: HTMLElement): HTMLSelectElement {
 
   // The user changed the selection: tell the form and kp-field, as a native select would.
   list.addEventListener(
-    'kp-list-change',
+    tree ? 'kp-tree-select' : 'kp-list-change',
     () => {
       syncSelection();
       select.dispatchEvent(new Event('input', { bubbles: true }));
@@ -137,14 +140,14 @@ export function listFormControl(list: HTMLElement): HTMLSelectElement {
 
   select.addEventListener(
     'focus',
-    () => (list.querySelector<HTMLElement>('[role="option"][tabindex="0"]') ?? items(list)[0] ?? list).focus(),
+    () => (list.querySelector<HTMLElement>('[role="option"][tabindex="0"], [role="treeitem"][tabindex="0"]') ?? items(list)[0] ?? list).focus(),
     options,
   );
   onFormReset(
     select,
     () => {
       const selected = new Set([...select.options].filter(option => option.defaultSelected).map(option => option.value));
-      for (const item of items(list)) item.setAttribute('aria-selected', String(selected.has(valueOf(item))));
+      for (const item of items(list)) item.setAttribute(state, String(selected.has(valueOf(item))));
     },
     abort.signal,
   );

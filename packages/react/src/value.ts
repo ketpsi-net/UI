@@ -32,7 +32,7 @@ export function useKpValue<T>(value: T | undefined, onValue?: (value: T) => void
       current.last = next;
       current.onValue?.(next as T);
     };
-    const types = ['input', 'change', 'kp-list-change'];
+    const types = ['input', 'change', 'kp-list-change', 'kp-tree-select'];
     for (const type of types) element.addEventListener(type, notify);
 
     let observer: MutationObserver | undefined;

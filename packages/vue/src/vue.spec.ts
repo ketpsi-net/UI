@@ -1,6 +1,6 @@
-import { KpDataTable, KpDialog, KpList, KpNumber, KpPagination, KpTriStateCheckbox, readKpValue } from '@ketpsi/ui';
+import { KpDataTable, KpDialog, KpList, KpNumber, KpPagination, KpTree, KpTriStateCheckbox, readKpValue } from '@ketpsi/ui';
 import { defineBehavior, defineTable, flushBehaviors, getBehavior, registerTable, setPropertySilently } from '@ketpsi/ui-core';
-import { createApp, defineComponent, h, inject, nextTick, ref, type App, type Component } from 'vue';
+import { createApp, defineComponent, h, inject, nextTick, onUnmounted, ref, render as renderVNode, type App, type Component } from 'vue';
 import { DataTable } from './data-table';
 import { openModal, useDialogRef, useModal } from './modal';
 import { useKpValue } from './value';
@@ -100,6 +100,25 @@ describe('custom events', () => {
   });
 });
 
+describe('kp-tree checkboxes', () => {
+  it('binds the checked leaves with useKpValue', async () => {
+    defineBehavior(KpTree);
+    const checked = ref(['edit']);
+    await mount(defineComponent({
+      setup() {
+        const bind = useKpValue(checked);
+        return () => h('ul', { 'kp-tree': '', checkboxes: '', ref: bind as never }, [
+          h('li', { 'data-value': 'users' }, [h('span', 'Users'), h('ul', [h('li', { 'data-value': 'view' }, 'View'), h('li', { 'data-value': 'edit' }, 'Edit')])]),
+        ]);
+      },
+    }));
+    const branch = host.querySelector<HTMLElement>('[data-value="users"]')!;
+    expect(branch.getAttribute('aria-checked')).toBe('mixed');
+    branch.querySelector('span')!.click();
+    expect(checked.value).toEqual(['view', 'edit']);
+  });
+});
+
 describe('DataTable', () => {
   it('lets Vue insert a sibling before the table and remove the table', async () => {
     registerTable('vue-rows', defineTable<{ id: number; name: string }>({ load: () => [{ id: 1, name: 'One' }], columns: [{ field: 'name', title: 'Name' }] }));
@@ -120,6 +139,42 @@ describe('DataTable', () => {
     shown.value = false;
     await nextTick();
     expect(host.querySelector('[kp-data-table-frame]')).toBeNull();
+    expect(errors).toEqual([]);
+  });
+
+  it('shows Vue content in a cell with a column `render`, and unmounts it with the cell', async () => {
+    const log: string[] = [];
+    const Actions = defineComponent({
+      props: { name: { type: String, required: true } },
+      setup(props) {
+        onUnmounted(() => log.push(`gone ${props.name}`));
+        return () => h('button', { type: 'button', onClick: () => log.push(`edit ${props.name}`) }, 'Edit');
+      },
+    });
+    registerTable('vue-cells', defineTable<{ id: number; name: string }>({
+      load: () => [{ id: 1, name: 'One' }],
+      columns: [{
+        id: 'actions',
+        title: 'Actions',
+        render: (_value, row, { signal }) => {
+          const cell = document.createElement('span');
+          renderVNode(h(Actions, { name: row.name }), cell);
+          signal.addEventListener('abort', () => renderVNode(null, cell));
+          return cell;
+        },
+      }],
+    }));
+    const shown = ref(true);
+    await mount(defineComponent({ setup: () => () => (shown.value ? h(DataTable, { table: 'vue-cells' }) : null) }));
+    const table = host.querySelector('table')!;
+    await getBehavior(table, KpDataTable)!.reload();
+    table.tBodies[0]!.querySelector('button')!.click();
+    expect(log.at(-1)).toBe('edit One');
+    log.length = 0;
+    shown.value = false;
+    await nextTick();
+    flushBehaviors();
+    expect(log).toEqual(['gone One']);
     expect(errors).toEqual([]);
   });
 });

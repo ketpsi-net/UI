@@ -40,7 +40,7 @@ export function useKpValue<T>(model: Ref<T>): KpValueRef {
       last = next;
       model.value = next as T;
     };
-    const types = ['input', 'change', 'kp-list-change'];
+    const types = ['input', 'change', 'kp-list-change', 'kp-tree-select'];
     for (const type of types) target.addEventListener(type, notify);
 
     let observer: MutationObserver | undefined;

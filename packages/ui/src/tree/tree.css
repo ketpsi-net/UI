@@ -77,6 +77,48 @@
   cursor: not-allowed;
 }
 
+/* Checkboxes: the box sits between the chevron and the label (`::after`, moved before the text). */
+:where([kp-tree][checkboxes] li > :first-child)::before {
+  order: -2;
+}
+
+:where([kp-tree][checkboxes] li > :first-child:not(ul, ol), [kp-tree][checkboxes] li:not(:has(> *)))::after {
+  content: '';
+  order: -1;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-end: var(--kp-space-1);
+  border: 2px solid var(--kp-color-outline);
+  border-radius: 3px;
+}
+
+/* Lower for Arabic-script letters, as in kp-list below. */
+:where(:is(:lang(fa), :lang(ar), :lang(ur), :lang(ps), :lang(ckb), :lang(ku)) [kp-tree][checkboxes] li > :first-child:not(ul, ol), :is(:lang(fa), :lang(ar), :lang(ur), :lang(ps), :lang(ckb), :lang(ku)) [kp-tree][checkboxes] li:not(:has(> *)))::after {
+  translate: 0 0.2em;
+}
+
+:where([kp-tree][checkboxes] li[aria-checked='true'] > :first-child:not(ul, ol), [kp-tree][checkboxes] li[aria-checked='true']:not(:has(> *)))::after {
+  border-color: var(--kp-color-primary);
+  background: var(--kp-color-primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 85% no-repeat;
+}
+
+:where([kp-tree][checkboxes] li[aria-checked='mixed'] > :first-child:not(ul, ol), [kp-tree][checkboxes] li[aria-checked='mixed']:not(:has(> *)))::after {
+  border-color: var(--kp-color-primary);
+  background:
+    linear-gradient(var(--kp-color-on-primary), var(--kp-color-on-primary)) center / 55% 2px no-repeat,
+    var(--kp-color-primary);
+}
+
+:where([kp-tree][checkboxes][aria-disabled='true']) {
+  opacity: var(--kp-state-disabled-opacity);
+}
+
+:where([kp-tree][checkboxes][aria-disabled='true'] li) {
+  cursor: not-allowed;
+}
+
 /* List */
 /* The hidden select that stands in for a kp-list in its form (name, required, kp-field): focusable, out of sight. */
 :where(select[data-kp-list-control]) {

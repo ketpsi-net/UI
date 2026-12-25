@@ -2,7 +2,7 @@
 [Source](../../src/lib/kp-list-value-accessor.ts) · Package: @ketpsi/ui-angular
 
 ## Purpose
-A `ControlValueAccessor` directive that binds `formControlName`, `formControl` and `ngModel` to `<ul kp-list>` ([list](../../../../../ui/doc/list/list.md)). A single-choice list gives the selected value (`string | null`); a `multiple` list gives a `string[]`. Values are the items' `data-value`, else their text.
+A `ControlValueAccessor` directive that binds `formControlName`, `formControl` and `ngModel` to `<ul kp-list>` ([list](../../../../../ui/doc/list/list.md)). A single-choice list gives the selected value (`string | null`); a `multiple` list gives a `string[]`. It also binds `<ul kp-tree checkboxes>` ([tree](../../../../../ui/doc/tree/tree.md)), whose value is the `string[]` of its checked leaves. Values are the items' `data-value`, else their text.
 
 ```html
 <ul kp-list multiple formControlName="branches" aria-label="Branches">
@@ -13,9 +13,9 @@ A `ControlValueAccessor` directive that binds `formControlName`, `formControl` a
 Import `KpListValueAccessor` in the component's `imports`.
 
 ## How it works
-Selector: `ul[kp-list]` with `[formControlName]`, `[formControl]` or `[ngModel]`. It provides `NG_VALUE_ACCESSOR`. Host events: `kp-list-change` calls `notifyChange()`, `focusout` calls the touched callback when focus leaves the list.
+Selector: `ul[kp-list]` or `ul[kp-tree][checkboxes]` with `[formControlName]`, `[formControl]` or `[ngModel]`. It provides `NG_VALUE_ACCESSOR`. Host events: `kp-list-change` and `kp-tree-select` call `notifyChange()`, `focusout` calls the touched callback when focus leaves the list.
 
-- `writeValue(value)`: remembers the value as a list of strings (`null` and `undefined` give an empty list, a single value becomes a one-item list, everything is converted with `String`), applies it with `KpList.values = …` and, the first time, starts a `MutationObserver` on the list's children.
+- `writeValue(value)`: remembers the value as a list of strings (`null` and `undefined` give an empty list, a single value becomes a one-item list, everything is converted with `String`), applies it with `KpList.values = …` and, the first time, starts a `MutationObserver` on the items, nested ones too.
 - The observer applies the remembered value again whenever items are added or removed, so a list rendered with `@for` after the form value was written still shows its selection.
 - `notifyChange()`: remembers the list's current values and sends `list.values` for a `multiple` list or `list.value` (`string | null`) for a single one.
 - `registerOnChange`, `registerOnTouched`: store the callbacks.
@@ -35,7 +35,7 @@ Selector: `ul[kp-list]` with `[formControlName]`, `[formControl]` or `[ngModel]`
 - A written value that matches no item selects nothing, and no error is reported; it is kept and matched again when items change.
 - `KpList.values` selects only the first value when the list is not `multiple`, so writing an array to a single list keeps one value.
 - The values are strings: a control that holds numbers gets strings back.
-- Only direct `li` children are watched and selected.
+- `checkboxes` must be a plain attribute in the template, not a binding, for the selector to match.
 
 ## Related
 [list](../../../../../ui/doc/list/list.md) · [kp-value-accessor](kp-value-accessor.md) · [public-api](../public-api.md) · [Package README](../README.md)

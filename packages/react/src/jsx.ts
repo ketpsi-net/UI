@@ -29,6 +29,8 @@ export interface KpJsxAttributes {
   calendar?: KpAttributeValue;
   /** kp-app-shell: the navigation is collapsed to a rail. */
   collapsed?: KpAttributeValue;
+  /** kp-tree: the items have checkboxes. */
+  checkboxes?: KpAttributeValue;
   /** kp-splitter: Enter on a handle collapses the pane. */
   collapsible?: KpAttributeValue;
   /** kp-list and the navigation components: the current item. */

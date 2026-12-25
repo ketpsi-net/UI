@@ -1,4 +1,6 @@
 import { createTypeahead, KpBehavior, reflectBooleanAttribute } from '@ketpsi/ui-core';
+import { listFormControl, releaseListFormControl, syncListFormControl } from '../list/list-form-control';
+import { isItemDisabled, leavesUnder } from '../list/list-items';
 
 /**
  * `<ul kp-tree>`: a tree view (ARIA tree) made of nested lists. An `li` with a nested `ul` is a branch; the `li`'s
@@ -8,6 +10,11 @@ import { createTypeahead, KpBehavior, reflectBooleanAttribute } from '@ketpsi/ui
  *   child; the inline-start arrow closes it, then goes to the parent (follows RTL). Home/End, `*` opens the siblings,
  *   letters jump. Enter or Space selects; click on a label selects, click on a branch's label also toggles it.
  * - `li[aria-expanded="true"]` starts open. `multiple` allows several selected items (Ctrl+click, Space).
+ * - `checkboxes`: each item shows a checkbox (`aria-checked`). A click or Space checks it; on a branch, all the items
+ *   under it. A branch is checked when everything under it is, and shows a dash when some are. The values are the
+ *   checked leaves'. Only the chevron and the arrow keys open and close. `li[aria-checked="true"]` starts checked.
+ *   `aria-disabled="true"` on an item also locks what is under it, and on the tree locks every checkbox. With `name`
+ *   or `required` the tree is part of its form.
  * - Fires `kp-tree-select` (`detail: { items, values }`) and `kp-tree-toggle` (`detail: { item, expanded }`).
  * - Values are `data-value`, else the label text.
  *
@@ -22,11 +29,12 @@ import { createTypeahead, KpBehavior, reflectBooleanAttribute } from '@ketpsi/ui
 export class KpTree extends KpBehavior<HTMLElement> {
   static readonly attribute = 'kp-tree';
   static readonly hosts = ['ul', 'ol'];
-  static readonly observedAttributes = ['multiple'];
+  static readonly observedAttributes = ['multiple', 'checkboxes'];
 
   readonly #typeahead = createTypeahead();
   #current: HTMLElement | undefined;
   #observer: MutationObserver | undefined;
+  #checkObserver: MutationObserver | undefined;
 
   /** Every item, open or not, in document order. */
   get items(): HTMLElement[] {
@@ -41,12 +49,24 @@ export class KpTree extends KpBehavior<HTMLElement> {
     });
   }
 
+  /** The selected items; with `checkboxes`, the checked leaves. */
   get selectedItems(): HTMLElement[] {
+    if (this.checkboxes) return this.#leaves().filter(isChecked);
     return this.items.filter(item => item.getAttribute('aria-selected') === 'true');
   }
 
   get values(): string[] {
     return this.selectedItems.map(valueOf);
+  }
+
+  /** The same as `select(values)`. */
+  set values(values: readonly string[]) {
+    this.select(values);
+  }
+
+  /** Whether the items have checkboxes. */
+  get checkboxes(): boolean {
+    return this.host.hasAttribute('checkboxes');
   }
 
   get multiple(): boolean {
@@ -66,8 +86,18 @@ export class KpTree extends KpBehavior<HTMLElement> {
     for (const item of this.items) this.expand(item, expanded);
   }
 
-  /** Selects the items with these values (only the first unless `multiple`), opening their parents. Fires no event. */
+  /**
+   * Selects the items with these values (only the first unless `multiple`), opening their parents. With `checkboxes`:
+   * checks the leaves with these values, clears the others and leaves the branches as they are. Fires no event.
+   */
   select(values: readonly string[]): void {
+    if (this.checkboxes) {
+      const checked = new Set(values);
+      for (const leaf of this.#leaves()) setChecked(leaf, checked.has(valueOf(leaf)));
+      this.#updateBranches();
+      syncListFormControl(this.host);
+      return;
+    }
     const wanted = this.multiple ? values : values.slice(0, 1);
     for (const item of this.items) {
       const selected = wanted.includes(valueOf(item));
@@ -90,24 +120,63 @@ export class KpTree extends KpBehavior<HTMLElement> {
     }, options);
     this.#observer = new MutationObserver(() => this.#sync());
     this.#observer.observe(host, { childList: true, subtree: true });
+    // Leaves checked by code (a framework, a form reset) still update the branches above them.
+    this.#checkObserver = new MutationObserver(() => {
+      if (this.checkboxes) this.#updateBranches();
+    });
+    this.#checkObserver.observe(host, { subtree: true, attributes: true, attributeFilter: ['aria-checked'] });
     this.#sync();
+    this.#joinForm();
   }
 
   override attributeChanged(name: string): void {
     if (name === 'multiple') this.host.setAttribute('aria-multiselectable', String(this.multiple));
+    else if (this.#observer) {
+      this.#sync();
+      this.#joinForm();
+    }
   }
 
   override disconnected(): void {
     this.#observer?.disconnect();
+    this.#checkObserver?.disconnect();
+    releaseListFormControl(this.host);
+  }
+
+  #joinForm(): void {
+    if (!this.checkboxes) releaseListFormControl(this.host);
+    else if (this.host.hasAttribute('name') || this.host.hasAttribute('required')) listFormControl(this.host);
+  }
+
+  #leaves(): HTMLElement[] {
+    return this.items.filter(item => !isBranch(item));
+  }
+
+  /** Sets each branch's checkbox from the leaves under it: all checked, some (mixed) or none. */
+  #updateBranches(): void {
+    for (const item of this.items) {
+      if (!isBranch(item)) continue;
+      const leaves = leavesUnder(item);
+      const checked = leaves.filter(isChecked).length;
+      const state = checked === 0 ? 'false' : checked === leaves.length ? 'true' : 'mixed';
+      if (item.getAttribute('aria-checked') !== state) item.setAttribute('aria-checked', state);
+    }
   }
 
   #sync(): void {
     this.#observer?.disconnect();
     const items = this.items;
+    const checkboxes = this.checkboxes;
     for (const item of items) {
       item.setAttribute('role', 'treeitem');
       item.setAttribute('aria-level', String(levelOf(item, this.host)));
-      if (!item.hasAttribute('aria-selected')) item.setAttribute('aria-selected', 'false');
+      if (checkboxes) {
+        item.removeAttribute('aria-selected');
+        if (!item.hasAttribute('aria-checked')) item.setAttribute('aria-checked', 'false');
+      } else {
+        item.removeAttribute('aria-checked');
+        if (!item.hasAttribute('aria-selected')) item.setAttribute('aria-selected', 'false');
+      }
       const group = groupOf(item);
       if (group) {
         group.setAttribute('role', 'group');
@@ -117,6 +186,7 @@ export class KpTree extends KpBehavior<HTMLElement> {
         item.removeAttribute('aria-expanded');
       }
     }
+    if (checkboxes) this.#updateBranches();
     const visible = this.visibleItems;
     if (!this.#current || !visible.includes(this.#current)) this.#current = visible.find(item => item.getAttribute('aria-selected') === 'true') ?? visible[0];
     for (const item of items) item.tabIndex = item === this.#current ? 0 : -1;
@@ -132,6 +202,13 @@ export class KpTree extends KpBehavior<HTMLElement> {
   #onClick(event: MouseEvent): void {
     const item = (event.target as Element).closest<HTMLElement>('li');
     if (!item || !this.items.includes(item)) return;
+    if (this.checkboxes) {
+      if (groupOf(item)?.contains(event.target as Node)) return; // the blank space beside the nested items
+      if (isBranch(item) && onChevron(event, item)) this.expand(item, item.getAttribute('aria-expanded') !== 'true');
+      else this.#toggleCheck(item);
+      this.#focus(item);
+      return;
+    }
     // A click inside a nested group belongs to that group's item, which `closest` already found.
     if (isBranch(item) && !(event.ctrlKey || event.metaKey)) this.expand(item, item.getAttribute('aria-expanded') !== 'true');
     if (!isDisabled(item)) this.#choose(item, this.multiple && (event.ctrlKey || event.metaKey));
@@ -148,6 +225,11 @@ export class KpTree extends KpBehavior<HTMLElement> {
     const close = rtl ? 'ArrowRight' : 'ArrowLeft';
     const expanded = item.getAttribute('aria-expanded') === 'true';
     let target: HTMLElement | undefined;
+    if (this.checkboxes && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a') {
+      event.preventDefault();
+      this.#check(this.#leaves(), true);
+      return;
+    }
     switch (event.key) {
       case 'ArrowDown':
         target = visible[index + 1];
@@ -174,7 +256,8 @@ export class KpTree extends KpBehavior<HTMLElement> {
         break;
       case 'Enter':
       case ' ':
-        if (!isDisabled(item)) this.#choose(item, this.multiple && event.key === ' ');
+        if (this.checkboxes) this.#toggleCheck(item);
+        else if (!isDisabled(item)) this.#choose(item, this.multiple && event.key === ' ');
         break;
       default: {
         const found = this.#typeahead(event, visible.map(labelOf), index);
@@ -186,17 +269,56 @@ export class KpTree extends KpBehavior<HTMLElement> {
     if (target) this.#focus(target);
   }
 
+  /** Checks an item, or everything under a branch; clears it when all of that was checked. */
+  #toggleCheck(item: HTMLElement): void {
+    const leaves = (isBranch(item) ? leavesUnder(item) : [item]).filter(leaf => !isItemDisabled(leaf, this.host));
+    this.#check(leaves, !leaves.every(isChecked));
+  }
+
+  #check(leaves: readonly HTMLElement[], checked: boolean): void {
+    if (this.host.getAttribute('aria-disabled') === 'true') return;
+    const changed = leaves.filter(leaf => isChecked(leaf) !== checked && !isItemDisabled(leaf, this.host));
+    if (!changed.length) return;
+    for (const leaf of changed) setChecked(leaf, checked);
+    this.#updateBranches();
+    this.#dispatchSelect();
+  }
+
+  #dispatchSelect(): void {
+    this.host.dispatchEvent(new CustomEvent('kp-tree-select', { bubbles: true, detail: { items: this.selectedItems, values: this.values } }));
+  }
+
   #choose(item: HTMLElement, toggle: boolean): void {
     const before = this.values.join('\u0000');
     if (toggle) item.setAttribute('aria-selected', String(item.getAttribute('aria-selected') !== 'true'));
     else for (const other of this.items) other.setAttribute('aria-selected', String(other === item));
     if (this.values.join('\u0000') === before) return;
-    this.host.dispatchEvent(new CustomEvent('kp-tree-select', { bubbles: true, detail: { items: this.selectedItems, values: this.values } }));
+    this.#dispatchSelect();
   }
 }
 
 function groupOf(item: HTMLElement): HTMLElement | null {
   return item.querySelector<HTMLElement>(':scope > ul, :scope > ol');
+}
+
+function isChecked(item: HTMLElement): boolean {
+  return item.getAttribute('aria-checked') === 'true';
+}
+
+function setChecked(item: HTMLElement, checked: boolean): void {
+  if (isChecked(item) !== checked) item.setAttribute('aria-checked', String(checked));
+}
+
+/** Whether a click is on a branch's chevron: the space before its checkbox, as laid out in tree.css. */
+function onChevron(event: MouseEvent, item: HTMLElement): boolean {
+  const label = item.firstElementChild;
+  // `element.click()` and some assistive technology give no position: that is a click on the item.
+  if (event.detail === 0 || !label || label === groupOf(item)) return false;
+  const style = getComputedStyle(label);
+  const box = label.getBoundingClientRect();
+  const from = style.direction === 'rtl' ? box.right - event.clientX : event.clientX - box.left;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  return from < (parseFloat(style.paddingInlineStart) || 0) + rem + (parseFloat(style.columnGap) || 0) / 2;
 }
 
 function isBranch(item: HTMLElement): boolean {

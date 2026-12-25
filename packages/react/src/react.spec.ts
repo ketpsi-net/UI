@@ -1,6 +1,6 @@
-import { KpDataTable, KpDialog, KpList, KpNumber, KpRating, KpTriStateCheckbox } from '@ketpsi/ui';
+import { KpDataTable, KpDialog, KpList, KpNumber, KpRating, KpTree, KpTriStateCheckbox } from '@ketpsi/ui';
 import { defineBehavior, defineTable, flushBehaviors, getBehavior, registerTable, setPropertySilently } from '@ketpsi/ui-core';
-import { act, createElement as h, useRef, useState, type ReactNode } from 'react';
+import { act, createElement as h, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { DataTable } from './data-table';
 import { useKpEvent } from './events';
@@ -145,6 +145,24 @@ describe('useKpEvent', () => {
   });
 });
 
+describe('kp-tree checkboxes', () => {
+  it('binds the checked leaves with useKpValue', () => {
+    defineBehavior(KpTree);
+    let value: string[] = [];
+    function Permissions() {
+      const [checked, setChecked] = useState(['edit']);
+      value = checked;
+      return h('ul', attrs({ 'kp-tree': '', checkboxes: '', ref: useKpValue(checked, setChecked) }),
+        h('li', attrs({ 'data-value': 'users' }), h('span', null, 'Users'), h('ul', null, h('li', attrs({ 'data-value': 'view' }), 'View'), h('li', attrs({ 'data-value': 'edit' }), 'Edit'))));
+    }
+    render(h(Permissions));
+    const branch = container.querySelector<HTMLElement>('[data-value="users"]')!;
+    expect(branch.getAttribute('aria-checked')).toBe('mixed');
+    act(() => branch.querySelector('span')!.click());
+    expect(value).toEqual(['view', 'edit']);
+  });
+});
+
 describe('DataTable', () => {
   it('lets React unmount the table the component moved into its frame', async () => {
     registerTable(
@@ -158,6 +176,45 @@ describe('DataTable', () => {
     expect(table.tBodies[0]!.rows).toHaveLength(1);
     expect(() => act(() => root!.render(null))).not.toThrow();
     expect(container.innerHTML).toBe('');
+  });
+
+  it('shows React content in a cell with a column `render`, and unmounts it with the cell', async () => {
+    const log: string[] = [];
+    function Actions({ name }: { name: string }) {
+      useEffect(() => () => void log.push(`gone ${name}`), [name]);
+      return h('button', { type: 'button', onClick: () => log.push(`edit ${name}`) }, 'Edit');
+    }
+    registerTable(
+      'react-cells',
+      defineTable<{ id: number; name: string }>({
+        load: () => [{ id: 1, name: 'One' }],
+        columns: [
+          {
+            id: 'actions',
+            title: 'Actions',
+            render: (_value, row, { signal }) => {
+              const host = document.createElement('span');
+              const cell = createRoot(host);
+              cell.render(h(Actions, { name: row.name }));
+              signal.addEventListener('abort', () => queueMicrotask(() => cell.unmount()));
+              return host;
+            },
+          },
+        ],
+      }),
+    );
+    render(h(DataTable, { table: 'react-cells' }));
+    const table = container.querySelector('table')!;
+    await act(async () => getBehavior(table, KpDataTable)!.reload());
+    const button = table.tBodies[0]!.querySelector('button')!;
+    expect(button.tabIndex).toBe(-1);
+    act(() => button.click());
+    expect(log.at(-1)).toBe('edit One');
+    log.length = 0;
+    await act(async () => root!.render(null));
+    flushBehaviors();
+    await act(async () => {});
+    expect(log).toEqual(['gone One']);
   });
 });
 

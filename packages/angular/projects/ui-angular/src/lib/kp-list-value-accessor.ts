@@ -1,11 +1,11 @@
 import { Directive, ElementRef, forwardRef, inject } from '@angular/core';
 import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@angular/forms';
-import { KpList } from '@ketpsi/ui';
+import { KpList, KpTree } from '@ketpsi/ui';
 import { getBehavior, upgrade } from '@ketpsi/ui-core';
 
 /**
  * Binds `formControl`, `formControlName` and `ngModel` to `<ul kp-list>`. A single-choice list gives the selected
- * value (`string | null`); a `multiple` list gives a `string[]`. Values are the items' `data-value`, else their text.
+ * value (`string | null`); a `multiple` list, or a `<ul kp-tree checkboxes>` (its checked leaves), gives a `string[]`. Values are the items' `data-value`, else their text.
  *
  * ```html
  * <ul kp-list multiple formControlName="branches" aria-label="Branches">
@@ -14,10 +14,12 @@ import { getBehavior, upgrade } from '@ketpsi/ui-core';
  * ```
  */
 @Directive({
-  selector: 'ul[kp-list][formControlName], ul[kp-list][formControl], ul[kp-list][ngModel]',
+  selector: `ul[kp-list][formControlName], ul[kp-list][formControl], ul[kp-list][ngModel],
+    ul[kp-tree][checkboxes][formControlName], ul[kp-tree][checkboxes][formControl], ul[kp-tree][checkboxes][ngModel]`,
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => KpListValueAccessor), multi: true }],
   host: {
     '(kp-list-change)': 'notifyChange()',
+    '(kp-tree-select)': 'notifyChange()',
     '(focusout)': 'onFocusOut($event)',
   },
 })
@@ -34,7 +36,7 @@ export class KpListValueAccessor implements ControlValueAccessor {
     this.#apply();
     if (!this.#observer) {
       this.#observer = new MutationObserver(() => this.#apply());
-      this.#observer.observe(this.#element, { childList: true });
+      this.#observer.observe(this.#element, { childList: true, subtree: true });
     }
   }
 
@@ -59,7 +61,7 @@ export class KpListValueAccessor implements ControlValueAccessor {
     const list = this.#list();
     if (!list) return;
     this.#written = list.values;
-    this.#onChange(list.multiple ? list.values : list.value);
+    this.#onChange(list instanceof KpTree || list.multiple ? list.values : list.value);
   }
 
   protected onFocusOut(event: FocusEvent): void {
@@ -72,8 +74,8 @@ export class KpListValueAccessor implements ControlValueAccessor {
   }
 
   /** Attaches the behavior right away: Angular writes the first value before the DOM observer would run. */
-  #list(): KpList | undefined {
+  #list(): KpList | KpTree | undefined {
     upgrade(this.#element);
-    return getBehavior(this.#element, KpList);
+    return getBehavior(this.#element, KpList) ?? getBehavior(this.#element, KpTree);
   }
 }

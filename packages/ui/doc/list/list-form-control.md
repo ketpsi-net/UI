@@ -18,7 +18,7 @@
 </div>
 ```
 
-`kp-list` calls it when it has `name` or `required`; `kp-field` calls it when its control is a `kp-list`; the Angular `KpFieldValidation` calls it to put its messages on the list's validity ([kp-field-validation](../../../angular/projects/ui-angular/doc/lib/kp-field-validation.md)). It is exported for code that needs the list's validity or form value itself.
+`kp-list` and a [kp-tree](../tree/tree.md) with `checkboxes` call it when they have `name` or `required` (a tree's state is `aria-checked`, its event `kp-tree-select`, and it always counts as multiple); `kp-field` calls it when its control is a `kp-list`; the Angular `KpFieldValidation` calls it to put its messages on the list's validity ([kp-field-validation](../../../angular/projects/ui-angular/doc/lib/kp-field-validation.md)). It is exported for code that needs the list's validity or form value itself.
 
 ## How it works
 - First call: creates `<select data-kp-enhanced data-kp-list-control tabindex="-1" aria-hidden="true" size="2">` right **before** the list, and returns it; later calls return the same select.
