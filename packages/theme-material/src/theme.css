@@ -310,10 +310,14 @@
     margin: 0 var(--kp-space-1);
   }
 
-  /* Dialogs: extra-large corners on a raised surface. Drawers keep their square edge. */
+  /*
+   * Dialogs: extra-large corners on a raised surface. Drawers keep their square edge. The surface token itself changes,
+   * so the fields, floated labels and tables in the dialog stand on the dialog's color, not the page's.
+   */
   :where(dialog[kp-dialog]:not([drawer])) {
+    --kp-color-surface: var(--_md-surface-high);
     border-radius: 1.75rem;
-    background: var(--_md-surface-high);
+    background: var(--kp-color-surface);
   }
 
   /* Menus and popups: small corners on a container surface, no border. */

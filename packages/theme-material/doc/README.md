@@ -41,7 +41,7 @@ Rules inside `@layer kp.theme`, all in `:where()`:
 - **Floating labels**, like Angular Material's outline field: in a `kp-field` with a text input, select, textarea or lookup, the label sits inside the box (past a prefix) and moves onto the top border, small, on focus, when the field has a value (`data-filled`), when the input has a placeholder or while the lookup is open. It turns primary on focus and red when invalid. A textarea's label starts on its first line. The calendar button of a date field stays in the box's row. A file input's box ([file](../../ui/doc/file/file.md)) shows its own button and placeholder, so its label always floats; so does a `kp-list`'s label, on the list's top border. `label-position="above"` on a field keeps the label above. In a loading [kp-skeleton](../../ui/doc/skeleton/skeleton.md) the label is drawn small and fully above the box, so its block doesn't overlap the box's. The label has `pointer-events: none`, so a press on it reaches the control.
 - **Segmented buttons** ([kp-segmented](../../ui/doc/segmented/segmented.md)) are a pill with the stronger outline, like M3's.
 - **Horizontal radio and checkbox groups** keep their legend at the top start, small like a floated label, and start the options' line 0.5rem down, where the boxes of the fields beside them start. `label-position="above"` keeps the normal legend.
-- **Dialogs** have 28px corners on a raised surface; drawers keep their square edge.
+- **Dialogs** have 28px corners on a raised surface: `--kp-color-surface` has another value inside them, so fields, floated labels and tables there match the dialog; drawers keep their square edge.
 - **Menus, lookup and date popups** have small corners on a container surface, without a border.
 
 ## Motion
