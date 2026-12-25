@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-theme-base",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "KetPsi.UI default theme: the --kp-* design tokens, light and dark, and a compact density for any theme.",
   "license": "MIT",
   "author": "KetPsi",
@@ -43,7 +43,7 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.3.2"
+    "@ketpsi/ui-core": "^0.4.0"
   },
   "publishConfig": {
     "access": "public",

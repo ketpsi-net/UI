@@ -1,6 +1,6 @@
 {
   "name": "@ketpsi/ui-forms",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Forms for KetPsi.UI written as HTML, CSS and TS: computed fields, conditions, rules and built-in web API actions from data-* attributes, with a small safe expression language.",
   "license": "MIT",
   "author": "KetPsi",
@@ -42,8 +42,8 @@
     "postpack": "node ../../scripts/package-files.mjs remove"
   },
   "dependencies": {
-    "@ketpsi/ui-core": "^0.3.2",
-    "@ketpsi/ui": "^0.3.2"
+    "@ketpsi/ui-core": "^0.4.0",
+    "@ketpsi/ui": "^0.4.0"
   },
   "publishConfig": {
     "access": "public",

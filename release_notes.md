@@ -1,5 +1,19 @@
 # KetPsi.UI — Release Notes
 
+## 0.4.0
+
+### Features
+
+- `kp-data-table`: custom cells. `render(value, row, { signal, text })` on a column shows an element (buttons, badges, links) or text. Sorting, filtering, totals and the Excel export still use the column's value. A click or key on a control in the cell stays with it; Enter goes into the cell and Escape comes back. The docs show an Angular template, a React component and a Vue component in a cell.
+- `kp-data-table`: `digits: 'latn'` and `dir: 'ltr'` on a column keep IP addresses, codes and keys in Latin digits, left to right, in every language.
+- `kp-data-table`: `--kp-data-table-cell-padding` sets the space above and below each cell, so the row height.
+- `kp-tree`: `checkboxes` gives every item a checkbox. Checking a branch checks everything under it, and a branch shows a dash when only some of it is checked. The values are the checked leaves. `name` and `required` make the tree part of its form.
+- `kp-tree checkboxes` binds to a `string[]` with `formControl` and `ngModel` in Angular (`KpListValueAccessor`) and with `useKpValue` in React and Vue.
+
+### Fixes
+
+- `@ketpsi/ui-theme-material`: fields, floated labels and tables in a dialog use the dialog's color, not the page's, so labels show no dark box.
+
 ## 0.3.2
 
 ### Fixes
